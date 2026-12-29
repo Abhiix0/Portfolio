@@ -1,3 +1,4 @@
+import { HavocChapter } from './HavocChapter';
 import { SpawnChapter } from './SpawnChapter';
 import { projects } from '@/data/projects';
 import { ArrowUpRight } from 'lucide-react';
@@ -29,6 +30,7 @@ export function ProjectsSection() {
             <p>{project.purpose}</p>
           </header>
           <div className="demo">
+            {project.id === 'havoc' && <HavocChapter />}
             {project.id === 'spawn' && <SpawnChapter />}
           </div>
           <footer>
