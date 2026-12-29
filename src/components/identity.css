@@ -1,0 +1,65 @@
+.identity {
+  position: relative;
+  isolation: isolate;
+  background: #060606;
+}
+.identity picture {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  z-index: -1;
+  margin-bottom: -100svh;
+}
+.identity img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  mask-image: linear-gradient(90deg, black 32%, transparent 53%);
+}
+.stack {
+  padding: 6vw 7vw 6vw 50%;
+  font-size: clamp(16px, 1.18vw, 18px);
+  line-height: 1.55;
+}
+.stack h2 {
+  font-size: clamp(34px, 4.7vw, 95px);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+.stack > p {
+  margin: 16px 0 32px;
+  color: #c5c0bb;
+  max-width: 42ch;
+}
+.skill {
+  border-top: 1px solid #ffffff26;
+  padding: 16px 0;
+}
+.skill h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dbac95;
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+.skill:first-of-type p {
+  font-size: clamp(21px, 2vw, 30px);
+}
+@media (max-width: 850px) {
+  .identity picture {
+    position: relative;
+    height: min(48svh, 95vw);
+    margin: 0;
+  }
+  .identity img {
+    object-position: center 71%;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+  .stack {
+    padding: 20px 6vw 64px;
+  }
+}
