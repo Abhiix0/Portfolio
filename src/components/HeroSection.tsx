@@ -1,3 +1,4 @@
+import artWeb from '@/assets/silhouette-headphones.webp';
 import art from '@/assets/silhouette-headphones.png';
 import { ArrowDown } from 'lucide-react';
 import { useScene } from '@/hooks/motion';
@@ -10,7 +11,10 @@ export function HeroSection() {
     <section className="presence" ref={useScene()}>
       <ParticleField />
       <BubbleField />
-      <img className="listener" width="1024" height="1024" src={art} alt="" />
+      <picture className="contents">
+        <source type="image/webp" srcSet={artWeb} />
+        <img className="listener" width="1024" height="1024" src={art} alt="" />
+      </picture>
       <div className="greeting">
         <h1>
           <span>Hello, I'm Abhi.</span>

@@ -1,3 +1,4 @@
+import autumnWeb from '@/assets/contact.webp';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { useScene } from '@/hooks/motion';
 import autumn from '@/assets/contact.png';
@@ -25,7 +26,10 @@ const links = [
 export function ContactSection() {
   return (
     <section className="closing" ref={useScene()}>
-      <img loading="lazy" width="1672" height="941" src={autumn} alt="" />
+      <picture className="contents">
+        <source type="image/webp" srcSet={autumnWeb} />
+        <img loading="lazy" width="1672" height="941" src={autumn} alt="" />
+      </picture>
       <div className="lantern push" aria-hidden>
         <i />
       </div>

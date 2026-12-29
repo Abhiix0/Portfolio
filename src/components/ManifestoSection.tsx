@@ -1,3 +1,5 @@
+import narrowWeb from '@/assets/about-mobile.webp';
+import wideWeb from '@/assets/about.webp';
 import {
   Code,
   Brain,
@@ -22,6 +24,12 @@ export function ManifestoSection() {
   return (
     <section ref={useScene()} className="identity">
       <picture>
+        <source
+          media="(max-width: 850px)"
+          type="image/webp"
+          srcSet={narrowWeb}
+        />
+        <source type="image/webp" srcSet={wideWeb} />
         <source media="(max-width: 850px)" srcSet={narrow} />
         <img src={wide} alt="" width="1672" height="941" />
       </picture>

@@ -1,3 +1,5 @@
+import narrowWeb from '@/assets/quote-mobile.webp';
+import wideWeb from '@/assets/Quote.webp';
 import { useScene } from '@/hooks/motion';
 import wide from '@/assets/Quote.png';
 import narrow from '@/assets/quote-mobile.png';
@@ -6,6 +8,12 @@ export function QuoteSection() {
   return (
     <section className="passage" ref={useScene()}>
       <picture>
+        <source
+          media="(max-width: 700px)"
+          type="image/webp"
+          srcSet={narrowWeb}
+        />
+        <source type="image/webp" srcSet={wideWeb} />
         <source media="(max-width: 700px)" srcSet={narrow} />
         <img
           loading="lazy"
