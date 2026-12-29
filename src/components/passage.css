@@ -1,0 +1,53 @@
+.passage {
+  height: 100svh;
+  position: relative;
+  overflow: clip;
+  background: #100d0b;
+}
+.passage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 78% 54%;
+}
+.passage a {
+  position: absolute;
+  left: 7%;
+  bottom: 8%;
+  font: 14px monospace;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 16px 0;
+  text-shadow: 0 1px 4px black;
+}
+.passage .spark {
+  box-shadow: 0 0 6px 2px #ffac54;
+  opacity: 0.9;
+}
+.mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 14% at 38% 66%, #c8c3c421, transparent),
+    linear-gradient(#080808, transparent 14% 75%, #080808);
+  animation: float 15s ease-in-out alternate infinite;
+}
+.leaf {
+  position: absolute;
+  width: 17px;
+  height: 12px;
+  border-radius: 95% 0;
+  background: linear-gradient(140deg, #9b3c21, #360c05);
+  animation: fall 15s linear infinite;
+}
+@keyframes fall {
+  0% {
+    transform: translate(-7vw, -90vh) rotate(0deg);
+  }
+  50% {
+    transform: translate(7vw, 0) rotate(190deg);
+  }
+  100% {
+    transform: translate(-2vw, 110vh) rotate(480deg);
+  }
+}
