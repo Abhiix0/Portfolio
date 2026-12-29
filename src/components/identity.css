@@ -63,3 +63,22 @@
     padding: 20px 6vw 64px;
   }
 }
+
+.identity {
+  overflow: clip;
+}
+.identity .leaf {
+  left: 32%;
+  top: 75%;
+  animation: none;
+  transform: rotate(32deg);
+  box-shadow:
+    28px 12px #622f21,
+    -14px 35px #44211c;
+}
+@media (max-width: 850px) {
+  .identity .leaf {
+    top: 18%;
+    left: 80%;
+  }
+}

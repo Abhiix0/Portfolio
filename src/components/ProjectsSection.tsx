@@ -1,12 +1,45 @@
 import { ReexistChapter } from './ReexistChapter';
 import { HavocChapter } from './HavocChapter';
 import { SpawnChapter } from './SpawnChapter';
+import { useLayoutEffect, useRef, useContext } from 'react';
+import gsap from 'gsap';
+import { Still } from '@/hooks/motion';
 import { projects } from '@/data/projects';
 import { ArrowUpRight } from 'lucide-react';
 import './chapters.css';
 export function ProjectsSection() {
+  const root = useRef<HTMLDivElement>(null);
+  const still = useContext(Still);
+  useLayoutEffect(() => {
+    if (still) return;
+    const context = gsap.context(() => {
+      const sections = gsap.utils.toArray<HTMLElement>(
+        '.chapter',
+        root.current,
+      );
+      for (const section of sections) {
+        const thread = section.querySelector('.thread');
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: 'top bottom',
+              end: 'top 8%',
+              scrub: true,
+            },
+          })
+          .fromTo(
+            thread,
+            { scaleY: 0.08, opacity: 0 },
+            { scaleY: 1, opacity: 1, duration: 0.48 },
+          )
+          .to(thread, { y: 45, scaleY: 0.05, opacity: 0, duration: 0.52 });
+      }
+    }, root);
+    return () => context.revert();
+  }, [still]);
   return (
-    <div className="work">
+    <div className="work" ref={root}>
       {projects.map((project) => (
         <section
           id={project.id}
@@ -14,6 +47,7 @@ export function ProjectsSection() {
           className="chapter"
           aria-labelledby={project.id + '-title'}
         >
+          <i className="thread" aria-hidden />
           <nav aria-label={project.title + ' project navigation'}>
             {projects.map((item) => (
               <a

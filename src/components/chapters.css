@@ -132,3 +132,37 @@
     margin: auto;
   }
 }
+
+.chapter > .thread {
+  position: absolute;
+  top: 0;
+  left: 72%;
+  height: 76px;
+  width: 2px;
+  transform-origin: top;
+  background: linear-gradient(transparent, var(--accent));
+  box-shadow: 0 7px 15px var(--accent);
+  pointer-events: none;
+}
+.still .thread {
+  display: none;
+}
+.chapter h2 {
+  font-weight: 300;
+}
+#havoc:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(175deg, transparent 0 18px, #edb8a209 19px 20px),
+    linear-gradient(transparent, #070606);
+}
+@media (max-width: 900px) {
+  .chapter > .thread {
+    left: 94%;
+  }
+}

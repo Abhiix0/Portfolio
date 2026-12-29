@@ -41,8 +41,11 @@ function Index() {
       }
     });
     window.addEventListener('hashchange', jump);
+    const shell = main.current!;
+    shell.addEventListener('load', refresh, true);
     return () => {
       active = false;
+      shell.removeEventListener('load', refresh, true);
       observer.disconnect();
       cancelAnimationFrame(frame);
       media.removeEventListener('change', change);
@@ -79,12 +82,7 @@ function Index() {
             )}
             <MobileMenu />
           </header>
-          <main
-            ref={main}
-            onLoad={(e) => {
-              if (e.target instanceof HTMLImageElement) ScrollTrigger.refresh();
-            }}
-          >
+          <main ref={main}>
             <HeroSection />
             <div id="about">
               <ManifestoSection />

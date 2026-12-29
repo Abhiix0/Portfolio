@@ -67,7 +67,7 @@ export function SpawnChapter() {
           <svg aria-hidden viewBox="0 0 400 120" preserveAspectRatio="none">
             {files.map((file, i) => (
               <path
-                className="draw"
+                className="draw desktop-path"
                 key={file}
                 pathLength="1"
                 d={

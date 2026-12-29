@@ -33,6 +33,7 @@ export function ManifestoSection() {
         <source media="(max-width: 850px)" srcSet={narrow} />
         <img src={wide} alt="" width="1672" height="941" />
       </picture>
+      <i className="leaf" aria-hidden />
       <div className="stack">
         <h2>Technical Stack</h2>
         <p>I build developer tools, resilience experiments and AI systems.</p>

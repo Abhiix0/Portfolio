@@ -19,7 +19,6 @@
 }
 .greeting {
   position: relative;
-  pointer-events: none;
 }
 .greeting h1 {
   font-size: clamp(48px, min(6.35vw, 10vh), 134px);
@@ -36,7 +35,7 @@
   overflow: hidden;
   padding-right: 0.12em;
 }
-.line:first-of-type + .line {
+.greeting h1 span:nth-child(2) {
   color: white;
   font-weight: 400;
 }
@@ -131,10 +130,20 @@
   }
   .bubble {
     margin-left: 22%;
-    margin-top: 45vh;
+    margin-top: 40svh;
     scale: 0.55;
   }
   .down {
     bottom: 4%;
+  }
+}
+
+@media (max-width: 700px) {
+  .listener {
+    width: min(84vw, 40svh);
+  }
+  .bubble {
+    margin-left: 20%;
+    scale: 0.48;
   }
 }
