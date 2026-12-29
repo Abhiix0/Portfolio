@@ -60,66 +60,28 @@ The site blends storytelling, motion design, ambient audio, interactive cursor e
 
 ## Featured Projects
 
-### 🚀 Spawn
+* [Spawn](https://github.com/Abhiix0/Spawn) pairs Python project generation with inspection and diagnostics.
+* [HAVOC](https://github.com/Abhiix0/Havoc) investigates controlled failures in isolated workloads on Windows.
+* [RE:EXIST](https://github.com/Abhiix0/RE-EXIST) combines evidence about unmet needs and dormant software in one collaborative research project.
 
-A developer CLI that eliminates repetitive Python project setup and creates production-ready environments in seconds.
+All three demonstrations use local illustrative data. Engineering notes link to the source.
 
-**Stack**
+## Verification
 
-* Python
-* Typer
-* Rich
-* Automation
-* Developer Tooling
+Use Node 24.13 and npm 11.6. Run the following from the checkout with Chrome installed. CI installs Playwright Chromium.
 
-**Repository**
-
-```bash
-https://github.com/Abhiix0/Spawn
+```sh
+npm ci --no-audit --no-fund
+npm run lint -- --max-warnings 0
+npm run typecheck
+npm run build
+npm run test:e2e
+git diff --check
 ```
 
----
+Playwright serves the production bundle on port 4189. Check keyboard focus, reduced motion, audio, chapter controls and history. Compare desktop and phone crops after changes to the artwork.
 
-### 📊 Placement Intelligence System (PIS)
-
-An ML-powered platform that evaluates placement readiness using coding activity, GitHub signals, and predictive analytics.
-
-**Stack**
-
-* Python
-* PostgreSQL
-* FastAPI
-* Machine Learning
-* Streamlit
-* Data Engineering
-
-**Repository**
-
-```bash
-https://github.com/Abhiix0/PIS
-```
-
----
-
-### 🤖 AI Data Analyst
-
-A multi-agent analytics platform that transforms datasets into insights, visualizations, and AI-generated reports.
-
-**Stack**
-
-* Python
-* Streamlit
-* Multi-Agent Systems
-* Data Analytics
-* LLM Workflows
-
-**Repository**
-
-```bash
-https://github.com/Abhiix0/AI-Data-Analyst
-```
-
----
+The original portfolio artwork and ambient track live in `src/assets`. WebP derivatives were encoded at original dimensions with Pillow, RGB mode and quality 87. The original files remain picture fallbacks.
 
 ## Project Structure
 
@@ -133,10 +95,9 @@ src/
 │   ├── ProjectsSection
 │   ├── ContactSection
 │   └── CustomCursor
-├── contexts/
+├── data/
 ├── hooks/
 ├── pages/
-├── types/
 └── lib/
 ```
 
@@ -147,14 +108,14 @@ src/
 ### Clone the repository
 
 ```bash
-git clone <your-repository-url>
-cd portfolio
+git clone https://github.com/Abhiix0/Portfolio.git
+cd Portfolio
 ```
 
 ### Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Start development server
@@ -213,7 +174,7 @@ The project combines frontend engineering practices with interactive design prin
 **LinkedIn**
 
 ```text
-https://www.linkedin.com/in/abhinav-sai-g-942bb5333
+https://www.linkedin.com/in/abhiinavsaig
 ```
 
 **GitHub**
