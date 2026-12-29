@@ -39,16 +39,35 @@
     --glow: 0 0% 100%;
     --glow-subtle: 0 0% 50%;
     --ambient: 0 0% 8%;
-    
+
     /* Gradients */
-    --gradient-radial: radial-gradient(ellipse at center, hsl(0 0% 10%) 0%, hsl(0 0% 2%) 100%);
-    --gradient-ambient: linear-gradient(180deg, hsl(0 0% 0%) 0%, hsl(0 0% 0%) 50%, hsl(0 0% 4%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 8%) 0%, hsl(0 0% 4%) 100%);
-    --gradient-glow: radial-gradient(circle at center, hsl(0 0% 25% / 0.3) 0%, transparent 70%);
-    
+    --gradient-radial: radial-gradient(
+      ellipse at center,
+      hsl(0 0% 10%) 0%,
+      hsl(0 0% 2%) 100%
+    );
+    --gradient-ambient: linear-gradient(
+      180deg,
+      hsl(0 0% 0%) 0%,
+      hsl(0 0% 0%) 50%,
+      hsl(0 0% 4%) 100%
+    );
+    --gradient-card: linear-gradient(
+      145deg,
+      hsl(0 0% 8%) 0%,
+      hsl(0 0% 4%) 100%
+    );
+    --gradient-glow: radial-gradient(
+      circle at center,
+      hsl(0 0% 25% / 0.3) 0%,
+      transparent 70%
+    );
+
     /* Shadows */
-    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.8), 0 0 40px -8px hsl(0 0% 20% / 0.2);
-    --shadow-card-hover: 0 20px 40px -8px hsl(0 0% 0% / 0.9), 0 0 60px -10px hsl(0 0% 30% / 0.3);
+    --shadow-card:
+      0 4px 20px -4px hsl(0 0% 0% / 0.8), 0 0 40px -8px hsl(0 0% 20% / 0.2);
+    --shadow-card-hover:
+      0 20px 40px -8px hsl(0 0% 0% / 0.9), 0 0 60px -10px hsl(0 0% 30% / 0.3);
     --shadow-glow: 0 0 30px hsl(0 0% 50% / 0.15);
     --shadow-glow-strong: 0 0 50px hsl(0 0% 60% / 0.25);
 
@@ -85,7 +104,9 @@
   }
 
   @media (min-width: 768px) {
-    html, body, * {
+    html,
+    body,
+    * {
       cursor: none !important;
     }
   }
@@ -105,9 +126,16 @@
   .glow-border::before {
     content: '';
     @apply absolute inset-0 rounded-[inherit] pointer-events-none;
-    background: linear-gradient(135deg, hsl(0 0% 30% / 0.1) 0%, transparent 50%, hsl(0 0% 30% / 0.1) 100%);
+    background: linear-gradient(
+      135deg,
+      hsl(0 0% 30% / 0.1) 0%,
+      transparent 50%,
+      hsl(0 0% 30% / 0.1) 100%
+    );
     padding: 1px;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     mask-composite: xor;
     -webkit-mask-composite: xor;
   }
@@ -130,7 +158,11 @@
   /* Text gradient effect */
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 60%) 100%);
+    background-image: linear-gradient(
+      135deg,
+      hsl(0 0% 100%) 0%,
+      hsl(0 0% 60%) 100%
+    );
   }
 
   /* Ambient background section */
@@ -217,7 +249,8 @@
 
 /* Keyframes */
 @keyframes breathe {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
@@ -228,7 +261,8 @@
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -237,7 +271,8 @@
 }
 
 @keyframes float-subtle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
   25% {
@@ -285,11 +320,16 @@
 }
 
 @keyframes glow-pulse {
-  0%, 100% {
-    box-shadow: 0 0 20px hsl(0 0% 30% / 0.2), inset 0 0 20px hsl(0 0% 30% / 0.05);
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px hsl(0 0% 30% / 0.2),
+      inset 0 0 20px hsl(0 0% 30% / 0.05);
   }
   50% {
-    box-shadow: 0 0 40px hsl(0 0% 40% / 0.3), inset 0 0 30px hsl(0 0% 40% / 0.1);
+    box-shadow:
+      0 0 40px hsl(0 0% 40% / 0.3),
+      inset 0 0 30px hsl(0 0% 40% / 0.1);
   }
 }
 
@@ -330,16 +370,32 @@
 
 /* BubbleField animation */
 @keyframes bubble-rise {
-  0%   { transform: translateY(0px);   opacity: 0; }
-  8%   { opacity: var(--bop); }
-  85%  { opacity: var(--bop); }
-  100% { transform: translateY(-110vh); opacity: 0; }
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--bop);
+  }
+  85% {
+    opacity: var(--bop);
+  }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
 }
 
 /* ManifestoSection profile ripple */
 @keyframes profile-ripple {
-  0%   { transform: scale(1);   opacity: 0.55; }
-  100% { transform: scale(2.4); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
 }
 
 .profile-ripple-ring {
@@ -353,8 +409,15 @@
 
 /* ManifestoSection status dot */
 @keyframes status-pulse {
-  0%, 100% { opacity: 1;   transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(1.5); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.5);
+  }
 }
 
 .status-dot {
@@ -364,4 +427,12 @@
   background: #4ade80;
   flex-shrink: 0;
   animation: status-pulse 2s ease-in-out infinite;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+:focus-visible {
+  outline: 2px solid #ffb483;
+  outline-offset: 4px;
 }
