@@ -1,3 +1,4 @@
+import { ReexistChapter } from './ReexistChapter';
 import { HavocChapter } from './HavocChapter';
 import { SpawnChapter } from './SpawnChapter';
 import { projects } from '@/data/projects';
@@ -30,6 +31,7 @@ export function ProjectsSection() {
             <p>{project.purpose}</p>
           </header>
           <div className="demo">
+            {project.id === 're-exist' && <ReexistChapter />}
             {project.id === 'havoc' && <HavocChapter />}
             {project.id === 'spawn' && <SpawnChapter />}
           </div>

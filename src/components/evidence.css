@@ -1,0 +1,30 @@
+.streams {
+  margin-top: 42px;
+  background: radial-gradient(ellipse closest-side, #e1904226, transparent);
+}
+.labels {
+  display: flex;
+  justify-content: space-between;
+  font: 14px monospace;
+  letter-spacing: 0.14em;
+  color: #ceadef;
+}
+.labels span + span {
+  color: #ffbd79;
+}
+.streams svg {
+  width: 100%;
+  overflow: visible;
+}
+.streams svg > g {
+  transition: opacity 0.2s;
+}
+.ember {
+  fill: #ffedd4;
+  stroke: #ffbc76;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 14px #ff8b1e) drop-shadow(0 0 5px #ffb56a);
+}
+#re-exist .demo p {
+  min-height: 6.6em;
+}
