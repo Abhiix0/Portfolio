@@ -1,3 +1,4 @@
+import { SpawnChapter } from './SpawnChapter';
 import { projects } from '@/data/projects';
 import { ArrowUpRight } from 'lucide-react';
 import './chapters.css';
@@ -27,7 +28,9 @@ export function ProjectsSection() {
             <p className="opening">{project.line}</p>
             <p>{project.purpose}</p>
           </header>
-          <div className="demo"></div>
+          <div className="demo">
+            {project.id === 'spawn' && <SpawnChapter />}
+          </div>
           <footer>
             <details>
               <summary>Engineering notes</summary>
