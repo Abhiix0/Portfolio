@@ -12,6 +12,11 @@ import { useScene } from '@/hooks/motion';
 import wide from '@/assets/about.png';
 import narrow from '@/assets/about-mobile.png';
 import './identity.css';
+const used: Record<number, [string, string]> = {
+  0: ['RE:EXIST', 're-exist'],
+  3: ['HAVOC', 'havoc'],
+  4: ['Spawn', 'spawn'],
+};
 const icons = [Code, Brain, Cylinder, Monitor, Terminal, Cloud, ShieldCheck];
 export function ManifestoSection() {
   return (
@@ -30,6 +35,14 @@ export function ManifestoSection() {
               <h3>
                 <Icon size={17} />
                 {group}
+                {used[index] && (
+                  <a
+                    className="ml-auto underline underline-offset-4 py-3"
+                    href={'#' + used[index][1]}
+                  >
+                    Used in {used[index][0]}
+                  </a>
+                )}
               </h3>
               <p>{terms.split(', ').join('  ·  ')}</p>
             </div>

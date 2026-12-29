@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-export function MobileMenu({ isModalOpen }: { isModalOpen: boolean }) {
+export function MobileMenu() {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const node = dialog.current!;
@@ -16,7 +16,7 @@ export function MobileMenu({ isModalOpen }: { isModalOpen: boolean }) {
     <div className="sm:hidden">
       <button
         aria-label="Open navigation menu"
-        disabled={isModalOpen}
+
         onClick={() => dialog.current?.showModal()}
         className="p-3"
       >

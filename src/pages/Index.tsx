@@ -77,7 +77,7 @@ function Index() {
                 {paused ? <Play size={16} /> : <Pause size={16} />}
               </button>
             )}
-            <MobileMenu isModalOpen={false} />
+            <MobileMenu />
           </header>
           <main
             ref={main}
