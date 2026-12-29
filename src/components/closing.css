@@ -1,0 +1,130 @@
+.closing {
+  min-height: 100svh;
+  padding: 120px 7vw;
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: clip;
+  isolation: isolate;
+  background: #090807;
+}
+.closing:after {
+  content: '';
+  position: absolute;
+  inset: 2vw;
+  border: 1px solid #ffdcba26;
+  pointer-events: none;
+}
+.closing img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.74;
+  z-index: -2;
+}
+.closing h2 {
+  font-size: clamp(36px, 5.2vw, 108px);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+.closing em {
+  font-style: normal;
+  color: #ed895e;
+}
+.closing p {
+  margin: 26px auto 36px;
+  color: #d4c6bd;
+}
+.contacts {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.contacts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 26px;
+  border: 1px solid #ffffff59;
+  border-radius: 6px;
+  background: #090909c9;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.contacts a:is(:hover, :focus-visible) {
+  color: #ffa57b;
+  border-color: currentColor;
+}
+.closing footer {
+  position: absolute;
+  bottom: 9%;
+  font: 14px monospace;
+  letter-spacing: 0.17em;
+}
+.closing .leaf {
+  left: 14%;
+  top: 22%;
+}
+.lantern {
+  position: absolute;
+  right: 7%;
+  top: 32%;
+  width: 60px;
+  height: 70px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, #452314 14px 17px),
+    linear-gradient(#db7038, #ffedb7, #c8733a);
+  box-shadow: 0 0 80px 20px #eb731f55;
+  border: 5px solid #22130e;
+  z-index: -1;
+}
+.lantern:before,
+.lantern:after {
+  content: '';
+  position: absolute;
+  left: -45%;
+  width: 190%;
+  height: 30px;
+  top: -34px;
+  background: #231810;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.lantern:after {
+  top: 100%;
+  background: #181310;
+  height: 40vh;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 4%,
+    60% 4%,
+    64% 100%,
+    36% 100%,
+    40% 4%,
+    0 4%
+  );
+}
+@media (max-width: 850px) {
+  .lantern {
+    scale: 0.45;
+    top: 8%;
+    right: 8%;
+  }
+  .lantern:after {
+    height: 70px;
+  }
+  .contacts a {
+    padding: 12px;
+  }
+  .closing {
+    padding-block: 155px;
+  }
+  .closing footer {
+    bottom: 6%;
+  }
+}
