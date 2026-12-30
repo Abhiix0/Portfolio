@@ -107,7 +107,9 @@ html:has(dialog[open]) {
   outline-offset: 4px;
 }
 html {
-  scroll-padding-top: 68px;
+  --nav-height: calc(68px + env(safe-area-inset-top));
+  --feedback: 180ms;
+  scroll-padding-top: var(--nav-height);
 }
 a,
 button,
@@ -121,9 +123,10 @@ summary {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 12px 5vw;
+  padding: calc(10px + env(safe-area-inset-top)) 5vw 10px;
+  height: var(--nav-height);
   z-index: 40;
-  background: linear-gradient(#050505ef, transparent);
+  background: #070707;
   font-size: 15px;
   text-shadow: 0 1px 4px black;
 }
@@ -178,4 +181,37 @@ summary {
   pointer-events: none;
   margin: -13px;
   mix-blend-mode: difference;
+}
+
+.topbar:after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 14px;
+  background: linear-gradient(#070707, transparent);
+  pointer-events: none;
+}
+a,
+button,
+summary {
+  transition:
+    color var(--feedback),
+    background-color var(--feedback);
+}
+body:has(a:hover, button:hover, summary:hover) .pointer {
+  opacity: 0;
+}
+dialog[open] {
+  animation: enter 0.18s ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
 }
