@@ -1,3 +1,4 @@
+import { lampPosition } from './useContactAtmosphere';
 import { useContext, useLayoutEffect, type RefObject } from 'react';
 import { Still } from './motion';
 import gsap from 'gsap';
@@ -20,25 +21,17 @@ export function useLastEmber(
       end = gsap.utils.selector(contact);
     contact.classList.add('arriving');
     const ctx = gsap.context(() => {
-      // Cover crops from the right edge on desktop and the center on portrait artwork.
       function measure() {
         const frame = root.getBoundingClientRect();
         const source = q('.reasoning')[0].getBoundingClientRect();
-        const portrait = matchMedia('(max-aspect-ratio: 1/1)').matches;
-        const ratio = portrait ? 941 / 1672 : 1672 / 941;
-        const w = Math.max(frame.width, frame.height * ratio),
-          h = w / ratio;
-        const x =
-          (frame.width - w) * (portrait ? 0.5 : 1) +
-          w * (portrait ? 0.856 : 0.928);
-        const y = (frame.height - h) * 0.5 + h * (portrait ? 0.765 : 0.553);
+        const { x, y } = lampPosition(frame.width, frame.height);
         const startX = source.left - frame.left + source.width / 2,
           startY =
             source.top -
             frame.top +
             source.height / 2 -
             Number(gsap.getProperty(q('.evidence-entry')[0], 'y'));
-        gsap.set(bloom, { left: x, top: y });
+
         root.style.setProperty('--origin', startX + 'px ' + startY + 'px');
         return {
           x,
@@ -133,27 +126,50 @@ export function useLastEmber(
           { opacity: 1, scale: 1.6, duration: 8 },
           79,
         )
+        .to(end('.leaves'), { opacity: 0, duration: 6 }, 91)
         .to(bloom, { opacity: 0.65, scale: 1, duration: 8 }, 87)
         .to(traveler, { opacity: 0, scale: 0.4, duration: 6 }, 81)
         .fromTo(
           end('h2 b'),
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 4, stagger: 1.65 },
+          { opacity: 0, y: 9, clipPath: 'inset(100% -5% 0 -5%)' },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: 'inset(0% -5% -18% -5%)',
+            duration: 3.2,
+            stagger: 1.45,
+          },
           91,
         )
         .fromTo(
-          end('h2 span'),
+          end('.talk'),
           { color: '#eeeae4' },
           { color: '#ff9266', duration: 3 },
           94,
         )
         .fromTo(
-          end('a'),
+          end('.social,.copy-address'),
           { opacity: 0, y: 5 },
-          { opacity: 1, y: 0, duration: 3, stagger: 0.75 },
+          { opacity: 1, y: 0, duration: 1.75, stagger: 0.52 },
+          94.6,
+        )
+        .to(
+          bloom,
+          { opacity: 0.98, scale: 1.28, duration: 1.15, yoyo: true, repeat: 1 },
           95,
         )
-        .fromTo(end('small'), { opacity: 0 }, { opacity: 1, duration: 2 }, 98);
+        .fromTo(
+          end('.continuation'),
+          { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+          { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 1.6 },
+          97.3,
+        )
+        .fromTo(
+          end('small'),
+          { opacity: 0 },
+          { opacity: 1, duration: 1.35 },
+          98.65,
+        );
 
       function sync() {
         const { x, y, startX, startY, lift } = layout;
@@ -204,8 +220,6 @@ export function useLastEmber(
       contact.classList.remove('arriving', 'landed');
       root.style.removeProperty('--origin');
       traveler.style.removeProperty('transform');
-      bloom.style.removeProperty('left');
-      bloom.style.removeProperty('top');
     };
   }, [still, ref, ambient, setActive]);
 }

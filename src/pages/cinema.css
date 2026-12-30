@@ -58,7 +58,7 @@ body,
 .scene a:hover,
 .scene summary:hover,
 .listen:hover,
-.closing span {
+.closing .talk {
   color: #ff9266;
 }
 .plate,
@@ -207,19 +207,19 @@ body,
   left: 89%;
   top: 66%;
 }
-.closing div:not(.leaves) {
+.closing .social-row {
   display: flex;
   gap: 3vw;
   margin-top: 7vh;
 }
-.closing a {
+.closing .social {
   padding: 1vw 2vw;
   border: 1px solid #fff6;
   border-radius: 5px;
   background: #1116;
 }
-.closing a:hover,
-.closing a:focus-visible {
+.closing .social:hover,
+.closing .social:focus-visible {
   background: #341b12;
 }
 .closing small {
@@ -278,11 +278,11 @@ body,
   .closing h2 {
     font-size: 7.6vw;
   }
-  .closing a {
+  .closing .social {
     font-size: 12px;
     gap: 4px;
   }
-  .closing div:not(.leaves) {
+  .closing .social-row {
     gap: 2vw;
     margin-top: 4vh;
   }
