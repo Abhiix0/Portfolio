@@ -264,9 +264,10 @@ test('cinematic scenes and stack disclosure', async ({ page }) => {
   await expect(page.locator('.scene')).toHaveCount(7);
   await expect(page.locator('.stack li')).toHaveCount(6);
   await expect(page.locator('.skill').first()).toBeHidden();
-  await page.locator('.stack summary').press('Enter');
+  await page.locator('.stack-trigger').press('Enter');
   await expect(page.locator('.skill').last()).toBeVisible();
-  await page.locator('.stack summary').press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.stack-modal')).toBeHidden();
   await expect(page.locator('.branch')).toHaveCount(9);
   for (const image of await page.locator('.scene picture img').all()) {
     await image.scrollIntoViewIfNeeded();
