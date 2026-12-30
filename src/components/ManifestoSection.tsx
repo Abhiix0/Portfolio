@@ -1,4 +1,4 @@
-import { skills } from '@/data/skills';
+import { StackModal } from './StackModal';
 import { Leaves } from './Plate';
 export function ManifestoSection() {
   return (
@@ -23,15 +23,7 @@ export function ManifestoSection() {
             ),
           )}
         </ul>
-        <details>
-          <summary>Full stack</summary>
-          {skills.map(([group, terms]) => (
-            <div className="skill" key={group}>
-              <h3>{group}</h3>
-              <p>{terms}</p>
-            </div>
-          ))}
-        </details>
+        <StackModal />
       </div>
     </section>
   );
