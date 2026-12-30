@@ -51,7 +51,6 @@
   stroke-dasharray: 1;
   fill: none;
   stroke: currentColor;
-  vector-effect: non-scaling-stroke;
 }
 .branches > svg,
 .root-folder {
@@ -137,5 +136,24 @@
   }
   .terminal pre {
     padding: 15px;
+  }
+}
+
+.terminal .transcript > span {
+  display: block;
+  animation: answer var(--feedback) ease-out;
+}
+@keyframes answer {
+  from {
+    transform: translateY(3px);
+  }
+}
+@media (min-width: 1101px) {
+  .branches span {
+    font-size: 14px;
+  }
+  .branches span:nth-last-child(3) {
+    overflow-wrap: anywhere;
+    max-width: 100%;
   }
 }

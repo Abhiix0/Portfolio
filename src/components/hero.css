@@ -10,7 +10,6 @@
 .listener {
   position: absolute;
   right: 0;
-  bottom: 0;
   width: min(47vw, 73svh);
   filter: invert(1) brightness(0.88);
   mix-blend-mode: screen;

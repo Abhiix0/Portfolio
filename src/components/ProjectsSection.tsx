@@ -8,33 +8,70 @@ import { Still } from '@/hooks/motion';
 import { projects } from '@/data/projects';
 import { ArrowUpRight } from 'lucide-react';
 import './chapters.css';
+// The shared x coordinates carry the eye across consecutive chapter cuts.
+const signals = {
+  spawn: ['M150 1 Q150 44 520 52 T720 100', 'M520 52 Q640 56 610 94'],
+  havoc: [
+    'M720 0 Q720 50 560 50 H590 L600 44 L610 63 L620 29 L630 50 H800 Q840 50 840 100',
+  ],
+  're-exist': [
+    'M840 0 Q840 50 540 50 T300 100',
+    'M840 0 Q840 50 550 54 T420 100',
+  ],
+  contact: ['M300 0 C300 80 900 20 900 100'],
+};
+function Bridge({ to }: { to: keyof typeof signals }) {
+  return (
+    <svg
+      aria-hidden
+      className={'bridge to-' + to}
+      viewBox="0 0 1000 100"
+      preserveAspectRatio="none"
+    >
+      {signals[to].map((path) => (
+        <path key={path} d={path} pathLength="1" className="draw" />
+      ))}
+    </svg>
+  );
+}
 export function ProjectsSection() {
   const root = useRef<HTMLDivElement>(null);
   const still = useContext(Still);
   useLayoutEffect(() => {
     if (still) return;
     const context = gsap.context(() => {
-      const sections = gsap.utils.toArray<HTMLElement>(
-        '.chapter',
+      for (const bridge of gsap.utils.toArray<SVGSVGElement>(
+        '.bridge',
         root.current,
-      );
-      for (const section of sections) {
-        const thread = section.querySelector('.thread');
+      )) {
+        const paths = bridge.querySelectorAll('path');
         gsap
           .timeline({
             scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'top 8%',
+              trigger: bridge,
+              start: 'center 94%',
+              end: 'center 12%',
               scrub: true,
             },
           })
+          .fromTo(bridge, { opacity: 0 }, { opacity: 1, duration: 0.18 })
           .fromTo(
-            thread,
-            { scaleY: 0.08, opacity: 0 },
-            { scaleY: 1, opacity: 1, duration: 0.48 },
+            paths,
+            { strokeDashoffset: 1 },
+            {
+              strokeDashoffset: 0,
+              duration: 0.52,
+              ease: 'none',
+              stagger: 0.04,
+            },
+            0,
           )
-          .to(thread, { y: 45, scaleY: 0.05, opacity: 0, duration: 0.52 });
+          .to(
+            paths,
+            { strokeDashoffset: -1, duration: 0.4, ease: 'power1.in' },
+            0.62,
+          )
+          .to(bridge, { opacity: 0, duration: 0.18 }, 0.88);
       }
     }, root);
     return () => context.revert();
@@ -51,7 +88,7 @@ export function ProjectsSection() {
           {project.id === 'havoc' && (
             <img className="study" loading="lazy" alt="" src={study} />
           )}
-          <i className="thread" aria-hidden />
+          <Bridge to={project.id} />
           <nav aria-label={project.title + ' project navigation'}>
             {projects.map((item) => (
               <a
@@ -94,6 +131,7 @@ export function ProjectsSection() {
           </footer>
         </section>
       ))}
+      <Bridge to="contact" />
     </div>
   );
 }

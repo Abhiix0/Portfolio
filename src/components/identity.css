@@ -130,3 +130,16 @@
     padding-inline: 5vw;
   }
 }
+
+@media (min-width: 851px) {
+  .identity:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    height: 16svh;
+    background: linear-gradient(transparent, #080808);
+    pointer-events: none;
+  }
+}

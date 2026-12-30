@@ -1,6 +1,5 @@
 #havoc {
   isolation: isolate;
-  overflow: clip;
 }
 .system {
   text-align: center;
@@ -107,5 +106,22 @@
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+.system[data-step='1'] > svg:first-of-type path {
+  animation: propagate 0.32s linear;
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .nodes span,
+  .service {
+    background: #110d0d;
+  }
+  .system {
+    margin-top: 12px;
+  }
+  .system svg {
+    height: 48px;
   }
 }

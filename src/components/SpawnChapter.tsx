@@ -85,7 +85,9 @@ export function SpawnChapter() {
             <Folder />
             app
           </div>
-          <div className="folder reveal">root</div>
+          <div className="folder reveal">
+            {choice === 3 ? 'Missing .env' : 'config'}
+          </div>
           <div className="folder reveal">
             <Folder />
             tests
@@ -111,10 +113,12 @@ export function SpawnChapter() {
             </span>
           ))}
         </div>
-        <pre className="transcript" aria-live="polite">
-          {result}
-          <br />
-          {next}
+        <pre className="transcript" aria-live="polite" aria-atomic="true">
+          <span key={command}>
+            {result}
+            <br />
+            {next}
+          </span>
         </pre>
       </div>
       <div className="choices">

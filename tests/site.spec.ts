@@ -208,10 +208,11 @@ test('switching policy preserves the observed run', async ({ page }) => {
     'Inject timeout →',
     'Observe response →',
     'Recover →',
-    'With fallback',
   ]) {
-    await page.getByRole('button', { name, exact: true }).click();
+    await page.getByRole('button', { name, exact: true }).press('Enter');
   }
+  await expect(page.getByRole('button', { name: 'Reset' })).toBeFocused();
+  await page.getByRole('button', { name: 'With fallback' }).click();
   await expect(page.locator('.prior')).toContainText(
     'request failed → recovered',
   );
@@ -219,4 +220,33 @@ test('switching policy preserves the observed run', async ({ page }) => {
   await expect(page.locator('.log')).not.toContainText('cached data');
   await page.getByRole('button', { name: 'Reset' }).click();
   await expect(page.locator('.prior')).toHaveCount(0);
+});
+
+test('evidence begins with demand and ends with a qualified decision', async ({
+  page,
+}) => {
+  await page.goto('/#re-exist');
+  const result = page.locator('#re-exist [role=status]');
+  await expect(result).toContainText('Issue threads');
+  await page.getByRole('button', { name: 'Afterlife', exact: true }).click();
+  await expect(result).toContainText('license');
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await expect(result).toContainText('Inconclusive');
+});
+test('static chapters retain their content and load both environmental plates', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#spawn');
+  await expect(page.locator('.branches')).toContainText('api/routes/health.py');
+  await expect(page.locator('.bridge').first()).toHaveCSS('opacity', '0');
+  for (const image of ['.study', '.lantern']) {
+    const art = page.locator(image);
+    await art.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => art.evaluate((e: HTMLImageElement) => e.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('.skill')).toHaveCount(7);
 });

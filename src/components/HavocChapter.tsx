@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { useDiagram } from '@/hooks/useDiagram';
 import './havoc.css';
 const stages = ['Baseline', 'Fault', 'Response', 'Recovery'];
 export function HavocChapter() {
+  const reset = useRef<HTMLButtonElement>(null);
   const [fallback, setFallback] = useState(false);
   const [step, setStep] = useState(0);
   const [manual, setManual] = useState(false);
@@ -42,7 +43,6 @@ export function HavocChapter() {
     <>
       <small>Simulation · Dependency timeout</small>
       <div className="console-actions">
-        {' '}
         <div className="choices">
           {['Fragile', 'With fallback'].map((label, i) => (
             <button
@@ -61,6 +61,7 @@ export function HavocChapter() {
             <button
               onClick={() => {
                 setManual(true);
+                if (step === 2) reset.current?.focus({ preventScroll: true });
                 setStep(step + 1);
               }}
             >
@@ -68,6 +69,7 @@ export function HavocChapter() {
             </button>
           )}
           <button
+            ref={reset}
             onClick={() => {
               setStep(0);
               setFallback(false);

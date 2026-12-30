@@ -15,23 +15,47 @@ export function useDiagram(manual: boolean, replay = 0) {
               scrollTrigger: {
                 trigger: node,
                 start: 'top 96%',
-                end: 'center 58%',
+                end: 'top 54%',
                 scrub: true,
               },
             },
       );
-      timeline
-        .from('.draw', {
+      if (node.classList.contains('terminal')) {
+        timeline
+          .from('.branches > svg:first-of-type path', {
+            strokeDashoffset: 1,
+            duration: 0.3,
+            ease: 'none',
+          })
+          .from('.folder', { opacity: 0.7, y: 4, duration: 0.18 }, '-=.08')
+          .from('.branches > svg:last-of-type path', {
+            strokeDashoffset: 1,
+            duration: 0.3,
+            stagger: 0.035,
+            ease: 'none',
+          })
+          .from(
+            '.branches span',
+            { opacity: 0.72, y: 4, stagger: 0.05, duration: 0.18 },
+            '-=.14',
+          )
+          .from('.transcript', { opacity: 0.75, duration: 0.16 });
+      } else if (node.classList.contains('streams')) {
+        timeline
+          .from('.draw', { strokeDashoffset: 1, duration: 0.76, ease: 'none' })
+          .from(
+            '.reveal',
+            { opacity: 0, stagger: 0.012, duration: 0.38 },
+            0.15,
+          );
+      } else {
+        timeline.from('.draw', {
           strokeDashoffset: 1,
-          duration: 0.65,
-          stagger: 0.035,
+          duration: 0.48,
+          stagger: 0.16,
           ease: 'none',
-        })
-        .from(
-          '.reveal',
-          { opacity: 0.12, y: 5, stagger: 0.06, duration: 0.4 },
-          '-=.24',
-        );
+        });
+      }
     }, node);
     return () => context.revert();
   }, [manual, replay, still]);
