@@ -238,9 +238,9 @@ function awaken(
       h: rect.height,
     };
   };
-  gsap.set(q('.repos, .explore > summary'), { opacity: 0 });
+  gsap.set(q('.spawn-meta, .spawn-tools'), { opacity: 0 });
   gsap.set(q('.consoleArt b'), { visibility: 'hidden' });
-  gsap.set(q('.consoleArt span'), { display: 'none' });
+  gsap.set(q('.consoleArt p > span'), { display: 'none' });
   tl.fromTo(
     ember,
     { x: () => source().x, y: () => source().y, opacity: 0 },
@@ -276,33 +276,42 @@ function awaken(
     .fromTo(terminal, { opacity: 0 }, { opacity: 1, duration: 3.4 }, 89.3)
     .set(q('.consoleArt b'), { visibility: 'visible' }, 92)
     .to(ember, { opacity: 0, duration: 0.6 }, 92);
-  q('.consoleArt span').forEach((letter, i) => {
-    tl.set(letter, { display: 'inline' }, 92.5 + i * 0.34);
+  const typing = [
+    0, 0.23, 0.48, 0.68, 0.93, 1.05, 1.44, 1.74, 1.92, 2.16, 2.39, 2.6,
+  ];
+  q('.consoleArt p > span').forEach((letter, i) => {
+    tl.set(letter, { display: 'inline' }, 92.5 + typing[i]);
   });
+  tl.to(
+    q('.consoleArt b'),
+    { opacity: 0, yoyo: true, repeat: 3, duration: 0.2 },
+    95.15,
+  );
   const folders = q('.folder');
+  const branches = q('.branch');
   gsap.set(folders, { opacity: 0 });
-  gsap.set(q('.branch'), { strokeDashoffset: 1 });
-  tl.fromTo(folders[0], { opacity: 0 }, { opacity: 1, duration: 0.85 }, 95.5)
-    .fromTo(
-      q('.branch'),
-      { strokeDashoffset: 1 },
-      { strokeDashoffset: 0, stagger: 0.24, duration: 1.2 },
-      96,
-    )
-    .fromTo(
-      folders.slice(1),
-      { opacity: 0 },
-      { opacity: 1, duration: 0.75, stagger: 0.24 },
-      96.9,
-    )
+  gsap.set(branches, { strokeDashoffset: 1 });
+  gsap.set(q('.file-row'), { opacity: 0 });
+  gsap.set(terminal, { '--reflection': 0 });
+  tl.to(folders[0], { opacity: 1, duration: 0.48 }, 95.95);
+  branches.forEach((branch, i) => {
+    const start = i < 4 ? 96.36 + i * 0.15 : 97.65 + (i - 4) * 0.16;
+    tl.to(branch, { strokeDashoffset: 0, duration: 0.76 }, start).to(
+      folders[i + 1],
+      { opacity: 1, duration: 0.32 },
+      start + 0.72,
+    );
+  });
+  tl.to(q('.file-row'), { opacity: 1, duration: 0.4, stagger: 0.06 }, 99)
+    .to(terminal, { '--reflection': 1, duration: 0.88 }, 99.1)
     .fromTo(
       q('.showcase header'),
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 5, ease: 'power2.out' },
-      94.4,
+      { opacity: 1, y: 0, duration: 2.2, ease: 'power2.out' },
+      97.8,
     )
     .fromTo(
-      q('.repos, .explore > summary'),
+      q('.spawn-meta, .spawn-tools'),
       { opacity: 0 },
       { opacity: 1, duration: 100 - controlsStart },
       controlsStart,
@@ -376,7 +385,6 @@ export function useForest(track: RefObject<HTMLDivElement>) {
         let forestVisible = false,
           terminalVisible = false;
         const sync = () => {
-          project.classList.toggle('approaching', tl.time() < controlsStart);
           ambient.paused(
             !forestVisible || document.hidden || tl.time() >= 86.5,
           );
@@ -403,10 +411,25 @@ export function useForest(track: RefObject<HTMLDivElement>) {
           end: () => '+=' + (node.offsetHeight - stage.offsetHeight),
           scrub: 1.35,
           invalidateOnRefresh: true,
-          onRefresh: (self) => {
-            if (self.progress === 1) tl.progress(1);
+          onUpdate: (self) => {
+            project.classList.toggle(
+              'approaching',
+              self.progress * 100 < controlsStart,
+            );
           },
-          onLeave: (self) => self.getTween()?.progress(1),
+          onRefresh: (self) => {
+            project.classList.toggle(
+              'approaching',
+              self.progress * 100 < controlsStart,
+            );
+            if (self.progress >= 0.999) tl.progress(1);
+            sync();
+          },
+          onLeave: (self) => {
+            self.getTween()?.progress(1);
+            tl.progress(1);
+            sync();
+          },
           onLeaveBack: (self) => self.getTween()?.progress(1),
         });
         return () => {

@@ -36,7 +36,7 @@
 #spawn {
   display: flow-root;
 }
-#spawn.approaching :is(.repos, .explore > summary) {
+#spawn.approaching :is(.spawn-machine, .spawn-left header) {
   pointer-events: none;
 }
 #spawn .to-spawn {
@@ -50,10 +50,6 @@
 .forest-track.live + #projects #spawn .showcase {
   position: sticky;
   top: 0;
-}
-.forest-track.live + #projects #spawn .spawn-stage {
-  height: 200svh;
-  margin-top: -100svh;
 }
 .forest-track.live + #projects,
 .forest-track.live + #projects #spawn {

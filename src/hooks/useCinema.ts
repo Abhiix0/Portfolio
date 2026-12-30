@@ -34,7 +34,10 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
         '.scene',
         root.current,
       )) {
-        if (scene === hero || scene.matches('.passage, #spawn .showcase'))
+        if (
+          scene === hero ||
+          scene.matches('.passage, #spawn .showcase, #havoc .showcase')
+        )
           continue;
         const q = gsap.utils.selector(scene);
         const tl = gsap.timeline({
@@ -75,33 +78,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             },
             0,
           );
-        if (q('.wire').length)
-          tl.from(
-            q('.wire'),
-            { strokeDasharray: 1, strokeDashoffset: 1, duration: 1 },
-            0.3,
-          )
-            .from(
-              q('.failure'),
-              {
-                color: '#eeeae4',
-                filter: 'none',
-                stagger: 0.22,
-                duration: 0.35,
-              },
-              1.45,
-            )
-            .to(
-              q('.failure'),
-              {
-                filter: 'none',
-                color: '#c6ebd6',
-                duration: 0.45,
-                yoyo: true,
-                repeat: 1,
-              },
-              2.65,
-            );
         if (q('.trails').length) {
           q('.trails i').forEach((el, i) =>
             tl
