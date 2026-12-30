@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test --project=chromium",
+    "test:smoke": "playwright test continuity.spec.ts stack.spec.ts site.spec.ts --grep \"chapter anchors|interrupted scrubs|compact touch|explicit anchors|direct section|reload restores|static bubbles|full stack modal|menu releases|demos, notes\""
   },
   "dependencies": {
     "@fontsource-variable/raleway": "^6.0.1",
