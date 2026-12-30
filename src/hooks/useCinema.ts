@@ -11,7 +11,16 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
         ease: 'power2.out',
         clipPath: 'inset(0 0 100% 0)',
       };
-      gsap.from('h1 span:not(:first-child)', { ...reveal, stagger: 0.16 });
+      gsap.to('.listener .cue', {
+        autoAlpha: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: '20% top',
+          scrub: true,
+        },
+      });
       gsap.to('.intro h1', {
         opacity: 0.2,
         scrollTrigger: {
@@ -25,6 +34,7 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
         '.scene',
         root.current,
       )) {
+        if (scene === hero) continue;
         const q = gsap.utils.selector(scene);
         const tl = gsap.timeline({
           scrollTrigger: {

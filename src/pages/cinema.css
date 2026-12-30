@@ -89,7 +89,7 @@ body,
   display: block;
   width: max-content;
 }
-.listener h1 span:nth-child(2) {
+.listener h1 > span:nth-child(2) {
   font-weight: 410;
   color: white;
 }
@@ -680,4 +680,44 @@ body,
   #havoc .explore summary {
     top: 33svh;
   }
+}
+.living {
+  display: inline-block;
+  position: relative;
+  transform-origin: left center;
+}
+.living i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  font-style: normal;
+  opacity: 0;
+  color: transparent;
+  background: linear-gradient(105deg, transparent 35%, #fffdf2 50%, transparent 65%) 100% 50% / 300% 100%;
+  background-clip: text;
+}
+.listener .cue {
+  gap: 7px;
+}
+.listener .cue:hover {
+  color: white;
+}
+.listener.running .cue:hover span {
+  translate: 0 3px;
+}
+.listener.running .cue span {
+  transition: translate .35s ease;
+}
+.listener.running .cue i {
+  display: block;
+  font-style: normal;
+  animation: invite 3s ease-in-out infinite;
+}
+.listener:not(.running) .cue i {
+  font-style: normal;
+}
+@keyframes invite {
+  0%, 85%, 100% { transform: translateY(0); opacity: .65; }
+  42% { transform: translateY(6px); opacity: 1; }
 }
