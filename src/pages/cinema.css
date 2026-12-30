@@ -92,8 +92,8 @@ body,
   font-weight: 410;
   color: white;
 }
-.intro p {
-  margin: 3svh 0;
+.intro .listen {
+  margin-top: clamp(36px, 4.6svh, 48px);
 }
 .listen svg {
   border: 1px solid;
@@ -254,6 +254,9 @@ body,
 @media (max-aspect-ratio: 1/1) {
   .intro {
     padding: 16svh 0 0 6vw;
+  }
+  .intro .listen {
+    margin-top: clamp(24px, 3.3svh, 32px);
   }
   .listener h1 {
     font-size: min(10.5vw, 7.8svh);
@@ -584,16 +587,10 @@ body,
   .showcase p {
     margin-top: 0.6vh;
   }
-  .intro p {
-    margin: 2vh 0;
-  }
 }
 @media (max-height: 550px) and (orientation: landscape) {
   .listener .cue {
     bottom: 0;
-  }
-  .intro p {
-    margin: 1vh 0;
   }
   .intro {
     padding-bottom: 4vh;

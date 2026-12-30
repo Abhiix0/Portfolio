@@ -21,7 +21,7 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
         clipPath: 'inset(0 0 100% 0)',
       };
       gsap.from('h1 span:not(:first-child)', { ...reveal, stagger: 0.16 });
-      gsap.to('.intro h1, .intro p', {
+      gsap.to('.intro h1', {
         opacity: 0.2,
         scrollTrigger: {
           trigger: hero,

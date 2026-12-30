@@ -33,7 +33,6 @@ export function HeroSection() {
             ),
           )}
         </h1>
-        <p>Watching clouds. Solving problems.</p>
         <PlayButton />
       </div>
       <a className="cue" href="#about">
