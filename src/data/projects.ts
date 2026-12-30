@@ -3,6 +3,8 @@ export const projects = [
   {
     id: 'spawn',
     title: 'SPAWN',
+    decision:
+      'I separated inspection from repair so you can explore a repo without changing it.',
     act: 'Create',
     line: 'Everything begins somewhere.',
     purpose:
@@ -19,6 +21,8 @@ export const projects = [
   {
     id: 'havoc',
     title: 'HAVOC',
+    decision:
+      'I track cleanup separately. A passing test can still leave a container behind.',
     act: 'Break',
     line: 'Break it. Understand it. Make it stronger.',
     purpose:
@@ -34,6 +38,8 @@ export const projects = [
   {
     id: 're-exist',
     title: 'RE:EXIST',
+    decision:
+      'We built one agent together. I worked on AFTERLIFE, memory, integrations and the CLI.',
     act: 'Revive',
     line: 'Before the first commit. Beyond the last.',
     purpose:

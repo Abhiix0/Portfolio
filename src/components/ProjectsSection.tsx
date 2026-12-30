@@ -1,3 +1,4 @@
+import study from '@/assets/study.webp';
 import { ReexistChapter } from './ReexistChapter';
 import { HavocChapter } from './HavocChapter';
 import { SpawnChapter } from './SpawnChapter';
@@ -47,11 +48,15 @@ export function ProjectsSection() {
           className="chapter"
           aria-labelledby={project.id + '-title'}
         >
+          {project.id === 'havoc' && (
+            <img className="study" loading="lazy" alt="" src={study} />
+          )}
           <i className="thread" aria-hidden />
           <nav aria-label={project.title + ' project navigation'}>
             {projects.map((item) => (
               <a
                 key={item.id}
+                aria-label={item.act + ' · ' + item.title}
                 href={'#' + item.id}
                 aria-current={item.id === project.id ? 'location' : undefined}
               >
@@ -63,6 +68,7 @@ export function ProjectsSection() {
             <h2 id={project.id + '-title'}>{project.title}</h2>
             <p className="opening">{project.line}</p>
             <p>{project.purpose}</p>
+            <p className="decision">{project.decision}</p>
           </header>
           <div className="demo">
             {project.id === 're-exist' && <ReexistChapter />}
