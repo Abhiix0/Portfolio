@@ -3,9 +3,7 @@ import Index from './pages/Index';
 import NotFound from './pages/NotFound';
 
 const App = () => (
-  <BrowserRouter
-    future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-  >
+  <BrowserRouter>
     <div className="relative">
       <Routes>
         <Route path="/" element={<Index />} />
