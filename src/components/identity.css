@@ -6,10 +6,10 @@
 .identity picture {
   display: block;
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: var(--nav-height);
+  height: calc(100svh - var(--nav-height));
   z-index: -1;
-  margin-bottom: -100svh;
+  margin-bottom: calc(var(--nav-height) - 100svh);
 }
 .identity img {
   width: 100%;
@@ -20,7 +20,7 @@
 }
 .stack {
   padding: 6vw 7vw 6vw 50%;
-  font-size: clamp(16px, 1.18vw, 18px);
+  font-size: clamp(17px, 1.28vw, 20px);
   line-height: 1.55;
 }
 .stack h2 {
@@ -35,14 +35,14 @@
 }
 .skill {
   border-top: 1px solid #ffffff26;
-  padding: 16px 0;
+  padding: 12px 0;
 }
 .skill h3 {
   display: flex;
   align-items: center;
   gap: 10px;
   color: #dbac95;
-  font-size: 14px;
+  font-size: 16px;
   margin-bottom: 6px;
   font-weight: 400;
 }
@@ -67,18 +67,66 @@
 .identity {
   overflow: clip;
 }
-.identity .leaf {
-  left: 32%;
-  top: 75%;
-  animation: none;
-  transform: rotate(32deg);
-  box-shadow:
-    28px 12px #622f21,
-    -14px 35px #44211c;
+
+.signature {
+  display: block;
+  color: #e1af96;
+  letter-spacing: 0.19em;
+  font: 15px monospace;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.skill p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 1.05em;
+}
+.skill a {
+  font-size: 14px;
+  color: #ecdaca;
+}
+.skill:focus-within,
+.skill:has(a:hover) {
+  border-color: #d89575;
+  color: #ffd8bb;
+}
+@media (min-width: 851px) {
+  .identity picture:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        #060606 0%,
+        transparent 16%,
+        transparent 84%,
+        #060606
+      ),
+      linear-gradient(90deg, #060606 0 8%, transparent 17%);
+  }
+  .identity img {
+    object-position: 12% center;
+  }
 }
 @media (max-width: 850px) {
-  .identity .leaf {
-    top: 18%;
-    left: 80%;
+  .identity picture {
+    top: 0;
+  }
+  .skill h3 {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .skill a {
+    margin-left: 0;
+  }
+  .skill p {
+    font-size: 16px;
+  }
+  .skill:first-of-type p {
+    gap: 2px 14px;
+  }
+  .stack {
+    padding-inline: 5vw;
   }
 }
