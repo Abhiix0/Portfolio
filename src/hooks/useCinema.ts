@@ -7,7 +7,7 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
     const context = gsap.context(() => {
       const hero = root.current!.querySelector<HTMLElement>('.listener')!;
       const reveal = {
-        duration: 0.75,
+        duration: 0.6,
         ease: 'power2.out',
         clipPath: 'inset(0 0 100% 0)',
       };
@@ -54,12 +54,12 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
         if (q('.portrait').length)
           tl.from(
             q('.portrait'),
-            { clipPath: 'ellipse(10% 15% at 26% 32%)', duration: 1.35 },
+            { clipPath: 'ellipse(10% 15% at 26% 32%)', duration: 1.08 },
             0,
           ).from(
             q('li'),
-            { opacity: 0, backgroundSize: '0% 1px', stagger: 0.08 },
-            0.45,
+            { opacity: 0, backgroundSize: '0% 1px', duration: 0.4, stagger: 0.064 },
+            0.36,
           );
         if (q('.leaves').length)
           tl.to(
