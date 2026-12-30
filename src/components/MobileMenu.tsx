@@ -16,7 +16,12 @@ export function MobileMenu() {
     <div className="sm:hidden">
       <button
         aria-label="Open navigation menu"
-        onClick={() => dialog.current?.showModal()}
+        onClick={(event) => {
+          // WebKit does not focus buttons on pointer activation. Give the
+          // native dialog the same return target as keyboard activation.
+          event.currentTarget.focus({ preventScroll: true });
+          dialog.current?.showModal();
+        }}
         className="menu-toggle p-3"
       >
         <Menu />
