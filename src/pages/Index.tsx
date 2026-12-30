@@ -90,13 +90,14 @@ function Index() {
       track();
     }
     function rotate() {
-      if (width === innerWidth) return;
-      const target = parked;
       cancelAnimationFrame(frame);
+      if (width === innerWidth) return;
+      const url = location.href;
       frame = requestAnimationFrame(() => {
         if (!active) return;
         width = innerWidth;
-        target?.scrollIntoView({ behavior: 'instant' });
+        if (url === location.href)
+          parked?.scrollIntoView({ behavior: 'instant' });
         cache();
       });
     }
@@ -105,12 +106,43 @@ function Index() {
     window.addEventListener('scroll', track, { passive: true });
     window.addEventListener('resize', rotate);
     function jump() {
+      // The URL can change before WebKit delivers hashchange or resize.
+      // Invalidate the old parking spot even when the new hash is empty.
+      cancelAnimationFrame(frame);
+      parked = undefined;
+      const resized = width !== innerWidth;
+      width = innerWidth;
       const destination = document.getElementById(location.hash.slice(1));
       if (destination) destination.scrollIntoView({ behavior: 'instant' });
+      if (resized) cache();
+      else track();
     }
     const navigation = performance.getEntriesByType('navigation')[0] as
       PerformanceNavigationTiming | undefined;
-    if (navigation?.type !== 'back_forward' && scrollY === 0) jump();
+    // WebKit can restore against the empty root before React commits. Keep a
+    // fallback on this history entry only; native restoration takes priority.
+    function savePosition() {
+      const portfolio = {
+        y: scrollY,
+        width: innerWidth,
+        height: innerHeight,
+        still: !!main.current?.closest('.still'),
+      };
+      history.replaceState({ ...history.state, portfolio }, '');
+    }
+    const saved = history.state?.portfolio;
+    if (navigation?.type !== 'back_forward' && scrollY === 0) {
+      if (
+        navigation?.type === 'reload' &&
+        saved?.width === innerWidth &&
+        saved.height === innerHeight &&
+        saved.still === !!main.current?.closest('.still')
+      ) {
+        window.scrollTo({ top: saved.y, behavior: 'instant' });
+        track();
+      } else jump();
+    }
+    window.addEventListener('pagehide', savePosition);
     if (document.fonts.status === 'loading')
       document.fonts.ready.then(() => {
         if (active) ScrollTrigger.refresh();
@@ -118,6 +150,7 @@ function Index() {
     window.addEventListener('hashchange', jump);
     return () => {
       active = false;
+      window.removeEventListener('pagehide', savePosition);
       cancelAnimationFrame(frame);
       ScrollTrigger.removeEventListener('refresh', cache);
       window.removeEventListener('scroll', track);
