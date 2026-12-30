@@ -1,5 +1,5 @@
 .passage {
-  height: 100svh;
+  height: calc(100svh - var(--nav-height));
   position: relative;
   overflow: clip;
   background: #100d0b;
@@ -26,11 +26,11 @@
 }
 .mist {
   position: absolute;
-  inset: 0;
+  inset: 0 -4%;
   background:
     radial-gradient(ellipse 50% 14% at 38% 66%, #c8c3c421, transparent),
     linear-gradient(#080808, transparent 14% 75%, #080808);
-  animation: float 15s ease-in-out alternate infinite;
+  animation: mist 20s ease-in-out alternate infinite;
 }
 .leaf {
   position: absolute;
@@ -45,9 +45,29 @@
     transform: translate(-7vw, -90vh) rotate(0deg);
   }
   50% {
-    transform: translate(7vw, 0) rotate(190deg);
+    transform: translate(7vw, 0) rotate(137deg) rotateX(55deg);
   }
   100% {
     transform: translate(-2vw, 110vh) rotate(480deg);
   }
+}
+
+@keyframes mist {
+  from {
+    transform: translateX(-2%);
+  }
+  to {
+    transform: translateX(2%);
+  }
+}
+.passage .leaf:nth-child(even) {
+  animation-direction: normal;
+  scale: 0.65;
+  filter: brightness(0.65);
+}
+.passage .leaf:nth-child(odd) {
+  translate: -4vw 0;
+}
+.passage .spark {
+  animation-duration: 17s;
 }
