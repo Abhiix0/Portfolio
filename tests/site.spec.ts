@@ -18,7 +18,7 @@ test('menu releases focus and scroll', async ({ page }) => {
   await expect(open).toBeFocused();
   await open.click();
   await page.setViewportSize({ width: 820, height: 844 });
-  await expect(page.locator('dialog')).toBeHidden();
+  await expect(page.locator('dialog[aria-label="Navigation"]')).toBeHidden();
   await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden');
 });
 
@@ -83,9 +83,9 @@ test('menu isolation, touch and live motion preference', async ({
   await page.getByLabel('Open navigation menu').tap();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
-  await expect(page.locator('dialog')).toHaveJSProperty('open', true);
+  await expect(page.locator('dialog[aria-label="Navigation"]')).toHaveJSProperty('open', true);
   await audit(page);
-  await page.locator('dialog').getByText('Work').tap();
+  await page.locator('dialog[aria-label="Navigation"]').getByText('Work').tap();
   await expect(page).toHaveURL(/#projects$/);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.still')).toHaveCount(1);
