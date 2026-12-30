@@ -18,7 +18,24 @@ function settle(trigger: ScrollTrigger) {
 function resume(trigger: ScrollTrigger) {
   trigger.getTween()?.timeScale(1);
 }
+// Section offsets can be fractional while the scroller and ScrollTrigger
+// round independently. Resolve only the terminal pixel, after scrubbing.
+export function chapterProgress(trigger: ScrollTrigger) {
+  const { start, end, progress } = trigger;
+  const distance = end - start;
+  if (distance > 2) {
+    if (progress * distance <= 1) return 0;
+    if ((1 - progress) * distance <= 1) return 1;
+  }
+  return progress;
+}
+
 export const handoff = {
+  onScrubComplete(trigger: ScrollTrigger) {
+    if (!trigger.vars.endTrigger) return;
+    const progress = chapterProgress(trigger);
+    if (progress !== trigger.progress) trigger.animation?.progress(progress);
+  },
   onLeave: settle,
   onLeaveBack: settle,
   onEnter: resume,

@@ -1,7 +1,7 @@
 import { useContext, useLayoutEffect, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Still, handoff } from './motion';
+import { Still, chapterProgress, handoff } from './motion';
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 type Box = { x: number; y: number; w: number; h: number };
@@ -202,7 +202,7 @@ export function useSpawnTransition(root: RefObject<HTMLDivElement>) {
         onRefresh: (self) => {
           stage.reset();
           rendered = -1;
-          tl.progress(self.progress);
+          tl.progress(chapterProgress(self));
           sync();
         },
         ...handoff,

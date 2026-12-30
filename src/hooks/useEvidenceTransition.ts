@@ -1,7 +1,7 @@
 import { useLayoutEffect, useContext, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Still, handoff } from './motion';
+import { Still, chapterProgress, handoff } from './motion';
 
 export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
   const still = useContext(Still);
@@ -170,7 +170,7 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
           tl.invalidate();
         },
         onRefresh: (self) => {
-          tl.progress(self.progress);
+          tl.progress(chapterProgress(self));
           sync();
         },
         ...handoff,

@@ -1,6 +1,6 @@
 import { lampPosition } from './useContactAtmosphere';
 import { useContext, useLayoutEffect, type RefObject } from 'react';
-import { Still, handoff, observeChapter } from './motion';
+import { Still, chapterProgress, handoff, observeChapter } from './motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -192,7 +192,7 @@ export function useLastEmber(
         scrub: 1.2,
         onRefresh: (self) => {
           layout = measure();
-          tl.progress(self.progress);
+          tl.progress(chapterProgress(self));
           sync();
         },
         ...handoff,
