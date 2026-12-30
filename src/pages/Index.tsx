@@ -11,7 +11,6 @@ import { ContactSection } from '@/components/ContactSection';
 import './cinema.css';
 import { MobileMenu } from '@/components/MobileMenu';
 
-import { Pause, Play } from 'lucide-react';
 import { Still } from '@/hooks/motion';
 function Index() {
   const [paused, setPaused] = useState(false);
@@ -61,6 +60,11 @@ function Index() {
           >
             Skip to work
           </a>
+          {!reduce && (
+            <button className="motion-choice" onClick={() => setPaused(!paused)}>
+              {paused ? 'Resume motion' : 'Pause motion'}
+            </button>
+          )}
           <header className="topbar">
             <a href="#">ASG</a>
             <nav className="hidden sm:flex">
@@ -68,14 +72,6 @@ function Index() {
               <a href="#projects">Work</a>
               <a href="#contact">Contact</a>
             </nav>
-            {!reduce && (
-              <button
-                aria-label={paused ? 'Resume motion' : 'Pause motion'}
-                onClick={() => setPaused(!paused)}
-              >
-                {paused ? <Play size={16} /> : <Pause size={16} />}
-              </button>
-            )}
             <MobileMenu />
           </header>
           <main ref={main}>

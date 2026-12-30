@@ -131,7 +131,6 @@ summary {
   text-shadow: 0 1px 4px black;
 }
 .topbar > a,
-.topbar > button,
 .topbar nav > a {
   display: inline-flex;
   align-items: center;
@@ -149,16 +148,20 @@ summary {
   font-weight: 500;
   margin-right: auto;
 }
-.topbar > a:first-child:after {
-  content: '';
-  height: 1em;
-  width: 1px;
-  background: #dfa57e;
-  margin-left: 14px;
+.topbar nav > a:last-child {
+  padding-right: 0;
 }
-.topbar > button {
-  width: 44px;
-  justify-content: center;
+.motion-choice {
+  position: fixed;
+  z-index: 51;
+  top: 8px;
+  left: 50%;
+  transform: translate(-50%, -150%);
+  background: #111;
+  padding: 12px 18px;
+}
+.motion-choice:focus {
+  transform: translateX(-50%);
 }
 .still *,
 .still *::after,

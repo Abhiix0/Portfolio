@@ -195,10 +195,10 @@ test('manual choices survive motion changes and reverse scrolling', async ({
   const choice = page.getByRole('button', { name: 'Afterlife', exact: true });
   await page.locator('#re-exist summary').click();
   await choice.click();
-  await page.getByLabel('Pause motion').click();
+  await page.getByRole('button', { name: 'Pause motion' }).press('Enter');
   await page.evaluate(() => scrollTo(0, 0));
   await page.setViewportSize({ width: 768, height: 1024 });
-  await page.getByLabel('Resume motion').click();
+  await page.getByRole('button', { name: 'Resume motion' }).press('Enter');
   await page.locator('#re-exist').scrollIntoViewIfNeeded();
   await expect(choice).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.streams svg > g')).toHaveCount(2);
