@@ -62,7 +62,7 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
         defaults: { ease: 'sine.inOut' },
       });
       const controls = q('.settings,.actions,.feedback,.havoc-intro p');
-      const reveal = dest('.showcase header,.trails span,.explore summary');
+      const reveal = dest('.showcase header,.life-labels,.evidence-entry');
       tl.to(controls, { opacity: 0, duration: 13 }, 4)
         .to(q('.drift,.steam'), { opacity: 0.25, duration: 18 }, 2)
         .to(
@@ -77,6 +77,7 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
           19,
         )
         .to(q('.havoc-intro'), { opacity: 0, duration: 21 }, 20)
+        .to(q('.network'), { opacity: 0, duration: 6 }, 38)
         .to(q('.room'), { opacity: 0, duration: 30 }, 18)
         .to(q('.component rect'), { strokeDasharray: '12 16', duration: 9 }, 25)
         .to(q('.component'), { opacity: 0, duration: 10, stagger: 1 }, 31)
@@ -86,6 +87,18 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
           { opacity: 0 },
           { opacity: 1, duration: 20 },
           73,
+        )
+        .fromTo(
+          dest('#re-exist-title'),
+          { clipPath: 'inset(0 100% 0 0)' },
+          { clipPath: 'inset(0 0% 0 0)', duration: 9 },
+          86,
+        )
+        .fromTo(
+          dest('.arrival-glow'),
+          { opacity: 0 },
+          { opacity: 0.6, duration: 4, yoyo: true, repeat: 1 },
+          89,
         )
         .fromTo(
           reveal,

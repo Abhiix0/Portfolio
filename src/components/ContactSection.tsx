@@ -22,23 +22,30 @@ const links = [
 ];
 export function ContactSection() {
   return (
-    <section className="scene closing">
-      <Plate name="07-lantern" />
-      <Leaves />
-      <i className="light" />
-      <h2>
-        If this made sense to you,
-        <br /> we should <span>talk.</span>
-      </h2>
-      <div>
-        {links.map(({ icon: Icon, label, href }) => (
-          <a key={label} href={href}>
-            <Icon size={18} />
-            {label}
-          </a>
-        ))}
-      </div>
-      <small>ASG — {new Date().getFullYear()}</small>
-    </section>
+    <div className="lantern-stage">
+      <section className="scene closing">
+        <i className="mountain-mist" aria-hidden />
+        <i className="traveler" aria-hidden />
+        <Plate name="07-lantern" />
+        <Leaves />
+        <i className="light" />
+        <h2>
+          <b>If this made sense to you,</b>
+          <br />{' '}
+          <b>
+            we should <span>talk.</span>
+          </b>
+        </h2>
+        <div>
+          {links.map(({ icon: Icon, label, href }) => (
+            <a key={label} href={href}>
+              <Icon size={18} />
+              {label}
+            </a>
+          ))}
+        </div>
+        <small>ASG — {new Date().getFullYear()}</small>
+      </section>
+    </div>
   );
 }

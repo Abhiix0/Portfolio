@@ -438,35 +438,6 @@ body,
   width: max(100vw, 177.69svh);
   aspect-ratio: 1672/941;
 }
-.trails span {
-  position: absolute;
-  top: 18%;
-  left: 44%;
-  font: 1.1vw 'IBM Plex Mono';
-  letter-spacing: 0.38em;
-}
-.trails span + span {
-  left: 80%;
-}
-.trails i {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 7px;
-  height: 7px;
-  box-shadow: 0 0 14px 4px #ba97ff;
-  border-radius: 50%;
-  background: white;
-  opacity: 0;
-  offset-path: shape(from 26% 18%, curve to 67% 51% with 49% 39% / 56% 40%);
-}
-.trails i:last-child {
-  box-shadow: 0 0 14px 4px #ffa144;
-  offset-path: shape(from 67% 51%, curve to 99% 30% with 79% 49% / 84% 35%);
-}
-.core {
-  opacity: 0;
-  filter: drop-shadow(0 0 16px #ffb154);
-}
 @media (max-aspect-ratio: 1/1) {
   .showcase header {
     top: 19%;
@@ -506,23 +477,6 @@ body,
   .trails {
     width: max(100vw, 62.55svh);
     aspect-ratio: 992/1586;
-  }
-  .trails svg {
-    display: none;
-  }
-  .trails span {
-    top: 43%;
-    left: 21%;
-    font-size: 2.4vw;
-  }
-  .trails span + span {
-    left: 64%;
-  }
-  .trails i {
-    offset-path: shape(from 12% 48%, curve to 51% 66% with 35% 55% / 39% 63%);
-  }
-  .trails i:last-child {
-    offset-path: shape(from 51% 66%, curve to 88% 52% with 65% 64% / 75% 56%);
   }
 }
 .pose {
@@ -601,14 +555,7 @@ body,
   border: none;
   background: linear-gradient(#fff4, #fff4) bottom left / 100% 1px no-repeat;
 }
-@media (max-aspect-ratio: 1/1) {
-  .trails svg {
-    display: block;
-    position: absolute;
-    top: 48%;
-    left: -16%;
-  }
-}
+
 .explore {
   scroll-margin-top: var(--nav-height);
 }

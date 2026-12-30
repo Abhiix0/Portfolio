@@ -36,7 +36,9 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
       )) {
         if (
           scene === hero ||
-          scene.matches('.passage, #spawn .showcase, #havoc .showcase')
+          scene.matches(
+            '.passage, #spawn .showcase, #havoc .showcase, #re-exist .showcase, .closing',
+          )
         )
           continue;
         const q = gsap.utils.selector(scene);
@@ -48,7 +50,7 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             toggleActions: 'play pause resume reset',
           },
         });
-        if (q('h2').length && !q('.trails').length) tl.from(q('h2'), { ...reveal }, 0);
+        if (q('h2').length) tl.from(q('h2'), { ...reveal }, 0);
         if (q('.portrait').length)
           tl.from(
             q('.portrait'),
@@ -58,12 +60,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             q('li'),
             { opacity: 0, backgroundSize: '0% 1px', stagger: 0.08 },
             0.45,
-          );
-        if (q('.light').length)
-          tl.from(
-            q('.light'),
-            { opacity: 0.2, repeat: 5, yoyo: true, duration: 2.4 },
-            0,
           );
         if (q('.leaves').length)
           tl.to(
@@ -78,23 +74,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             },
             0,
           );
-        if (q('.trails').length) {
-          q('.trails i').forEach((el, i) =>
-            tl
-              .to(
-                el,
-                { offsetDistance: '100%', duration: 1.55, ease: 'sine.inOut' },
-                i * 1.55,
-              )
-              .to(el, { opacity: 1, duration: 0.32 }, i * 1.55)
-              .to(el, { opacity: 0, duration: 0.32 }, i * 1.55 + 1.23),
-          );
-          tl.to(
-            q('.core'),
-            { opacity: 0.85, duration: 0.45, repeat: 1, yoyo: true },
-            1.25,
-          );
-        }
       }
     }, root);
     return () => context.revert();
