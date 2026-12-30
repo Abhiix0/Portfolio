@@ -1,6 +1,6 @@
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Still } from '@/hooks/motion';
+import { Still, observeChapter } from '@/hooks/motion';
 import { projects } from '@/data/projects';
 import { Maple, Plate } from './Plate';
 import { useEvidenceTransition } from '@/hooks/useEvidenceTransition';
@@ -162,26 +162,8 @@ export function HavocChapter() {
   useLayoutEffect(() => {
     const el = ref.current!;
     const chapter = el.closest('#havoc')!;
-    let previous: boolean | undefined;
-    const sync = () => {
-      const y = chapter.getBoundingClientRect().top;
-      const visible =
-        !document.hidden && Math.abs(y) < innerHeight * (y > 0 ? 0.12 : 0.22);
-      if (previous !== visible) {
-        previous = visible;
-        setActive(visible);
-      }
-    };
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      window.removeEventListener('scroll', sync);
-      window.removeEventListener('resize', sync);
-      document.removeEventListener('visibilitychange', sync);
-    };
-  }, []);
+    if (!still) return observeChapter(chapter, 12, 22, setActive);
+  }, [still]);
   const playback = useRef<gsap.core.Timeline>();
   useLayoutEffect(() => {
     if (!run) return;
@@ -397,7 +379,9 @@ export function HavocChapter() {
                   />
                 ))}
             </g>
-            <path className="phase-mark" d="M12 345H588" opacity=".5" />
+            <g className="exit-legend">
+              <path className="phase-mark" d="M12 345H588" opacity=".5" />
+            </g>
           </g>
           {names.map((name, i) => {
             const choose = () => {
@@ -449,28 +433,37 @@ export function HavocChapter() {
                   stroke="currentColor"
                   strokeWidth="2"
                 />
-                <text y="8">
-                  {name}
-                  {failed(i) ? ' \u00d7' : i ? ' \u2713' : ''}
-                </text>
+                <g className="exit-legend">
+                  <text y="8">
+                    {name}
+                    {failed(i) ? ' \u00d7' : i ? ' \u2713' : ''}
+                  </text>
+                </g>
               </g>
             );
           })}
-          {phases.map((name, i) => (
-            <g
-              key={name}
-              className="phase-mark"
-              data-current={
-                i === (preview ? 2 : phase === 3 ? 2 : phase >= 4 ? 3 : phase)
-              }
-              transform={'translate(' + (74 + i * 151) + ' 345)'}
-            >
-              <circle r="7" fill="#111" stroke="currentColor" strokeWidth="3" />
-              <text y="42" fontSize="18">
-                {name}
-              </text>
-            </g>
-          ))}
+          <g className="exit-legend">
+            {phases.map((name, i) => (
+              <g
+                key={name}
+                className="phase-mark"
+                data-current={
+                  i === (preview ? 2 : phase === 3 ? 2 : phase >= 4 ? 3 : phase)
+                }
+                transform={'translate(' + (74 + i * 151) + ' 345)'}
+              >
+                <circle
+                  r="7"
+                  fill="#111"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                />
+                <text y="42" fontSize="18">
+                  {name}
+                </text>
+              </g>
+            ))}
+          </g>
         </svg>
         <div className="readout">
           <div className="feedback">

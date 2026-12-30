@@ -1,7 +1,7 @@
 import { useContext, useLayoutEffect, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Still } from './motion';
+import { Still, handoff } from './motion';
 
 // Object-position is the entrance in each source image. Keep the corresponding
 // point fixed during cover cropping and align the lighting to that same crop.
@@ -385,6 +385,7 @@ export function useForest(track: RefObject<HTMLDivElement>) {
         let forestVisible = false,
           terminalVisible = false;
         const sync = () => {
+          project.classList.toggle('approaching', tl.time() < controlsStart);
           ambient.paused(
             !forestVisible || document.hidden || tl.time() >= 86.5,
           );
@@ -411,26 +412,11 @@ export function useForest(track: RefObject<HTMLDivElement>) {
           end: () => '+=' + (node.offsetHeight - stage.offsetHeight),
           scrub: 1.35,
           invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            project.classList.toggle(
-              'approaching',
-              self.progress * 100 < controlsStart,
-            );
-          },
           onRefresh: (self) => {
-            project.classList.toggle(
-              'approaching',
-              self.progress * 100 < controlsStart,
-            );
-            if (self.progress >= 0.999) tl.progress(1);
+            tl.progress(self.progress);
             sync();
           },
-          onLeave: (self) => {
-            self.getTween()?.progress(1);
-            tl.progress(1);
-            sync();
-          },
-          onLeaveBack: (self) => self.getTween()?.progress(1),
+          ...handoff,
         });
         return () => {
           observer.disconnect();

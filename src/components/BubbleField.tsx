@@ -58,9 +58,15 @@ function rupture(b: Bubble) {
   }
 }
 
-export function BubbleField({ running }: { running: boolean }) {
+export function BubbleField({
+  running,
+  visible,
+}: {
+  running: boolean;
+  visible: boolean;
+}) {
   const field = useRef<HTMLDivElement>(null);
-  const control = useRef<(play: boolean) => void>();
+  const control = useRef<(play: boolean, visible: boolean) => void>();
 
   useLayoutEffect(() => {
     const layer = field.current!;
@@ -83,6 +89,7 @@ export function BubbleField({ running }: { running: boolean }) {
       next = 2,
       playing = false;
     let top = 0,
+      origin = 0,
       navBottom = 0;
 
     function spawn(b: Bubble, progress = 0, seed = -1) {
@@ -116,7 +123,7 @@ export function BubbleField({ running }: { running: boolean }) {
     }
 
     function draw(b: Bubble, dt: number) {
-      const size = Math.min(b.size * scale, (right - left) * 0.63);
+      const size = Math.min(b.size * scale, Math.max(0, right - left) * 0.63);
       const wave = b.age * b.frequency + b.phase;
       const surface = 1 + 0.009 * Math.sin(wave);
       // bubble.svg has a 47-unit circle and a two-unit stroke in a 100-unit box.
@@ -136,9 +143,12 @@ export function BubbleField({ running }: { running: boolean }) {
           (2 * b.lane - 1) * (room - drift) +
           drift * (0.72 * Math.sin(wave) + 0.28 * Math.cos(wave * 0.53));
         const dx = x - pointerX;
-        const force = clamp(1 - Math.hypot(dx, b.y - pointerY) / 110);
+        const force =
+          Math.abs(dx) < 110
+            ? clamp(1 - Math.hypot(dx, b.y - pointerY) / 110)
+            : 0;
         b.offset +=
-          (12 * Math.tanh(dx / 18) * force - b.offset) *
+          ((force ? 12 * Math.tanh(dx / 18) * force : 0) - b.offset) *
           (1 - Math.exp(-5 * dt));
         b.x = x + b.offset;
         b.film.style.rotate = `${b.angle + 5 * Math.sin(wave * 0.6)}deg`;
@@ -182,8 +192,7 @@ export function BubbleField({ running }: { running: boolean }) {
     }
 
     function boundary() {
-      top = layer.getBoundingClientRect().top;
-      navBottom = nav.getBoundingClientRect().bottom;
+      top = origin - window.scrollY;
       ceiling = navBottom - top;
       layer.style.clipPath = `inset(${Math.max(0, ceiling)}px 0 0)`;
     }
@@ -191,6 +200,8 @@ export function BubbleField({ running }: { running: boolean }) {
     function measure() {
       const { width, height, top: layerTop } = layer.getBoundingClientRect();
       const art = pose.getBoundingClientRect();
+      origin = layerTop + window.scrollY;
+      navBottom = nav.getBoundingClientRect().bottom;
       const portrait = innerWidth <= innerHeight;
       // The right-bottom contained plate starts showing hair 72% up from its base.
       const ratio = pose.naturalWidth
@@ -241,11 +252,13 @@ export function BubbleField({ running }: { running: boolean }) {
     }
     const observer = new ResizeObserver(measure);
     for (const el of [layer, nav, pose, ...obstacles]) observer.observe(el);
-    window.addEventListener('scroll', boundary, { passive: true });
-    window.addEventListener('resize', measure);
-    window.visualViewport?.addEventListener('resize', measure);
-    control.current = (play) => {
+    pose.addEventListener('load', measure);
+    control.current = (play, inView) => {
       playing = play;
+      if (inView) {
+        boundary();
+        window.addEventListener('scroll', boundary, { passive: true });
+      } else window.removeEventListener('scroll', boundary);
       if (play) {
         gsap.ticker.add(tick);
         hero.addEventListener('pointermove', move);
@@ -258,23 +271,21 @@ export function BubbleField({ running }: { running: boolean }) {
       }
     };
     return () => {
-      control.current?.(false);
+      control.current?.(false, false);
       observer.disconnect();
-      window.removeEventListener('scroll', boundary);
-      window.removeEventListener('resize', measure);
-      window.visualViewport?.removeEventListener('resize', measure);
+      pose.removeEventListener('load', measure);
     };
   }, []);
 
   useLayoutEffect(() => {
-    control.current?.(running);
-  }, [running]);
+    control.current?.(running, visible);
+  }, [running, visible]);
 
   return (
     <div className="bubbles" aria-hidden ref={field}>
       {Array.from({ length: 9 }, (_, i) => (
         <div className="orb" key={i}>
-          <img alt="" src="/asg/bubble.svg" />
+          <img width="100" height="100" alt="" src="/asg/bubble.svg" />
           <i />
           {Array.from({ length: 6 }, (_, j) => (
             <b key={j} />

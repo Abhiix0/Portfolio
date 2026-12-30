@@ -1,7 +1,7 @@
 import { useContext, useLayoutEffect, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Still } from './motion';
+import { Still, handoff } from './motion';
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 type Box = { x: number; y: number; w: number; h: number };
@@ -92,7 +92,7 @@ export function useSpawnTransition(root: RefObject<HTMLDivElement>) {
       const weak = q('.directory[data-index="7"]');
       const worker = q('.directory[data-index="3"]');
       const dim = q('.directory:nth-child(n+5):not([data-index="7"])');
-      const live = q('.spawn-left, .spawn-tools');
+      const live = q('.spawn-left, .tools-exit');
       const arrival = work.querySelector('#havoc .run-controls')!;
       const exit = q('.directory-tree');
       const labels = destination('.fault text');
@@ -181,11 +181,15 @@ export function useSpawnTransition(root: RefObject<HTMLDivElement>) {
         .to(destination('.readout'), { opacity: 1, duration: 5 }, 95)
         .to(arrival, { opacity: 1, duration: 5 }, 95);
 
+      let rendered = -1;
       function sync() {
         const time = tl.time();
         project.classList.toggle('departing', time > 20);
         work.classList.toggle('at-havoc', time >= 95);
-        if (time >= 59 && time <= 90) stage.render(motion.progress);
+        if (time >= 59 && time <= 90 && rendered !== motion.progress) {
+          stage.render(motion.progress);
+          rendered = motion.progress;
+        }
       }
       tl.eventCallback('onUpdate', sync);
       ScrollTrigger.create({
@@ -197,11 +201,11 @@ export function useSpawnTransition(root: RefObject<HTMLDivElement>) {
         scrub: 0.65,
         onRefresh: (self) => {
           stage.reset();
+          rendered = -1;
           tl.progress(self.progress);
           sync();
         },
-        onLeave: (self) => self.getTween()?.progress(1),
-        onLeaveBack: (self) => self.getTween()?.progress(1),
+        ...handoff,
       });
     }, work);
     return () => {

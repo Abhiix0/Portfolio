@@ -9,7 +9,7 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
       const reveal = {
         duration: 0.75,
         ease: 'power2.out',
-        clipPath: 'inset(0 0 100% 0)',
+        clipPath: 'inset(0% 0% 0% 0%)',
       };
       gsap.to('.listener .cue', {
         autoAlpha: 0,
@@ -50,11 +50,17 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             toggleActions: 'play pause resume reset',
           },
         });
-        if (q('h2').length) tl.from(q('h2'), { ...reveal }, 0);
+        if (q('h2').length)
+          tl.fromTo(q('h2'), { clipPath: 'inset(0% 0% 100% 0%)' }, reveal, 0);
         if (q('.portrait').length)
-          tl.from(
+          tl.fromTo(
             q('.portrait'),
-            { clipPath: 'ellipse(10% 15% at 26% 32%)', duration: 1.35 },
+            { clipPath: 'ellipse(10% 15% at 26% 32%)' },
+            {
+              clipPath: 'ellipse(105% 105% at 26% 32%)',
+              ease: 'power2.out',
+              duration: 1.35,
+            },
             0,
           ).from(
             q('li'),

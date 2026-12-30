@@ -222,17 +222,25 @@ export function useContactAtmosphere(
         ease: 'sine.out',
       }),
     );
+    let pointerFrame = 0;
     function pointer(e: PointerEvent) {
       if (!active || !fine.matches || e.pointerType === 'touch') return;
-      leaves.forEach((leaf, i) => {
-        const r = leaf.getBoundingClientRect();
-        const dx = r.left + r.width / 2 - e.clientX,
-          dy = r.top + r.height / 2 - e.clientY;
-        nudge[i](Math.sign(dx) * Math.max(0, 1 - Math.hypot(dx, dy) / 92) * 10);
+      if (pointerFrame) return;
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        leaves.forEach((leaf, i) => {
+          const r = leaf.getBoundingClientRect();
+          const dx = r.left + r.width / 2 - e.clientX,
+            dy = r.top + r.height / 2 - e.clientY;
+          nudge[i](
+            Math.sign(dx) * Math.max(0, 1 - Math.hypot(dx, dy) / 92) * 10,
+          );
+        });
       });
     }
     window.addEventListener('pointermove', pointer, { passive: true });
     return () => {
+      cancelAnimationFrame(pointerFrame);
       elapsed.current = callback.time();
       observer.disconnect();
       visible.disconnect();

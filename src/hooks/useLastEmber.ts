@@ -1,6 +1,6 @@
 import { lampPosition } from './useContactAtmosphere';
 import { useContext, useLayoutEffect, type RefObject } from 'react';
-import { Still } from './motion';
+import { Still, handoff, observeChapter } from './motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -189,32 +189,18 @@ export function useLastEmber(
         endTrigger: contact,
         end: 'top top',
         animation: tl,
-        scrub: 1.3,
+        scrub: 1.2,
         onRefresh: (self) => {
           layout = measure();
           tl.progress(self.progress);
           sync();
         },
-        onLeave: (self) => self.getTween()?.progress(1),
-        onLeaveBack: (self) => self.getTween()?.progress(1),
+        ...handoff,
       });
     }, root);
-    const visible = () => {
-      const top = section.getBoundingClientRect().top;
-      setActive(
-        !document.hidden &&
-          top < innerHeight * 0.22 &&
-          top > -innerHeight * 0.26,
-      );
-    };
-    visible();
-    window.addEventListener('scroll', visible, { passive: true });
-    window.addEventListener('resize', visible);
-    document.addEventListener('visibilitychange', visible);
+    const stop = observeChapter(section, 22, 26, setActive);
     return () => {
-      window.removeEventListener('scroll', visible);
-      window.removeEventListener('resize', visible);
-      document.removeEventListener('visibilitychange', visible);
+      stop();
       ctx.revert();
       section.classList.remove('quiet');
       contact.classList.remove('arriving', 'landed');

@@ -1,72 +1,58 @@
-import { createContext, useContext, useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-const timing = {
-  line: 0.56,
-  interval: 0.115,
-  settle: 'power2.out',
-  group: 0.38,
-};
+import { createContext } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export const Still = createContext(false);
-export function useScene() {
-  const root = useRef<HTMLElement>(null);
-  const still = useContext(Still);
-  useLayoutEffect(() => {
-    const node = root.current!;
-    let visible = false;
-    const update = () =>
-      node.classList.toggle('rest', !visible || document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    });
-    observer.observe(node);
-    document.addEventListener('visibilitychange', update);
-    const media = gsap.matchMedia();
-    if (!still)
-      media.add(
-        '(prefers-reduced-motion: no-preference)',
-        () => {
-          const select = gsap.utils.selector(node);
-          const lines = select('.line i');
-          if (lines.length)
-            gsap
-              .timeline()
-              .from(lines, {
-                yPercent: 103,
-                duration: timing.line,
-                stagger: timing.interval,
-                ease: timing.settle,
-              })
-              .from('.down', { opacity: 0, y: -4, duration: 0.25 }, 0.8);
-          for (const group of select('.skill')) {
-            gsap.from(group, {
-              opacity: 0.7,
-              y: 4,
-              duration: timing.group,
-              ease: timing.settle,
-              scrollTrigger: { trigger: group, start: 'top 95%', once: true },
-            });
-          }
-          const art = select('.push');
-          if (art.length)
-            gsap.to(art, {
-              scale: 1.065,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: node,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-              },
-            });
-        },
-        node,
-      );
-    return () => {
-      media.revert();
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', update);
-    };
-  }, [still]);
-  return root;
+
+// Finish skipped chapters immediately. At an adjacent boundary let the scrub
+// catch up briefly so a small wheel reversal can still change its direction.
+function settle(trigger: ScrollTrigger) {
+  const tween = trigger.getTween();
+  if (!tween) return;
+  const distance = Math.abs(
+    trigger.scroll() - (trigger.progress === 1 ? trigger.end : trigger.start),
+  );
+  const skipped =
+    Math.abs(trigger.progress - (trigger.animation?.progress() ?? 0)) > 0.52;
+  if (distance > innerHeight * 0.25 || skipped) tween.progress(1);
+  else tween.timeScale(Math.max(1, tween.duration() / 0.32));
+}
+function resume(trigger: ScrollTrigger) {
+  trigger.getTween()?.timeScale(1);
+}
+export const handoff = {
+  onLeave: settle,
+  onLeaveBack: settle,
+  onEnter: resume,
+  onEnterBack: resume,
+};
+
+// ScrollTrigger caches these bounds between refreshes. Avoid a layout read
+// and a React state dispatch on each scroll event in the interactive scenes.
+export function observeChapter(
+  chapter: Element,
+  before: number,
+  after: number,
+  change: (active: boolean) => void,
+) {
+  let last: boolean | undefined;
+  const sync = (trigger: ScrollTrigger) => {
+    const active = !!trigger.isActive && !document.hidden;
+    if (active !== last) {
+      last = active;
+      change(active);
+    }
+  };
+  const trigger = ScrollTrigger.create({
+    trigger: chapter,
+    start: 'top ' + before + '%',
+    end: 'top -' + after + '%',
+    onToggle: sync,
+    onRefresh: sync,
+  });
+  const visibility = () => sync(trigger);
+  visibility();
+  document.addEventListener('visibilitychange', visibility);
+  return () => {
+    trigger.kill();
+    document.removeEventListener('visibilitychange', visibility);
+  };
 }

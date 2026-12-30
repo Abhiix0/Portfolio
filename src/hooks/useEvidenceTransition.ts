@@ -1,7 +1,7 @@
 import { useLayoutEffect, useContext, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Still } from './motion';
+import { Still, handoff } from './motion';
 
 export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
   const still = useContext(Still);
@@ -72,7 +72,7 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
         )
         .to(q('.wire'), { strokeDashoffset: 1, duration: 16, stagger: 1.5 }, 20)
         .to(
-          q('.fault text,.phase-mark,.packet,.detour,.queue'),
+          q('.exit-legend,.packet,.detour,.queue'),
           { opacity: 0, duration: 13 },
           19,
         )
@@ -189,7 +189,7 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
         endTrigger: next,
         end: 'top top',
         animation: tl,
-        scrub: 1.3,
+        scrub: 1.1,
         onRefreshInit: () => {
           tl.progress(0, true);
           view = measure();
@@ -199,8 +199,7 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
           tl.progress(self.progress);
           sync();
         },
-        onLeave: (self) => self.getTween()?.progress(1),
-        onLeaveBack: (self) => self.getTween()?.progress(1),
+        ...handoff,
       });
     }, scene);
     return () => {

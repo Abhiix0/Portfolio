@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { Copy, Check } from 'lucide-react';
 import gsap from 'gsap';
-import { Still } from '@/hooks/motion';
+import { Still, observeChapter } from '@/hooks/motion';
 import { projects } from '@/data/projects';
 import './spawn.css';
 
@@ -208,19 +208,16 @@ export function SpawnChapter() {
         }
       }
     }, machine);
-    let inView = true;
-    const sync = () => {
-      tl.paused(!inView || document.hidden);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(machine);
-    document.addEventListener('visibilitychange', sync);
+    const stop = observeChapter(
+      machine.closest('#spawn')!,
+      12,
+      24,
+      (active) => {
+        tl.paused(!active);
+      },
+    );
     return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', sync);
+      stop();
       tl.kill();
       context.revert();
     };
@@ -341,49 +338,51 @@ export function SpawnChapter() {
           <path className="scan" d="M26 0H614" stroke="#aef7bf" opacity="0" />
         </svg>
       </div>
-      <div className="spawn-tools">
-        <div
-          className="spawn-commands"
-          role="group"
-          aria-label="Spawn examples"
-        >
-          {commands.map((command) => (
-            <button
-              key={command}
-              aria-pressed={choice === command}
-              onClick={() => select(command)}
-            >
-              {command}
-            </button>
-          ))}
-        </div>
-        <div className="spawn-result" aria-live="polite" data-choice={choice}>
-          {folder ? (
-            <span>
-              {folder[3]} · {folder[4]} — {folder.slice(5).join(', ')}
-              {selected === 2 && fixed && ', .env'}
-            </span>
-          ) : (
-            run > 0 && (
-              <>
-                {choice === 'Onboard'
-                  ? tour[step][1]
-                  : fixed
-                    ? 'Example repaired · .env added locally to this preview only.'
-                    : messages[choice]}
-                {choice === 'Doctor' && !fixed && (
-                  <button onClick={() => setFixed(true)}>
-                    Apply to example
-                  </button>
-                )}
-                {choice === 'Onboard' && (
-                  <button onClick={() => setStep((step + 1) % tour.length)}>
-                    Next file
-                  </button>
-                )}
-              </>
-            )
-          )}
+      <div className="tools-exit">
+        <div className="spawn-tools">
+          <div
+            className="spawn-commands"
+            role="group"
+            aria-label="Spawn examples"
+          >
+            {commands.map((command) => (
+              <button
+                key={command}
+                aria-pressed={choice === command}
+                onClick={() => select(command)}
+              >
+                {command}
+              </button>
+            ))}
+          </div>
+          <div className="spawn-result" aria-live="polite" data-choice={choice}>
+            {folder ? (
+              <span>
+                {folder[3]} · {folder[4]} — {folder.slice(5).join(', ')}
+                {selected === 2 && fixed && ', .env'}
+              </span>
+            ) : (
+              run > 0 && (
+                <>
+                  {choice === 'Onboard'
+                    ? tour[step][1]
+                    : fixed
+                      ? 'Example repaired · .env added locally to this preview only.'
+                      : messages[choice]}
+                  {choice === 'Doctor' && !fixed && (
+                    <button onClick={() => setFixed(true)}>
+                      Apply to example
+                    </button>
+                  )}
+                  {choice === 'Onboard' && (
+                    <button onClick={() => setStep((step + 1) % tour.length)}>
+                      Next file
+                    </button>
+                  )}
+                </>
+              )
+            )}
+          </div>
         </div>
       </div>
     </div>

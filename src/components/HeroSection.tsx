@@ -45,12 +45,14 @@ export function HeroSection() {
       className={running ? 'scene listener running' : 'scene listener'}
     >
       <img
+        width={1672}
+        height={941}
         className="pose"
         alt=""
         src="/asg/art/01-listener.webp"
         fetchPriority="high"
       />
-      <BubbleField running={running} />
+      <BubbleField visible={visible} running={running} />
       <div className="intro">
         <h1 aria-label="Hello, I’m Abhi. Breathing. Exhausted. Alive.">
           {['Hello, I’m Abhi.', 'Breathing.', 'Exhausted.', 'Alive.'].map(
