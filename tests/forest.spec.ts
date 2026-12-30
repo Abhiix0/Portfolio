@@ -28,7 +28,7 @@ for (const viewport of [
                 (el.clientHeight - el.querySelector('.passage')!.clientHeight),
           );
         }, p);
-        await page.waitForTimeout(1350);
+        await page.waitForTimeout(1550);
       };
       const image = page.locator('.passage .shrine');
       await expect(image).toHaveCount(1);
@@ -44,7 +44,7 @@ for (const viewport of [
         const scale =
           1 +
           (portrait ? 0.58 : 0.82) *
-            Math.min(1, Math.max(0, (progress - 0.1) / 0.8)) ** 2;
+            Math.min(1, Math.max(0, (progress - 0.15) / 0.7)) ** 2;
         expect(box.x).toBeLessThanOrEqual(1);
         expect(box.y).toBeLessThanOrEqual(1);
         expect(box.x + box.width).toBeGreaterThanOrEqual(viewport.width - 1);
@@ -56,24 +56,34 @@ for (const viewport of [
           expect(Math.abs(box.y)).toBeLessThan(1);
         }
       };
-      await expect(page.locator('.passage a')).toBeVisible();
+      const label = page.locator('.passage a');
+      await expect(label).toBeVisible();
+      const bounds = (await label.boundingBox())!;
+      expect(bounds.x + bounds.width).toBeLessThan(viewport.width);
+      const size = await label.evaluate((el) =>
+        parseFloat(getComputedStyle(el).fontSize),
+      );
+      expect(size).toBeGreaterThanOrEqual(portrait ? 18 : 30);
+      expect(size).toBeLessThanOrEqual(portrait ? 22 : 36);
       await expect(world).toHaveCSS('opacity', '1');
 
       await expect(terminal).toHaveCSS('opacity', '0');
-      for (const p of [0, 0.25, 0.5, 0.75, 0.9, 0.92, 0.966, 1]) {
+      for (const p of [0, 0.25, 0.5, 0.75, 0.81, 0.86, 0.94, 1]) {
         await at(p);
         expect(
           Math.abs((await page.locator('.passage').boundingBox())!.y),
         ).toBeLessThan(1);
         await checkFrame(p);
+        if (p === 0.25) await expect(label).toHaveCSS('opacity', '1');
+        if (p === 0.5) await expect(label).toHaveCSS('opacity', '0');
         await page.screenshot({
           path: info.outputPath('frame-' + Math.round(1000 * p) + '.png'),
         });
-        if (p === 0.92) {
+        if (p === 0.86) {
           await expect(page.locator('.last-ember')).toHaveCSS('opacity', '1');
           await expect(characters).toHaveCount(0);
         }
-        if (p === 0.966) {
+        if (p === 0.94) {
           await expect(terminal.locator('.folder').last()).toHaveCSS(
             'opacity',
             '0',

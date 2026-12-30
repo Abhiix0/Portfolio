@@ -168,8 +168,8 @@ function crossing(tl: gsap.core.Timeline, stage: HTMLElement, light: boolean) {
   leaves.forEach((leaf, i) => {
     const near = i >= leaves.length - 3;
     if (light && i % 2 === 0) return;
-    const at = near ? 84 + (i - 15) * 1.1 : 79 + ((i * 7) % 13) * 0.48;
-    const flight = near ? 5.2 : 6.2 + (i % 3) * 0.65;
+    const at = near ? 78 + (i - 15) * 1.35 : 74 + ((i * 7) % 13) * 0.6;
+    const flight = near ? 6.5 : 7.75 + (i % 3) * 0.8;
     const size = near ? (light ? 42 : 29) + (i - 15) * 9 : 3 + ((i * 7) % 12);
     const y = near ? 27 + (i - 15) * 28 : 18 + ((i * 41) % 91);
     gsap.set(leaf, {
@@ -196,6 +196,11 @@ function crossing(tl: gsap.core.Timeline, stage: HTMLElement, light: boolean) {
   });
 }
 
+const approachStart = 15;
+const approachDuration = 70;
+const emberStart = 76;
+const controlsStart = 97.4;
+
 function awaken(
   tl: gsap.core.Timeline,
   stage: HTMLElement,
@@ -215,7 +220,9 @@ function awaken(
       .transformOrigin.split(' ')
       .map(parseFloat);
     const details = lamp.parentElement!;
-    const scale = 1 + (zoom - 1) * pushEase((84 - 10) / 80);
+    const scale =
+      1 +
+      (zoom - 1) * pushEase((emberStart - approachStart) / approachDuration);
     return {
       x: x + (details.offsetLeft + lamp.offsetLeft - x) * scale,
       y: y + (details.offsetTop + lamp.offsetTop - y) * scale,
@@ -237,18 +244,18 @@ function awaken(
   tl.fromTo(
     ember,
     { x: () => source().x, y: () => source().y, opacity: 0 },
-    { opacity: 1, duration: 1.6 },
-    84,
+    { opacity: 1, duration: 2 },
+    emberStart,
   )
     .to(
       ember,
       {
         x: () => stage.clientWidth * 0.5,
         y: () => stage.clientHeight * 0.48,
-        duration: 6.5,
-        ease: 'power2.out',
+        duration: 8.5,
+        ease: 'sine.inOut',
       },
-      85.5,
+      77.5,
     )
     .to(
       ember,
@@ -256,49 +263,49 @@ function awaken(
         x: () => cursor().x,
         y: () => cursor().y,
         color: '#aef7bf',
-        duration: 3.3,
-        ease: 'power2.inOut',
+        duration: 6,
+        ease: 'sine.inOut',
       },
-      92,
+      86,
     )
     .to(
       ember,
-      { width: 2, height: () => cursor().h, borderRadius: 0, duration: 1.3 },
-      94,
+      { width: 2, height: () => cursor().h, borderRadius: 0, duration: 2.5 },
+      89.5,
     )
-    .fromTo(terminal, { opacity: 0 }, { opacity: 1, duration: 1.9 }, 93.8)
-    .set(q('.consoleArt b'), { visibility: 'visible' }, 95.3)
-    .to(ember, { opacity: 0, duration: 0.35 }, 95.3);
+    .fromTo(terminal, { opacity: 0 }, { opacity: 1, duration: 3.4 }, 89.3)
+    .set(q('.consoleArt b'), { visibility: 'visible' }, 92)
+    .to(ember, { opacity: 0, duration: 0.6 }, 92);
   q('.consoleArt span').forEach((letter, i) => {
-    tl.set(letter, { display: 'inline' }, 95.5 + i * 0.19);
+    tl.set(letter, { display: 'inline' }, 92.5 + i * 0.34);
   });
   const folders = q('.folder');
   gsap.set(folders, { opacity: 0 });
   gsap.set(q('.branch'), { strokeDashoffset: 1 });
-  tl.fromTo(folders[0], { opacity: 0 }, { opacity: 1, duration: 0.5 }, 97.2)
+  tl.fromTo(folders[0], { opacity: 0 }, { opacity: 1, duration: 0.85 }, 95.5)
     .fromTo(
       q('.branch'),
       { strokeDashoffset: 1 },
-      { strokeDashoffset: 0, stagger: 0.15, duration: 0.72 },
-      97.5,
+      { strokeDashoffset: 0, stagger: 0.24, duration: 1.2 },
+      96,
     )
     .fromTo(
       folders.slice(1),
       { opacity: 0 },
-      { opacity: 1, duration: 0.45, stagger: 0.15 },
-      98.1,
+      { opacity: 1, duration: 0.75, stagger: 0.24 },
+      96.9,
     )
     .fromTo(
       q('.showcase header'),
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 3, ease: 'power2.out' },
-      96.6,
+      { opacity: 1, y: 0, duration: 5, ease: 'power2.out' },
+      94.4,
     )
     .fromTo(
       q('.repos, .explore > summary'),
       { opacity: 0 },
-      { opacity: 1, duration: 1.6 },
-      98.4,
+      { opacity: 1, duration: 100 - controlsStart },
+      controlsStart,
     );
 }
 
@@ -327,45 +334,52 @@ export function useForest(track: RefObject<HTMLDivElement>) {
           paused: true,
           defaults: { ease: 'sine.inOut' },
         });
-        tl.fromTo(q('a'), { opacity: 0.65 }, { opacity: 1, duration: 10 }, 0)
-          .to(q('a'), { autoAlpha: 0, duration: 28 }, 14)
+        tl.fromTo(
+          q('a'),
+          { opacity: 0.95, y: 8 },
+          { opacity: 1, y: 0, duration: 10 },
+          0,
+        )
+          .to(q('a'), { autoAlpha: 0, duration: 20 }, 30)
           .fromTo(
             q('.gate-camera'),
             { scale: 1, x: 0, y: 0 },
             {
               scale: zoom,
-              duration: 80,
+              duration: approachDuration,
               ease: pushEase,
               force3D: true,
             },
-            10,
+            approachStart,
           )
           .fromTo(
             q('.lantern-halo'),
             { opacity: 0.45, scale: 0.75 },
-            { opacity: 0.76, scale: 1.12, duration: 56 },
+            { opacity: 0.76, scale: 1.12, duration: 51 },
             24,
           )
           .to(
             q('.forest-fog'),
             { xPercent: 10, opacity: 0.56, duration: 28, ease: 'power2.in' },
-            59,
+            54,
           )
           .to(
             q('.falling-maples > div'),
             { x: '34vw', rotation: 62, duration: 28, ease: 'power2.in' },
-            58,
+            53,
           )
-          .to(q('.forest-vignette'), { opacity: 0.58, duration: 20 }, 70)
-          .to(q('.forest-world'), { opacity: 0, duration: 6.5 }, 84.5);
+          .to(q('.forest-vignette'), { opacity: 0.58, duration: 20 }, 64)
+          .to(q('.forest-world'), { opacity: 0, duration: 10 }, 76.5);
         crossing(tl, stage, light);
         awaken(tl, stage, project, zoom);
 
         let forestVisible = false,
           terminalVisible = false;
         const sync = () => {
-          project.classList.toggle('approaching', tl.time() < 98.4);
-          ambient.paused(!forestVisible || document.hidden || tl.time() >= 91);
+          project.classList.toggle('approaching', tl.time() < controlsStart);
+          ambient.paused(
+            !forestVisible || document.hidden || tl.time() >= 86.5,
+          );
           terminal.classList.toggle(
             'caret-live',
             terminalVisible && !document.hidden && tl.time() >= 99.95,
@@ -387,7 +401,7 @@ export function useForest(track: RefObject<HTMLDivElement>) {
           animation: tl,
           start: 'top top',
           end: () => '+=' + (node.offsetHeight - stage.offsetHeight),
-          scrub: 1.15,
+          scrub: 1.35,
           invalidateOnRefresh: true,
           onRefresh: (self) => {
             if (self.progress === 1) tl.progress(1);
