@@ -1,3 +1,7 @@
+# Historical responsive plan
+
+This document predates V2. Follow the current README and tests/site.spec.ts for breakpoints, navigation and release checks.
+
 # Portfolio Responsive Optimization Plan
 
 ## Current State Analysis

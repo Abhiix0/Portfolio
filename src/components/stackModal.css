@@ -1,0 +1,135 @@
+html:has(.stack-modal[open][data-gutter]) {
+  scrollbar-gutter: stable;
+}
+.stack-trigger {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 12px;
+  font: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.055em;
+  color: #ded7ce;
+}
+.stack-trigger::after {
+  content: ' +';
+}
+.stack-trigger:hover {
+  color: #ff9266;
+}
+.stack-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: #eeeae4;
+}
+.stack-modal[open] {
+  display: grid;
+  place-items: center;
+  animation: none;
+}
+.stack-modal::backdrop {
+  background: transparent;
+}
+.stack-shade,
+.stack-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stack-shade {
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(8px);
+}
+.stack-burst {
+  z-index: 2;
+  overflow: hidden;
+}
+.stack-sheet {
+  --pad: clamp(22px, 4vw, 56px);
+  position: relative;
+  width: min(93vw, 1050px);
+  max-height: 85dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #73645d transparent;
+  border-radius: 16px;
+  border: 1px solid #eeeae42b;
+  background: rgb(12 12 14 / 96%);
+  box-shadow: 0 20px 80px #0009;
+}
+.stack-sheet header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #0c0c0e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(16px, 4vh, 40px) var(--pad) 20px;
+}
+.stack-sheet h3 {
+  font:
+    190 clamp(34px, 4vw, 58px)/1.1 'Raleway Variable',
+    sans-serif;
+  letter-spacing: -0.018em;
+}
+.stack-sheet button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+.stack-sheet button:hover {
+  color: #ffbd93;
+}
+.stack-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--pad);
+  padding: 0 var(--pad) clamp(12px, 3vh, 32px);
+}
+.stack-groups .skill {
+  border-top: 1px solid #eeeae422;
+  padding: clamp(14px, 2.4vh, 24px) 0;
+}
+.stack-groups h4 {
+  color: #e5b596;
+  font-size: 16px;
+  font-weight: 500;
+}
+.stack-groups .skill p {
+  margin: 8px 0 0;
+  font:
+    400 clamp(13px, 1.1vw, 15px)/1.7 'IBM Plex Mono',
+    monospace;
+  color: #d4cfcb;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.stack-groups span span {
+  display: inline-block;
+  transition: color var(--feedback);
+}
+.stack-groups span span:hover {
+  color: #fff;
+}
+@media (max-width: 700px) {
+  .stack-groups {
+    grid-template-columns: 1fr;
+  }
+  .stack-sheet header {
+    padding-block: 14px;
+  }
+}

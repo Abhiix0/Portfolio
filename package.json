@@ -8,9 +8,14 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test:e2e": "playwright test --project=chromium",
+    "test:smoke": "playwright test continuity.spec.ts stack.spec.ts site.spec.ts --grep \"chapter anchors|interrupted scrubs|compact touch|explicit anchors|direct section|reload restores|static bubbles|full stack modal|menu releases|demos, notes\""
   },
   "dependencies": {
+    "@fontsource-variable/raleway": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/space-grotesk": "^5.2.10",
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1",
@@ -21,13 +26,13 @@
     "lucide-react": "^0.462.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.1",
-    "tailwind-merge": "^2.6.0",
-    "tailwindcss-animate": "^1.0.7"
+    "react-router-dom": "^7.18.3",
+    "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.32.0",
-    "@tailwindcss/typography": "^0.5.16",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.16.5",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",
@@ -43,6 +48,11 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
-    "vite": "^5.4.19"
+    "vite": "^6.4.6",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "engines": {
+    "node": "24.x",
+    "npm": ">=11.6.2 <12"
   }
 }

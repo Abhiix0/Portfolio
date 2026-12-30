@@ -1,165 +1,215 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll } from 'framer-motion';
-import gsap from 'gsap';
+import { useCinema } from '@/hooks/useCinema';
+import { startTransition, useLayoutEffect, useRef, useState } from 'react';
+
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomCursor } from '@/components/CustomCursor';
 import { HeroSection } from '@/components/HeroSection';
 import { ManifestoSection } from '@/components/ManifestoSection';
 import { QuoteSection } from '@/components/QuoteSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
 import { ContactSection } from '@/components/ContactSection';
-import { CustomCursor } from '@/components/CustomCursor';
+import './cinema.css';
 import { MobileMenu } from '@/components/MobileMenu';
 
-const Index = () => {
-  const mainRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll();
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      if (!(e instanceof CustomEvent)) return;
-      setIsModalOpen((e as CustomEvent<{ open: boolean }>).detail.open);
+import { Still } from '@/hooks/motion';
+function Index() {
+  const [paused, setPaused] = useState(false);
+  const [reduce, setReduce] = useState(
+    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const still = paused || reduce;
+  // Paint the opening before measuring the distant SVG scenes. Restored pages
+  // and deep links need the entire track immediately for native scroll recovery.
+  const [ready, setReady] = useState(
+    () =>
+      still ||
+      !!location.hash ||
+      window.scrollY > 0 ||
+      (
+        performance.getEntriesByType('navigation')[0] as
+          PerformanceNavigationTiming | undefined
+      )?.type !== 'navigate',
+  );
+  useLayoutEffect(() => {
+    if (ready) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() =>
+        startTransition(() => setReady(true)),
+      );
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [ready]);
+  const main = useRef<HTMLElement>(null);
+  useCinema(main, still);
+  const resumeAt = useRef<Element | null>(null);
+  function rememberChapter() {
+    const chapters = main.current!.querySelectorAll(
+      '#about,#projects,.project,#contact',
+    );
+    resumeAt.current =
+      Array.from(chapters)
+        .reverse()
+        .find((el) => el.getBoundingClientRect().top <= innerHeight * 0.15) ??
+      null;
+  }
+  useLayoutEffect(() => {
+    if (resumeAt.current) {
+      resumeAt.current.scrollIntoView({ behavior: 'instant' });
+      resumeAt.current = null;
+    }
+    if (ready) ScrollTrigger.refresh();
+  }, [still, ready]);
+  useLayoutEffect(() => {
+    if (!ready) return;
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => {
+      rememberChapter();
+      setReduce(media.matches);
     };
-    window.addEventListener('modalStateChange', handler);
-    return () => window.removeEventListener('modalStateChange', handler);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = 'smooth';
-
-    const ctx = gsap.context(() => {
-      // Defer refresh so child component effects have already registered their triggers
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-
-      // Subtle section fade-in on scroll (excluding Hero which has its own animation)
-      const sections = document.querySelectorAll('section:not(:first-child)');
-      sections.forEach((section) => {
-        gsap.fromTo(
-          section,
-          { opacity: 0.85 },
-          {
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 75%',
-              end: 'top 30%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
+    media.addEventListener('change', change);
+    setReduce(media.matches);
+    // The chapters have fixed viewport geometry. ScrollTrigger already debounces
+    // resizes. A second main-element observer used to refresh the same layout again.
+    let active = true;
+    // Keep a parked chapter at the top across orientation changes. During
+    // ordinary scrolling and browser-chrome height changes leave scrollY alone.
+    const chapters = Array.from(
+      main.current!.querySelectorAll<HTMLElement>('.project,#contact'),
+    );
+    let width = innerWidth,
+      parked: HTMLElement | undefined,
+      frame = 0;
+    let offsets: number[] = [];
+    function track() {
+      if (width === innerWidth)
+        parked = chapters[offsets.findIndex((y) => Math.abs(y - scrollY) < 2)];
+    }
+    function cache() {
+      if (width !== innerWidth) return;
+      offsets = chapters.map((el) => el.getBoundingClientRect().top + scrollY);
+      track();
+    }
+    function rotate() {
+      cancelAnimationFrame(frame);
+      if (width === innerWidth) return;
+      const url = location.href;
+      frame = requestAnimationFrame(() => {
+        if (!active) return;
+        width = innerWidth;
+        if (url === location.href)
+          parked?.scrollIntoView({ behavior: 'instant' });
+        cache();
       });
-    }, mainRef);
-
+    }
+    cache();
+    ScrollTrigger.addEventListener('refresh', cache);
+    window.addEventListener('scroll', track, { passive: true });
+    window.addEventListener('resize', rotate);
+    function jump() {
+      // The URL can change before WebKit delivers hashchange or resize.
+      // Invalidate the old parking spot even when the new hash is empty.
+      cancelAnimationFrame(frame);
+      parked = undefined;
+      const resized = width !== innerWidth;
+      width = innerWidth;
+      const destination = document.getElementById(location.hash.slice(1));
+      if (destination) destination.scrollIntoView({ behavior: 'instant' });
+      if (resized) cache();
+      else track();
+    }
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined;
+    // WebKit can restore against the empty root before React commits. Keep a
+    // fallback on this history entry only; native restoration takes priority.
+    function savePosition() {
+      const portfolio = {
+        y: scrollY,
+        width: innerWidth,
+        height: innerHeight,
+        still: !!main.current?.closest('.still'),
+      };
+      history.replaceState({ ...history.state, portfolio }, '');
+    }
+    const saved = history.state?.portfolio;
+    if (navigation?.type !== 'back_forward' && scrollY === 0) {
+      if (
+        navigation?.type === 'reload' &&
+        saved?.width === innerWidth &&
+        saved.height === innerHeight &&
+        saved.still === !!main.current?.closest('.still')
+      ) {
+        window.scrollTo({ top: saved.y, behavior: 'instant' });
+        track();
+      } else jump();
+    }
+    window.addEventListener('pagehide', savePosition);
+    if (document.fonts.status === 'loading')
+      document.fonts.ready.then(() => {
+        if (active) ScrollTrigger.refresh();
+      });
+    window.addEventListener('hashchange', jump);
     return () => {
-      document.documentElement.style.scrollBehavior = 'auto';
-      ctx.revert(); // Only kills triggers created inside this context
+      active = false;
+      window.removeEventListener('pagehide', savePosition);
+      cancelAnimationFrame(frame);
+      ScrollTrigger.removeEventListener('refresh', cache);
+      window.removeEventListener('scroll', track);
+      window.removeEventListener('resize', rotate);
+      media.removeEventListener('change', change);
+      window.removeEventListener('hashchange', jump);
     };
-  }, []);
-
+  }, [ready]);
   return (
-      <motion.div
-        ref={mainRef}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2 }}
-        className="relative overflow-x-hidden"
-      >
-        <CustomCursor />
-
-        {/* Navigation */}
-        <motion.nav
-          className={`fixed top-0 left-0 w-full z-40 p-4 sm:p-6 md:p-8 flex justify-between items-center mix-blend-difference transition-all duration-200 ${isModalOpen ? 'pointer-events-none opacity-0' : ''}`}
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          aria-hidden={isModalOpen ? true : undefined}
+    <Still.Provider value={still}>
+      <CustomCursor />
+      <div className={still ? 'still' : ''}>
+        <a
+          className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-black"
+          href="#projects"
         >
-          <motion.a
-            href="#"
-            className="text-base sm:text-lg font-medium text-foreground tracking-tight"
-            whileHover={{ scale: 1.05 }}
-            data-magnetic
-            tabIndex={isModalOpen ? -1 : undefined}
+          Skip to work
+        </a>
+        {!reduce && (
+          <button
+            className="motion-choice"
+            onClick={() => {
+              rememberChapter();
+              setPaused(!paused);
+            }}
           >
-            ASG
-          </motion.a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden sm:flex items-center gap-4 sm:gap-6 md:gap-8">
-            {[
-              { label: 'About', href: '#about' },
-              { label: 'Work', href: '#projects' },
-              { label: 'Contact', href: '#contact' },
-            ].map((item, index) => (
-              <motion.a
-                key={item.label}
-                href={item.href}
-                className="relative text-sm text-foreground/70 hover:text-foreground transition-colors group"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                whileHover={{ y: -2 }}
-                tabIndex={isModalOpen ? -1 : undefined}
-              >
-                {item.label}
-                <motion.span
-                  className="absolute -bottom-1 left-0 h-px bg-foreground"
-                  initial={{ width: 0 }}
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.3 }}
-                />
-              </motion.a>
-            ))}
-          </div>
-
-          {/* Mobile Menu */}
-          <MobileMenu isModalOpen={isModalOpen} />
-        </motion.nav>
-
-        {/* Main sections */}
-        <main>
+            {paused ? 'Resume motion' : 'Pause motion'}
+          </button>
+        )}
+        <header className="topbar">
+          <a href="#">ASG</a>
+          <nav className="hidden sm:flex">
+            <a href="#about">About</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <MobileMenu />
+        </header>
+        <main ref={main}>
           <HeroSection />
           <div id="about">
             <ManifestoSection />
           </div>
-          <QuoteSection />
-          <div id="projects">
-            <ProjectsSection />
-          </div>
-          <div id="contact">
-            <ContactSection />
-          </div>
+          {ready ? (
+            <>
+              <QuoteSection />
+              <div id="projects">
+                <ProjectsSection />
+              </div>
+              <div id="contact">
+                <ContactSection />
+              </div>
+            </>
+          ) : (
+            <div className="chapter-reserve" aria-hidden />
+          )}
         </main>
-
-        {/* Ambient noise overlay for texture */}
-        <div
-          className="noise-overlay fixed inset-0 pointer-events-none z-[100] opacity-[0.012]"
-        />
-
-        {/* Scroll progress indicator */}
-        <motion.div
-          className={`fixed bottom-6 sm:bottom-8 right-6 sm:right-8 z-50 hidden md:block transition-all duration-200 ${isModalOpen ? 'pointer-events-none opacity-0' : ''}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
-          aria-hidden={true}
-        >
-          <div className="w-px h-20 sm:h-24 bg-border/30 relative overflow-hidden rounded-full">
-            <motion.div
-              className="absolute top-0 left-0 w-full bg-foreground/60"
-              style={{
-                height: '100%',
-                scaleY: scrollYProgress,
-                transformOrigin: 'top',
-              }}
-            />
-          </div>
-        </motion.div>
-      </motion.div>
+      </div>
+    </Still.Provider>
   );
-};
-
+}
 export default Index;

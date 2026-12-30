@@ -1,0 +1,198 @@
+.chapter {
+  --accent: #b2e7bf;
+  position: relative;
+  display: grid;
+  grid-template-columns: 42% 54%;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 4%;
+  min-height: calc(100svh - var(--nav-height));
+  padding: 3vw 7vw 5vw;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 72% 62%, #131a16, transparent 45%), #070808;
+}
+.chapter > * {
+  min-width: 0;
+  position: relative;
+}
+.chapter nav,
+.links,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.chapter nav {
+  grid-column: 1/-1;
+  font: 14px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.chapter a,
+.chapter button,
+.chapter summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #c9c6c1;
+  font-size: 14px;
+  transition: color var(--feedback);
+}
+.chapter [aria-current],
+.chapter a:hover,
+.chapter button:hover,
+.chapter summary:hover,
+.chapter [aria-pressed='true'] {
+  color: var(--accent);
+}
+.chapter [aria-current],
+.chapter [aria-pressed='true'] {
+  box-shadow: inset 0 -1px var(--accent);
+}
+.chapter header {
+  padding: 42px 0;
+}
+.chapter h2 {
+  font-size: 8.3vw;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.chapter p {
+  max-width: 40ch;
+  color: #c3c3c1;
+  line-height: 1.65;
+  font-size: clamp(16px, 1.24vw, 21px);
+}
+.chapter .opening {
+  font: 15px/1.6 monospace;
+  text-wrap: balance;
+  color: var(--accent);
+  margin: 18px 0;
+  letter-spacing: 0.055em;
+}
+.chapter summary:before {
+  content: '+';
+  color: var(--accent);
+}
+.chapter details[open] summary:before {
+  content: '−';
+}
+.chapter details {
+  border-top: 1px solid #fff3;
+}
+.demo {
+  grid-column: 2;
+  grid-row: 2/4;
+  align-self: center;
+  padding: 32px 0;
+}
+.demo small {
+  font: 14px monospace;
+  color: var(--accent);
+}
+.choices {
+  margin: 16px 0;
+}
+.chapter button {
+  font-size: 16px;
+}
+.chapter button:disabled {
+  color: #999;
+  cursor: default;
+}
+#havoc {
+  --accent: #ff9b91;
+  background:
+    radial-gradient(ellipse at 78% 80%, #271313, transparent 47%), #090808;
+}
+#re-exist {
+  --accent: #ffc282;
+  background:
+    radial-gradient(ellipse at 52% 60%, #19141f, transparent 44%),
+    radial-gradient(ellipse at 95% 60%, #2d1a0d, transparent 38%), #080708;
+}
+@media (max-width: 900px), (max-height: 550px) {
+  .chapter {
+    display: block;
+    padding: 30px 6vw 65px;
+  }
+  .chapter h2 {
+    font-size: min(19vw, 100px);
+  }
+  .chapter nav {
+    gap: 12px;
+    letter-spacing: 0.03em;
+  }
+  .chapter header {
+    padding: 34px 0 0;
+  }
+  .demo {
+    max-width: 680px;
+    margin: auto;
+  }
+}
+
+.chapter h2 {
+  font-weight: 300;
+}
+
+.chapter .decision {
+  font-size: 16px;
+  color: #e2dfda;
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 1px solid var(--accent);
+  max-width: 38ch;
+}
+.chapter :is(button, a, summary):focus-visible {
+  color: var(--accent);
+}
+.chapter button[aria-pressed='true'] {
+  font-weight: 500;
+}
+.work {
+  position: relative;
+}
+.work .bridge {
+  position: absolute;
+  inset: -52px 0 auto;
+  z-index: 2;
+  width: 100%;
+  height: 104px;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--accent);
+}
+.work .bridge path {
+  vector-effect: none;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px currentColor);
+}
+.work .to-contact {
+  top: auto;
+  bottom: -52px;
+  color: #ffb568;
+}
+@media (max-width: 900px) {
+  .work .bridge {
+    height: 70px;
+    top: -35px;
+  }
+  .work .to-contact {
+    top: auto;
+    bottom: -35px;
+  }
+}
+.chapter .opening {
+  max-width: none;
+  letter-spacing: 0.025em;
+}
+
+@media (max-width: 700px) {
+  .work .bridge path {
+    stroke-width: 2.2;
+  }
+}

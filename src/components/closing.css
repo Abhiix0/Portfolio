@@ -1,0 +1,110 @@
+.closing {
+  min-height: calc(100svh - var(--nav-height));
+  padding: 120px 7vw;
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: clip;
+  isolation: isolate;
+  background: #090807;
+}
+.closing:after {
+  content: '';
+  position: absolute;
+  inset: 2vw;
+  border: 1px solid #ffdcba26;
+  pointer-events: none;
+}
+.closing img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  z-index: -2;
+}
+.closing h2 {
+  font-size: clamp(36px, 4.9vw, 108px);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+.closing em {
+  font-style: normal;
+  color: #ed895e;
+}
+.closing p {
+  margin: 26px auto 36px;
+  color: #d4c6bd;
+}
+.contacts {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.contacts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 26px;
+  border: 1px solid #ffffff59;
+  border-radius: 6px;
+  background: #090909c9;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.contacts a:is(:hover, :focus-visible) {
+  color: #ffa57b;
+  border-color: currentColor;
+}
+.closing footer {
+  position: absolute;
+  bottom: 9%;
+  font: 14px monospace;
+  letter-spacing: 0.17em;
+}
+.closing .leaf {
+  left: 14%;
+  top: 22%;
+}
+
+.closing .lantern {
+  object-position: right center;
+  opacity: 1;
+  mask-image: linear-gradient(transparent, black 17% 82%, transparent);
+}
+.closing h2,
+.closing p {
+  text-wrap: balance;
+  text-shadow: 0 2px 12px black;
+}
+.closing h2 span {
+  display: inline-block;
+}
+@media (max-width: 950px) {
+  .closing .lantern {
+    height: 45%;
+    mask-image: linear-gradient(transparent, black 25% 55%, transparent);
+  }
+  .closing {
+    padding: max(200px, 32svh) 6vw 115px;
+  }
+  .closing h2 {
+    font-size: clamp(30px, 8.2vw, 46px);
+  }
+  .contacts {
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+  .contacts a {
+    width: min(100%, 260px);
+    justify-content: center;
+  }
+  .closing footer {
+    bottom: 5%;
+  }
+}

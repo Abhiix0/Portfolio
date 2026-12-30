@@ -1,0 +1,503 @@
+.draw {
+  stroke-dasharray: 1;
+  fill: none;
+  stroke: currentColor;
+}
+#spawn .spawn-left {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+#spawn .spawn-left header {
+  pointer-events: auto;
+  width: 37%;
+}
+#spawn-title {
+  width: max-content;
+  position: relative;
+}
+#spawn-title::after {
+  content: attr(data-title);
+  text-shadow: none;
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  pointer-events: none;
+  background: linear-gradient(
+      108deg,
+      transparent 38%,
+      #bcffd9 49%,
+      transparent 60%
+    )
+    100% 50% / 300% 100%;
+  background-clip: text;
+}
+@media (hover: hover) {
+  #spawn-title:hover::after {
+    animation: spawn-sweep 0.86s ease-in-out;
+  }
+  #spawn:has(#spawn-title:hover) .consoleArt b {
+    animation: spawn-glint 0.86s ease-out;
+  }
+}
+@keyframes spawn-sweep {
+  to {
+    background-position: 0% 50%;
+  }
+}
+@keyframes spawn-glint {
+  40% {
+    box-shadow: 0 0 10px #aeffd5;
+    opacity: 1;
+  }
+}
+.spawn-meta {
+  position: relative;
+  margin-top: clamp(12px, 3vh, 36px);
+  font:
+    14px/1.45 'IBM Plex Mono',
+    monospace;
+}
+.spawn-install,
+.spawn-install button,
+.spawn-commands {
+  display: flex;
+  align-items: center;
+}
+.spawn-install {
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #c0f3ce;
+}
+.spawn-install button {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+.spawn-install [role='status'] {
+  font-size: 12px;
+}
+.spawn-install[data-copied='true'] code {
+  animation: spawn-sweep 0.9s ease-out;
+  background: linear-gradient(100deg, #aef7bf 40%, white 50%, #aef7bf 60%) 100%
+    50% / 300% 100%;
+  background-clip: text;
+  color: transparent;
+}
+.spawn-disclosure {
+  margin: 6px 0;
+  position: relative;
+}
+#spawn summary {
+  font-size: 13px;
+  color: #ddd7d0;
+  min-height: 36px;
+}
+#spawn .spawn-notes {
+  position: absolute;
+  z-index: 4;
+  top: 100%;
+  left: 0;
+  display: block;
+  padding: 18px;
+  width: min(88vw, 460px);
+  max-height: 30svh;
+  overflow: auto;
+  background: #101411;
+  border: 1px solid #fff2;
+  border-radius: 8px;
+}
+#spawn .spawn-notes p {
+  font:
+    14px/1.55 'Raleway Variable',
+    sans-serif;
+  margin: 0 0 12px;
+  color: #eeeae4;
+  letter-spacing: 0.01em;
+}
+#spawn .repos {
+  position: static;
+  gap: clamp(10px, 1.8vw, 32px);
+  flex-wrap: wrap;
+}
+#spawn .repos a {
+  font-size: clamp(11px, 1vw, 15px);
+  letter-spacing: 0;
+}
+#spawn .repos a:last-child,
+#spawn button:hover,
+#spawn .repos a:hover {
+  color: #aef7bf;
+}
+.spawn-machine {
+  position: absolute;
+  top: 18%;
+  right: 5%;
+  width: min(52%, 92svh);
+}
+#spawn .consoleArt {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  border-color: rgb(255 255 255 / calc(0.33 * var(--frame, 1)));
+  border-bottom-color: transparent;
+  background: rgb(16 16 16 / calc(0.4 * var(--frame, 1)));
+}
+#spawn .consoleArt:after {
+  background: radial-gradient(
+    ellipse,
+    var(--floor, #a3dcb83b),
+    transparent 70%
+  );
+  opacity: var(--reflection, 1);
+  pointer-events: none;
+}
+#spawn .consoleArt > div,
+#spawn .consoleArt p {
+  opacity: var(--frame, 1);
+}
+.consoleArt strong {
+  display: none;
+  font-weight: 400;
+}
+#spawn:not(.approaching) [data-manual='true'] .consoleArt p span {
+  display: none !important;
+}
+#spawn:not(.approaching) [data-manual='true'] .consoleArt strong {
+  display: inline;
+}
+#spawn .consoleArt svg {
+  overflow: visible;
+  display: block;
+}
+.directory {
+  color: #e1dfdb;
+  transition:
+    color 0.24s,
+    opacity 0.24s;
+}
+.directory .branch {
+  stroke: currentColor;
+  stroke-opacity: 0.62;
+}
+.directory[data-lit='true'],
+.directory[data-related='yes'] {
+  color: #adffcb;
+}
+.directory[data-issue='true'] {
+  color: #ffc16f;
+}
+.directory[data-related='no'] {
+  opacity: 0.38;
+}
+.glyph {
+  cursor: pointer;
+  outline: none;
+}
+.directory[data-lit='true'] .folder,
+.directory[data-related='yes'] .folder,
+.directory[data-issue='true'] .folder {
+  fill: currentColor;
+  fill-opacity: 0.11;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.directory[data-related='yes'] .branch,
+.glyph:focus-visible .folder {
+  stroke-width: 3;
+  stroke-opacity: 1;
+}
+.glyph:focus-visible .hit {
+  stroke: currentColor;
+  stroke-width: 1;
+  rx: 5;
+}
+.file-row,
+.scan,
+.flow {
+  pointer-events: none;
+}
+.file-contents {
+  opacity: 0.46;
+  transform-origin: 0 14px;
+  transform: scale(0.48);
+  transition:
+    transform 0.36s,
+    opacity 0.32s;
+}
+.file-contents[data-open='true'] {
+  opacity: 1;
+  transform: scale(1);
+}
+.spawn-file {
+  transition: transform 0.32s;
+  transform-origin: 0 14px;
+}
+.file-contents:not([data-open='true']) .spawn-file:nth-child(2) {
+  transform: scale(0);
+}
+.spawn-file:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.spawn-result[data-choice='Create'] {
+  color: #acf9c6;
+}
+.scan {
+  filter: drop-shadow(0 0 4px #95ffc4);
+}
+.spawn-tools {
+  position: relative;
+  margin-top: clamp(12px, 2.6svh, 32px);
+  font:
+    clamp(12px, 1vw, 16px)/1.55 'IBM Plex Mono',
+    monospace;
+  color: #cbc9c4;
+}
+.spawn-commands {
+  justify-content: space-evenly;
+  gap: 4px;
+}
+.spawn-commands button {
+  min-height: 42px;
+  position: relative;
+}
+.spawn-commands button:after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  height: 1px;
+  left: 0;
+  right: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.32s;
+}
+.spawn-commands [aria-pressed='true']:after {
+  transform: scaleX(1);
+}
+.spawn-commands [aria-pressed='true'],
+.spawn-result button {
+  color: #acf9c6;
+}
+.spawn-result {
+  text-align: center;
+  margin: 8px auto 0;
+  max-width: 66ch;
+  font-size: 0.94em;
+  color: #dfded9;
+}
+.spawn-result button {
+  margin-left: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#spawn.approaching :is(.spawn-tools, .spawn-meta, .glyph) {
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  #spawn .spawn-left header {
+    width: 88%;
+    top: max(70px, 13svh);
+  }
+  .spawn-meta {
+    margin-top: 9px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 14px;
+  }
+  .spawn-disclosure {
+    position: static;
+    margin: 0;
+  }
+  #spawn summary {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #spawn .repos {
+    gap: clamp(12px, 4vw, 26px);
+    width: 100%;
+  }
+  #spawn .repos a {
+    min-height: 34px;
+  }
+  .spawn-machine {
+    width: min(88%, 61svh);
+    right: 50%;
+    translate: 50% 0;
+    top: max(43svh, calc(13svh + 17vw + 140px));
+  }
+  .spawn-tools {
+    font-size: clamp(11px, 3vw, 15px);
+    margin-top: 12px;
+  }
+  .spawn-commands {
+    justify-content: space-between;
+  }
+  .spawn-install {
+    gap: 1px;
+  }
+  .spawn-install [role='status'] {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: #080808;
+    z-index: 2;
+  }
+  #spawn .spawn-notes {
+    max-height: 35svh;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  #spawn .spawn-left header {
+    top: 66px;
+  }
+  .spawn-machine {
+    top: 251px;
+    width: min(88%, 52svh);
+  }
+  .spawn-meta {
+    column-gap: 8px;
+    font-size: 12px;
+  }
+  .spawn-tools {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #spawn .spawn-left header {
+    top: 21%;
+  }
+  .spawn-machine {
+    top: 19%;
+    width: 46%;
+    right: 4%;
+  }
+  .spawn-tools {
+    font-size: 10px;
+    margin-top: 0;
+  }
+  .spawn-commands button {
+    min-height: 30px;
+  }
+  .spawn-result {
+    margin-top: 0;
+  }
+  .spawn-meta {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  #spawn .repos {
+    gap: 0 12px;
+  }
+  #spawn .repos a {
+    min-height: 26px;
+  }
+  #spawn .spawn-notes {
+    top: 0;
+    max-height: 40svh;
+  }
+}
+/* The two real showcases overlap for one viewport. Anchors stay in normal flow. */
+.work.handoff {
+  --distance: 140svh;
+}
+#spawn .showcase {
+  --frame: 1;
+  --floor: #a3dcb83b;
+}
+.work.handoff #spawn .spawn-stage {
+  position: relative;
+  height: calc(100svh + 100dvh + var(--distance));
+  margin-top: -100svh;
+  margin-bottom: -100dvh;
+  z-index: 2;
+  pointer-events: none;
+}
+.work.handoff .showcase {
+  min-height: 100dvh;
+}
+.work.handoff #spawn .showcase,
+.work.handoff #havoc .showcase {
+  position: sticky;
+  top: 0;
+}
+.work.handoff #spawn .showcase {
+  pointer-events: auto;
+}
+.work.handoff #havoc {
+  display: flow-root;
+  scroll-margin-top: calc(-1 * var(--nav-height));
+}
+.work.handoff #havoc .havoc-stage {
+  margin-top: -100svh;
+}
+.work.handoff
+  #spawn.departing
+  :is(.spawn-machine, .spawn-left header, .showcase) {
+  pointer-events: none;
+}
+.work.handoff #spawn.departing .directory {
+  transition: none;
+  opacity: 1;
+}
+.work.handoff #spawn.departing .directory :is(.branch, .folder) {
+  stroke: var(--alarm, #aef7bf);
+  filter: none;
+}
+.work.handoff #spawn.departing .directory .folder {
+  fill: var(--alarm, #aef7bf);
+  fill-opacity: 0.08;
+}
+.directory[data-index='3'],
+.directory[data-index='7'] {
+  --alarm: #aef7bf;
+}
+.surge,
+.signal {
+  stroke-dasharray: 0.14 1;
+  stroke-dashoffset: -1;
+  stroke: #ff796c;
+  stroke-width: 3;
+  pointer-events: none;
+}
+.signal {
+  stroke: #ffba72;
+  filter: drop-shadow(0 0 4px #ffaf60);
+}
+.topology {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  fill: none;
+  stroke: #aef7bf;
+  stroke-width: 1.6;
+}
+.morph-node {
+  fill: #111315;
+  fill-opacity: 0.78;
+}
+.topology .damaged {
+  stroke: #ff7769;
+  filter: drop-shadow(0 0 4px #a23838);
+}
+#spawn:not(.departing):not(.approaching) .directory:first-child .glyph {
+  animation: root-light 4.6s ease-in-out infinite;
+}
+@keyframes root-light {
+  50% {
+    filter: drop-shadow(0 0 4px #9fefbf80);
+  }
+}
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .work.handoff {
+    --distance: 102svh;
+  }
+  .topology {
+    stroke-width: 1.15;
+  }
+}

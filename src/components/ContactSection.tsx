@@ -1,311 +1,286 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Mail, Github, Linkedin, ArrowUpRight } from 'lucide-react';
-import contactBg from '@/assets/contact.png';
-
-const socialLinks = [
-  { icon: Github, label: 'GitHub', href: 'https://github.com/Abhiix0', type: 'github' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/abhiinavsaig', type: 'linkedin' },
-  { icon: Mail, label: 'Email', href: 'mailto:abhinavsai039@gmail.com', type: 'email' },
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { createPortal } from 'react-dom';
+import gsap from 'gsap';
+import { Still } from '@/hooks/motion';
+import { useContactAtmosphere } from '@/hooks/useContactAtmosphere';
+import './finale.css';
+import { Leaves, Maple, Plate } from './Plate';
+import {
+  Github,
+  Linkedin,
+  Mail,
+  Copy,
+  Check,
+  ArrowUp,
+  ArrowUpRight,
+} from 'lucide-react';
+const links = [
+  {
+    icon: Github,
+    label: 'GitHub',
+    href: 'https://github.com/Abhiix0',
+    type: 'github',
+  },
+  {
+    icon: Linkedin,
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/abhiinavsaig',
+    type: 'linkedin',
+  },
+  {
+    icon: Mail,
+    label: 'Email',
+    href: 'mailto:abhinavsai039@gmail.com',
+    type: 'email',
+  },
 ];
 
-export const ContactSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
+const email = links[2].href.slice('mailto:'.length);
+function goHome() {
+  if (location.hash)
+    history.pushState(null, '', location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  document
+    .querySelector<HTMLAnchorElement>('.topbar > a')
+    ?.focus({ preventScroll: true });
+}
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        setMousePos({
-          x: (e.clientX - rect.left) / rect.width - 0.5,
-          y: (e.clientY - rect.top) / rect.height - 0.5,
-        });
-      }
+function ReturnCurtain({ finish }: { finish: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap
+        .timeline({ onComplete: finish })
+        .fromTo(
+          '.return-leaf',
+          { x: '-12vw', rotation: -30 },
+          {
+            x: '116vw',
+            rotation: (i) => 130 + i * 35,
+            stagger: 0.047,
+            ease: 'sine.in',
+            duration: 0.56,
+          },
+          0,
+        )
+        .to(
+          ref.current,
+          { backgroundColor: '#000', duration: 0.39, ease: 'sine.inOut' },
+          0.13,
+        )
+        .call(goHome, [], 0.56)
+        .to(
+          ref.current,
+          { opacity: 0, duration: 0.47, ease: 'sine.inOut' },
+          0.68,
+        );
+    }, ref);
+    const stop = (event: Event) => {
+      if (!(event instanceof KeyboardEvent) || event.key === 'Escape') finish();
     };
-    
-    // Respect reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!prefersReducedMotion) {
-      window.addEventListener('mousemove', handleMouseMove);
-    }
-    
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-screen py-16 md:py-24 lg:py-32 flex items-center overflow-hidden"
-    >
-      {/* Moonlit Japanese shrine background */}
-      <div 
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${contactBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
-        {/* Dark atmospheric overlay for content contrast */}
-        <div 
-          className="absolute inset-0"
-          style={{
-            background: 'linear-gradient(to bottom, rgba(12,10,9,0.75) 0%, rgba(12,10,9,0.65) 50%, rgba(12,10,9,0.8) 100%)',
-          }}
-        />
-      </div>
-
-      {/* Subtle decorative frame */}
-      <motion.div
-        className="absolute inset-4 md:inset-6 pointer-events-none rounded-3xl"
-        style={{ zIndex: 2 }}
-        animate={{
-          boxShadow: [
-            'inset 0 0 40px rgba(196, 106, 70, 0.03), 0 0 20px rgba(190, 145, 120, 0.02)',
-            'inset 0 0 60px rgba(196, 106, 70, 0.06), 0 0 30px rgba(190, 145, 120, 0.04)',
-            'inset 0 0 40px rgba(196, 106, 70, 0.03), 0 0 20px rgba(190, 145, 120, 0.02)',
-          ],
-        }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <div 
-          className="absolute inset-0 rounded-3xl" 
-          style={{ 
-            border: '1px solid rgba(190, 145, 120, 0.12)',
-          }}
-        />
-      </motion.div>
-
-      <div className="container px-4 md:px-8 lg:px-16 relative z-10 max-w-screen-xl mx-auto">
-        {/* Main heading */}
-        <motion.div
-          className="max-w-3xl mx-auto text-center mb-12 md:mb-16 lg:mb-20"
-          animate={{ 
-            x: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : mousePos.x * 6, 
-            y: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : mousePos.y * 4 
-          }}
-          transition={{ type: 'spring', stiffness: 100, damping: 30 }}
+    window.addEventListener('popstate', stop);
+    window.addEventListener('keydown', stop);
+    window.addEventListener('pagehide', stop);
+    return () => {
+      ctx.revert();
+      window.removeEventListener('popstate', stop);
+      window.removeEventListener('keydown', stop);
+      window.removeEventListener('pagehide', stop);
+    };
+  }, [finish]);
+  return createPortal(
+    <div ref={ref} className="return-curtain" aria-hidden>
+      {[21, 61, 38, 74, 45].map((top, i) => (
+        <i
+          key={i}
+          className="return-leaf"
+          style={{ top: top + '%', width: 2 + i * 0.65 + 'vw' }}
         >
-          {/* Eyebrow with crimson accent */}
-          <motion.div
-            className="flex items-center justify-center gap-3 mb-6"
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <div 
-              className="w-8 h-px" 
-              style={{ 
-                background: 'linear-gradient(to right, transparent, rgba(196, 106, 70, 0.4), transparent)',
-              }}
-            />
-            <span
-              className="text-xs tracking-[0.25em] uppercase font-medium"
-              style={{ color: '#A49B93' }}
-            >
-              Get in Touch
-            </span>
-            <div 
-              className="w-8 h-px" 
-              style={{ 
-                background: 'linear-gradient(to right, transparent, rgba(196, 106, 70, 0.4), transparent)',
-              }}
-            />
-          </motion.div>
-
-          <motion.h2
-            className="text-3xl md:text-5xl lg:text-6xl font-light leading-[1.2]"
-            style={{ color: '#E8E3DC' }}
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-          >
-            <motion.span
-              className="block"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            >
-              If this made sense to you,
-            </motion.span>
-            <motion.span
-              className="block mt-2"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              we should{' '}
-              <span style={{ color: '#C46A46' }}>talk.</span>
-            </motion.span>
-          </motion.h2>
-
-          <motion.p
-            className="text-lg md:text-xl mt-8 max-w-xl mx-auto leading-relaxed"
-            style={{ color: '#A49B93' }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            I'm open to ideas, projects, or just a good conversation.
-          </motion.p>
-        </motion.div>
-
-        {/* Social links */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-4 md:gap-5"
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.75 }}
-        >
-          {socialLinks.map((link, index) => {
-            const isEmail = link.type === 'email';
-            
-            return (
-              <motion.a
-                key={link.label}
-                href={link.href}
-                className="group relative"
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.85 + index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                data-magnetic
-              >
-                <motion.div
-                  className="relative flex items-center gap-3 px-6 py-3.5 md:px-8 md:py-4 rounded-xl border overflow-hidden"
-                  style={{
-                    borderColor: 'rgba(190, 145, 120, 0.18)',
-                    background: 'rgba(20, 15, 13, 0.55)',
-                    backdropFilter: 'blur(12px)',
-                  }}
-                  whileHover={{ 
-                    y: -2,
-                    borderColor: isEmail ? 'rgba(196, 106, 70, 0.65)' : 'rgba(190, 145, 120, 0.45)',
-                    background: isEmail ? 'rgba(196, 106, 70, 0.12)' : 'rgba(25, 20, 18, 0.65)',
-                  }}
-                  transition={{ duration: 0.25, ease: 'easeOut' }}
-                >
-                  {/* Warm hover glow */}
-                  <motion.div 
-                    className="absolute inset-0 pointer-events-none rounded-xl"
-                    style={{
-                      background: isEmail 
-                        ? 'radial-gradient(circle at center, rgba(196, 106, 70, 0.15) 0%, transparent 70%)'
-                        : 'radial-gradient(circle at center, rgba(232, 227, 220, 0.04) 0%, transparent 70%)',
-                      opacity: 0,
-                    }}
-                    whileHover={{ opacity: 1 }}
-                    transition={{ duration: 0.3 }}
-                  />
-
-                  {/* Bottom accent line */}
-                  <motion.div 
-                    className="absolute bottom-0 left-0 h-px"
-                    style={{
-                      background: isEmail 
-                        ? 'linear-gradient(to right, transparent, rgba(196, 106, 70, 0.7), transparent)'
-                        : 'linear-gradient(to right, transparent, rgba(190, 145, 120, 0.4), transparent)',
-                      width: 0,
-                    }}
-                    whileHover={{ width: '100%' }}
-                    transition={{ duration: 0.35, ease: 'easeOut' }}
-                  />
-
-                  {/* Icon */}
-                  <motion.div 
-                    className="relative z-10"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <link.icon 
-                      className="w-5 h-5 transition-all duration-250"
-                      style={{
-                        color: '#B8AEA5',
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.color = isEmail ? '#C46A46' : '#E8E3DC';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.color = '#B8AEA5';
-                      }}
-                    />
-                  </motion.div>
-
-                  {/* Label */}
-                  <span 
-                    className="text-sm font-medium transition-all duration-250 relative z-10"
-                    style={{ 
-                      color: '#D8D0C8',
-                      letterSpacing: '0.02em',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.color = isEmail ? '#C46A46' : '#E8E3DC';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = '#D8D0C8';
-                    }}
-                  >
-                    {link.label}
-                  </span>
-
-                  {/* Arrow with directional movement */}
-                  <motion.div 
-                    className="relative z-10"
-                    initial={{ x: 0, y: 0 }}
-                    whileHover={{ 
-                      x: 3, 
-                      y: -3,
-                    }}
-                    transition={{ duration: 0.2, ease: 'easeOut' }}
-                  >
-                    <ArrowUpRight 
-                      className="w-4 h-4 transition-all duration-250"
-                      style={{ color: '#A49B93' }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.color = isEmail ? '#C46A46' : '#E8E3DC';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.color = '#A49B93';
-                      }}
-                    />
-                  </motion.div>
-
-                  {/* Email emphasis: subtle outer glow */}
-                  {isEmail && (
-                    <motion.div
-                      className="absolute inset-0 rounded-xl pointer-events-none"
-                      style={{
-                        boxShadow: '0 0 0 0 rgba(196, 106, 70, 0)',
-                      }}
-                      whileHover={{
-                        boxShadow: '0 0 24px 3px rgba(196, 106, 70, 0.18)',
-                      }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  )}
-                </motion.div>
-              </motion.a>
-            );
-          })}
-        </motion.div>
-      </div>
-
-      {/* Footer */}
-      <motion.footer
-        className="absolute bottom-8 left-0 w-full text-center"
-        style={{ zIndex: 10 }}
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 0.35 } : {}}
-        transition={{ duration: 1.2, delay: 1.5, ease: 'easeOut' }}
-      >
-        <p 
-          className="text-sm tracking-[0.2em] uppercase font-light" 
-          style={{ color: '#8A8179' }}
-        >
-          ASG — {new Date().getFullYear()}
-        </p>
-      </motion.footer>
-    </section>
+          <Maple detailed />
+        </i>
+      ))}
+    </div>,
+    document.body,
   );
-};
+}
+
+function SocialLinks() {
+  const [status, setStatus] = useState('');
+  const request = useRef(0);
+  const timer = useRef<number>();
+  useEffect(
+    () => () => {
+      request.current++;
+      clearTimeout(timer.current);
+    },
+    [],
+  );
+  async function copy() {
+    const id = ++request.current;
+    clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(email);
+      if (id !== request.current) return;
+      setStatus('Copied');
+      timer.current = window.setTimeout(() => setStatus(''), 2000);
+    } catch {
+      if (id !== request.current) return;
+      setStatus('Copy unavailable. Select ' + email);
+      timer.current = window.setTimeout(() => setStatus(''), 6500);
+    }
+  }
+  return (
+    <div className="social-row">
+      {links.map(({ icon: Icon, label, href, type }) => (
+        <a key={type} className={'social ' + type} href={href}>
+          <Icon size={18} aria-hidden />
+          {label}
+          {type === 'github' && (
+            <>
+              <svg className="border-trace" aria-hidden>
+                <rect
+                  x="0"
+                  y="0"
+                  width="100%"
+                  height="100%"
+                  rx="5"
+                  pathLength="1"
+                />
+              </svg>
+              <ArrowUpRight size={12} aria-hidden />
+            </>
+          )}
+        </a>
+      ))}
+      <button
+        type="button"
+        className="copy-address"
+        aria-label="Copy email address"
+        onClick={copy}
+      >
+        {status === 'Copied' ? (
+          <Check aria-hidden size={16} />
+        ) : (
+          <Copy aria-hidden size={16} />
+        )}
+      </button>
+      <output className="copy-status">{status}</output>
+    </div>
+  );
+}
+
+export function ContactSection() {
+  const scene = useRef<HTMLElement>(null);
+  const still = useContext(Still);
+  const [message, setMessage] = useState(false);
+  const [returning, setReturning] = useState(false);
+  const dismiss = useRef<number>();
+  const finish = useCallback(() => setReturning(false), []);
+  useContactAtmosphere(scene, still);
+  useEffect(() => () => clearTimeout(dismiss.current), []);
+  useLayoutEffect(() => {
+    if (returning && still) {
+      goHome();
+      finish();
+    }
+  }, [still, returning, finish]);
+  function thank() {
+    clearTimeout(dismiss.current);
+    setMessage(true);
+    dismiss.current = window.setTimeout(() => setMessage(false), 4200);
+  }
+  return (
+    <div className="lantern-stage">
+      <section
+        className="scene closing"
+        ref={scene}
+        aria-label="Contact"
+        onFocusCapture={(e) => {
+          const section = e.currentTarget.closest<HTMLElement>('#contact')!;
+          if (
+            !still &&
+            !section.classList.contains('landed') &&
+            e.target.matches(':focus-visible')
+          )
+            section.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }}
+      >
+        <i className="mountain-mist" aria-hidden />
+        <i className="traveler" aria-hidden />
+        <Plate name="07-lantern" />
+        <Leaves />
+        <i className="light" aria-hidden />
+        <aside className="autumn" aria-hidden>
+          <i className="valley" />
+          {[6, 94, 14, 86, 93].map((left, i) => (
+            <i className="falling" key={left} style={{ left: left + '%' }}>
+              <Maple detailed={i === 4} />
+            </i>
+          ))}
+          <i className="lamp-air">
+            <i className="flame" />
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <i className="coal" key={i} />
+            ))}
+            {[0, 1].map((i) => (
+              <i className="lamp-leaf" key={i}>
+                <Maple />
+              </i>
+            ))}
+          </i>
+          <img
+            width="100"
+            height="100"
+            alt=""
+            className="last-bubble"
+            src="/asg/bubble.svg"
+          />
+        </aside>
+        <h2>
+          <b>If this made sense to you,</b>
+          <br />{' '}
+          <b>
+            we should{' '}
+            <a aria-label="talk." className="talk" href={links[2].href}>
+              talk.
+            </a>
+          </b>
+        </h2>
+        <SocialLinks />
+        <em className="continuation">Still breathing. Still building.</em>
+        <button
+          type="button"
+          className="lantern-target"
+          aria-label="Light the lantern"
+          onClick={thank}
+        />
+        <output
+          className="farewell"
+          aria-hidden={!message}
+          data-visible={message}
+        >
+          Thanks for staying until the end.
+        </output>
+        <small>
+          <button
+            className="begin-again"
+            type="button"
+            aria-label={'ASG ' + new Date().getFullYear() + ', back to top'}
+            onClick={() => (still ? goHome() : setReturning(true))}
+          >
+            ASG &mdash; {new Date().getFullYear()}
+            <ArrowUp size={14} aria-hidden />
+          </button>
+        </small>
+        {returning && !still && <ReturnCurtain finish={finish} />}
+      </section>
+    </div>
+  );
+}

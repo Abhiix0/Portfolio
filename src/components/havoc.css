@@ -1,0 +1,534 @@
+#havoc {
+  isolation: isolate;
+  z-index: 1;
+}
+.work.handoff #havoc.project .havoc-stage {
+  /* Overlap both neighboring sticky scenes by one viewport. */
+  height: calc(280svh + 100dvh);
+  margin-bottom: -100dvh;
+}
+.work.handoff #havoc,
+.work.handoff #havoc .showcase {
+  background: transparent;
+}
+.work.handoff #re-exist {
+  display: flow-root;
+  scroll-margin-top: calc(-1 * var(--nav-height));
+}
+.work.handoff .re-exist-stage {
+  height: 200svh;
+  margin-top: -100svh;
+}
+.work.handoff #re-exist .showcase {
+  position: sticky;
+  top: 0;
+}
+.work #havoc.receding,
+.work.handoff:not(.at-havoc) #havoc {
+  pointer-events: none;
+}
+.resilience,
+.havoc-intro,
+.network,
+.room,
+.rediscovery {
+  position: absolute;
+  inset: 0;
+}
+.resilience {
+  background: #0a090d;
+  isolation: isolate;
+  --type: 400 clamp(12px, 1vw, 17px)/1.5 'IBM Plex Mono', monospace;
+}
+.room {
+  container-type: size;
+  isolation: isolate;
+  background: #080808;
+}
+.havoc-intro {
+  z-index: 2;
+  pointer-events: none;
+}
+#havoc header {
+  width: 42%;
+  pointer-events: auto;
+}
+#havoc.receding header,
+.handoff:not(.at-havoc) #havoc header {
+  pointer-events: none;
+}
+#havoc h2,
+.shock {
+  position: relative;
+  width: fit-content;
+  display: block;
+}
+.shock:after {
+  content: 'HAVOC';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(
+      105deg,
+      transparent 39%,
+      #ff837b 50%,
+      transparent 61%
+    )
+    100% 50%/300% 100%;
+  background-clip: text;
+}
+@media (hover: hover) {
+  .resilience[data-still='false'] h2:hover .shock:after {
+    animation: red-sweep 0.72s ease both;
+  }
+  .resilience[data-still='false']:has(h2:hover)
+    .component[data-target='true']
+    rect {
+    animation: warn 0.72s;
+  }
+}
+@keyframes red-sweep {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+    translate: 1px;
+  }
+  55% {
+    translate: 0;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0% 50%;
+  }
+}
+.run-controls,
+.feedback {
+  font: var(--type);
+  text-shadow: 0 1px 5px black;
+}
+.run-controls {
+  margin-top: 2.1svh;
+}
+.settings,
+.actions {
+  display: flex;
+  gap: clamp(10px, 1.5vw, 28px);
+  align-items: center;
+}
+.run-controls :is(button, select, summary) {
+  font: inherit;
+  color: #e1dbd7;
+  min-height: 36px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  letter-spacing: 0;
+}
+.run-controls option {
+  background: #151212;
+  color: #f4eee8;
+}
+.run-controls :is(.inject, [aria-pressed='true'], button:hover, summary:hover) {
+  color: #ffa398;
+  text-shadow: 0 0 10px #e8403255;
+}
+.run-controls [aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.lab-notes {
+  position: absolute;
+  bottom: 78px;
+  width: 100%;
+  left: 0;
+  max-height: 45svh;
+  overflow: auto;
+  padding: 18px;
+  background: #100e0efc;
+  border: 1px solid #ffffff26;
+  box-shadow: 0 6px 40px #0008;
+}
+#havoc .lab-notes :is(p, a) {
+  font: var(--type);
+  letter-spacing: 0;
+}
+.lab-notes input {
+  accent-color: #ff9388;
+}
+.feedback {
+  position: absolute;
+  top: calc(20% + 30.1vw);
+  right: 5%;
+  width: 43%;
+  text-align: center;
+  color: #ede4de;
+}
+.prior {
+  color: #c7bcb9;
+  margin-top: 6px;
+}
+.node-tip {
+  position: absolute;
+  inset: 0 0 auto;
+  background: #110e0e;
+  padding: 7px;
+  color: #fff0ec;
+}
+.component[aria-disabled='false'] {
+  cursor: pointer;
+}
+.component[data-lit='true'] rect,
+.component[aria-pressed='true'] rect,
+.route[data-related='true'] {
+  stroke: #ffceac;
+  filter: drop-shadow(0 0 5px #ff9e77);
+}
+.component[data-failed='true'],
+.phase-mark[data-current='true'],
+.route[data-spread='true'] {
+  color: #ff7769;
+  filter: drop-shadow(0 0 8px #f31);
+}
+.component[data-failed='true'] rect {
+  stroke: currentColor;
+}
+.route[data-dim='true'] {
+  opacity: 0.38;
+}
+.route[data-cut='true'] .wire {
+  stroke: #f76f63;
+  stroke-dasharray: 0.16 0.12;
+  opacity: 0.53;
+}
+.packet,
+.detour {
+  stroke-dasharray: 0.09 0.91;
+  stroke: #c4f2df;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px #73f3be);
+}
+.detour {
+  visibility: hidden;
+}
+[data-broken='true'] .detour[data-reroute='true'] {
+  visibility: visible;
+}
+.packet {
+  visibility: hidden;
+}
+.resilience:is(
+    [data-phase='0'],
+    [data-phase='1'],
+    [data-phase='2'],
+    [data-phase='3'],
+    [data-phase='4']
+  )
+  .route:not([data-cut='true'], [data-spread='true'])
+  .packet {
+  visibility: visible;
+}
+.resilience[data-phase='2'] .component[data-target='true'] {
+  animation: warn 0.84s;
+}
+.resilience[data-scenario='1'][data-phase='2'] .worker {
+  animation: outage 0.86s;
+}
+@keyframes warn {
+  25% {
+    color: #ffc778;
+    filter: drop-shadow(0 0 7px #ff8511);
+  }
+  70% {
+    color: #ff7065;
+    filter: drop-shadow(0 0 11px #ff4030);
+  }
+}
+@keyframes outage {
+  0% {
+    color: #ffbd68;
+  }
+  15%,
+  39% {
+    opacity: 0.12;
+  }
+  70% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 14px red);
+  }
+}
+.workspace {
+  position: absolute;
+  width: max(100%, 177.69cqh);
+  aspect-ratio: 1672/941;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.workspace > svg {
+  width: 100%;
+  height: 100%;
+}
+.workspace .pocket {
+  display: none;
+}
+.screens {
+  fill: #fde3bc;
+  opacity: 0.035;
+  filter: blur(12px);
+  animation: monitor 6s ease-in-out infinite alternate;
+}
+@keyframes monitor {
+  40% {
+    opacity: 0.015;
+  }
+  100% {
+    opacity: 0.048;
+  }
+}
+.steam path {
+  fill: none;
+  stroke: #ffeee3;
+  stroke-width: 3;
+  filter: blur(2px);
+  animation: vapor 5s ease-out infinite;
+  opacity: 0;
+}
+.steam path + path {
+  animation-delay: -2s;
+}
+@keyframes vapor {
+  0% {
+    translate: 0 6px;
+  }
+  45% {
+    opacity: 0.09;
+  }
+  100% {
+    translate: 4px -9px;
+  }
+}
+.crack {
+  fill: none;
+  stroke: #ff725e;
+  stroke-width: 1.3;
+  stroke-dasharray: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px red);
+}
+.fracture {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 12% 4% at 61% 94%,
+    #ff39176b,
+    transparent
+  );
+  opacity: 0;
+}
+.room:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, #c2392b33, transparent 42%), #03000044;
+  opacity: 0;
+  transition: opacity 0.65s;
+}
+[data-broken='true'] .room:after {
+  opacity: 1;
+}
+.drift {
+  position: absolute;
+  inset: 0;
+}
+.drift svg {
+  position: absolute;
+  left: 12%;
+  top: 48%;
+  width: 1.7%;
+  color: #bf6337;
+  animation: float-leaf 19s linear infinite;
+  opacity: 0;
+}
+.drift svg + svg {
+  left: 85%;
+  animation-delay: -9s;
+}
+@keyframes float-leaf {
+  35% {
+    opacity: 0.3;
+    translate: -1vw 9vh;
+  }
+  90% {
+    opacity: 0.15;
+  }
+  100% {
+    translate: 4vw 30vh;
+    rotate: 175deg;
+  }
+}
+.resilience[data-active='false'] * {
+  animation-play-state: paused;
+}
+.resilience[data-still='true'] * {
+  animation: none;
+  transition: none;
+}
+.rediscovery {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #ff8d7d;
+  stroke-width: 1.4;
+}
+.rediscovery > * {
+  opacity: 0;
+}
+.rediscovery > path {
+  stroke: #ba9de6;
+}
+.rediscovery > path + path {
+  stroke: #ffc078;
+}
+.rediscovery circle {
+  fill: #ffc073;
+  stroke: #ffdfac;
+  filter: drop-shadow(0 0 14px #ff9234);
+}
+@media (max-aspect-ratio: 1/1) {
+  .work.handoff #havoc.project .havoc-stage {
+    height: calc(220svh + 100dvh);
+  }
+  .workspace {
+    width: max(100%, 56.28cqh);
+    aspect-ratio: 941/1672;
+    top: auto;
+    bottom: 0;
+    translate: -50% 0;
+  }
+  .workspace .desk,
+  .drift svg + svg,
+  .rediscovery g:nth-of-type(3) {
+    display: none;
+  }
+  .workspace .pocket {
+    display: block;
+  }
+  .fracture {
+    background: radial-gradient(
+      ellipse 12% 4% at 73% 96%,
+      #ff39176b,
+      transparent
+    );
+  }
+  #havoc header {
+    top: max(11%, var(--nav-height));
+    width: 89%;
+  }
+  #havoc .motto,
+  #havoc header > p {
+    font-size: clamp(10px, 2.95vw, 16px);
+    letter-spacing: 0;
+    margin-top: 0.6svh;
+  }
+  #havoc h2 {
+    font-size: min(14vw, 9svh);
+  }
+  .run-controls {
+    margin-top: 1svh;
+  }
+  .run-controls :is(button, select, summary) {
+    min-height: clamp(30px, 4.6svh, 44px);
+  }
+  .resilience {
+    --type: 400 clamp(11px, 2.95vw, 15px)/1.4 'IBM Plex Mono', monospace;
+  }
+  .lab-notes {
+    bottom: auto;
+    top: 100%;
+    max-height: 48svh;
+  }
+  #havoc .fault {
+    top: 44%;
+  }
+  .feedback {
+    top: calc(44% + min(61.6vw, 33.6svh));
+    right: 5%;
+    width: 90%;
+    background: #0a090dc9;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 700px) {
+  #havoc header {
+    top: 22%;
+  }
+  #havoc .fault {
+    width: min(43%, 80svh);
+    top: max(var(--nav-height), 14%);
+  }
+  .feedback {
+    top: calc(max(var(--nav-height), 14%) + min(30.1vw, 56svh));
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #havoc header {
+    top: 17%;
+    width: 46%;
+  }
+  #havoc h2 {
+    font-size: 14svh;
+  }
+  #havoc header p,
+  .resilience .run-controls,
+  .feedback {
+    font-size: 10px;
+  }
+  .run-controls :is(button, select, summary) {
+    min-height: 28px;
+  }
+}
+
+.resilience[data-phase='5'] .phase-mark[data-current='true'] {
+  color: #c8ecd1;
+  filter: none;
+}
+.resilience[data-phase='4'] .route .wire {
+  animation: restore-line 0.85s ease-out both;
+}
+@keyframes restore-line {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.resilience[data-scenario='2'][data-phase='3']
+  .route[data-spread='true']
+  .wire {
+  animation: restore-line 0.72s ease-out both;
+}
+
+.queued {
+  animation: queue-in 0.28s ease-out backwards;
+}
+@keyframes queue-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+.resilience[data-phase='3'] .detour[data-reroute='true'] {
+  stroke-width: 4;
+  stroke-dasharray: 0.22 0.78;
+}
+#havoc.receding .route[data-cut='true'] .wire {
+  stroke-dasharray: 1;
+}

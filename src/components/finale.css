@@ -1,0 +1,443 @@
+#contact.landed .closing button {
+  pointer-events: auto;
+}
+#contact .closing .light {
+  left: var(--lamp-x);
+  top: var(--lamp-y);
+}
+.closing .talk {
+  display: inline;
+  position: relative;
+  font: inherit;
+  letter-spacing: inherit;
+  color: #ff9266;
+  transition: filter 0.45s;
+}
+.talk:before,
+.begin-again:before {
+  content: '';
+  position: absolute;
+  bottom: 0.04em;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 0.6, 0.35, 1);
+}
+.talk:after {
+  content: 'talk.';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      105deg,
+      transparent 38%,
+      #ffe9bd 50%,
+      transparent 62%
+    )
+    100% 50%/300% 100%;
+  background-clip: text;
+  color: transparent;
+}
+.talk:is(:hover, :focus-visible) {
+  filter: brightness(1.17);
+}
+.talk:is(:hover, :focus-visible):after {
+  animation: talk-ray 0.56s ease;
+}
+.closing :is(.talk, .begin-again):is(:hover, :focus-visible):before {
+  transform: scaleX(1);
+}
+@keyframes talk-ray {
+  50% {
+    opacity: 0.87;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+.closing .social-row {
+  position: relative;
+  align-items: center;
+}
+.closing .social {
+  position: relative;
+  justify-content: center;
+  transition:
+    border-color 0.38s,
+    box-shadow 0.4s,
+    background-color 0.38s;
+}
+.social svg:first-child {
+  transition: transform 0.36s;
+}
+.social:is(.github, .linkedin):is(:hover, :focus-visible) svg:first-child {
+  transform: translateY(-2px);
+}
+.border-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #f8efe1;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.55s ease-out;
+}
+.github:is(:hover, :focus-visible) .border-trace {
+  stroke-dashoffset: 0;
+}
+.github svg:last-child {
+  position: absolute;
+  right: 5%;
+  top: 9%;
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.github:is(:hover, :focus-visible) svg:last-child {
+  opacity: 1;
+  transform: none;
+}
+.linkedin {
+  overflow: hidden;
+}
+.linkedin:before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(
+    110deg,
+    transparent 22%,
+    #fff6df20,
+    transparent 78%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.55s;
+}
+.linkedin:is(:hover, :focus-visible):before {
+  transform: translateX(110%);
+}
+.closing .linkedin:is(:hover, :focus-visible) {
+  border-color: #fff9;
+}
+.closing .email:is(:hover, :focus-visible) {
+  box-shadow: 0 0 17px #ffa46224;
+  border-color: #ffc290bb;
+}
+.email svg {
+  overflow: visible;
+}
+.email svg path {
+  transform-origin: 50% 29%;
+  transition: transform 0.38s;
+}
+.email:is(:hover, :focus-visible) svg path {
+  transform: scaleY(-0.85);
+}
+.copy-address {
+  position: absolute;
+  left: 100%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #f3dfcbc9;
+}
+.copy-address:is(:focus-visible, :hover) {
+  color: #ffc28c;
+}
+.copy-status:empty {
+  display: none;
+}
+.copy-status {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88vw;
+  font:
+    12px/1.4 'IBM Plex Mono',
+    monospace;
+  color: #ffdbaf;
+  text-shadow: 0 1px 4px #000;
+  user-select: text;
+  pointer-events: auto;
+}
+.still .closing .leaves {
+  display: none;
+}
+.closing .continuation {
+  font-synthesis: style;
+  position: absolute;
+  top: 74%;
+  font-size: clamp(16px, 1.22vw, 20px);
+  letter-spacing: 0.025em;
+  color: #e3d5c5;
+  font-weight: 350;
+  font-style: italic;
+  text-shadow: 0 1px 6px black;
+}
+.closing .begin-again {
+  position: relative;
+  letter-spacing: inherit;
+  min-height: 44px;
+  color: #e1d7c9;
+  transition: color 0.34s;
+}
+.begin-again:before {
+  bottom: 7px;
+}
+.begin-again svg {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  translate: 0 -22%;
+  opacity: 0;
+  transition:
+    translate 0.32s,
+    opacity 0.32s;
+}
+.begin-again:is(:hover, :focus-visible) svg {
+  opacity: 1;
+  translate: 0 -50%;
+}
+.closing .begin-again:is(:hover, :focus-visible) {
+  color: white;
+}
+.closing small {
+  translate: 0 14px;
+}
+.closing .lantern-target,
+.lamp-air,
+.last-bubble {
+  position: absolute;
+  left: var(--lamp-x);
+  top: var(--lamp-y);
+  translate: -50% -50%;
+}
+.lantern-target {
+  width: max(46px, 8vw);
+  height: max(46px, 12svh);
+  border-radius: 12%;
+  background: transparent;
+  transition: box-shadow 0.42s;
+}
+.lantern-target:is(:hover, :focus-visible) {
+  box-shadow: 0 0 40px 10px #ffa34c23;
+}
+.farewell {
+  position: absolute;
+  top: calc(var(--lamp-y) + 12svh);
+  right: calc(100% - var(--lamp-x) + 2.5vw);
+  font:
+    italic 300 clamp(15px, 1.25vw, 22px)/1.5 'Raleway Variable',
+    sans-serif;
+  color: #fff2dd;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 12px #000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition:
+    opacity 0.5s,
+    transform 0.5s,
+    visibility 0s 0.5s;
+  pointer-events: none;
+}
+.farewell[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.autumn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.85s;
+}
+.closing.awake .autumn {
+  opacity: 1;
+}
+.falling,
+.lamp-leaf,
+.valley,
+.flame,
+.coal {
+  position: absolute;
+  opacity: 0;
+}
+.falling {
+  top: 0;
+  width: clamp(10px, 1.1vw, 20px);
+  color: #ae5229;
+}
+.falling:nth-of-type(3) {
+  color: #d57737;
+  width: 1.4vw;
+}
+.falling:nth-of-type(6) {
+  width: 2.1vw;
+  filter: blur(1px);
+}
+.lamp-leaf {
+  color: #c86b2d;
+  width: clamp(10px, 1.1vw, 18px);
+}
+.valley {
+  inset: 61% 18% 1% -20%;
+  background: radial-gradient(
+    ellipse 45% 20% at 28% 58%,
+    #b3978045,
+    transparent 90%
+  );
+}
+.flame,
+.lamp-air:after {
+  position: absolute;
+  width: max(110px, 18vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(#ffcc882f, #ff8b3c17 36%, transparent 68%);
+  opacity: 0.48;
+}
+.lamp-air:after {
+  content: '';
+  opacity: 0;
+  transition:
+    opacity 0.5s,
+    scale 0.5s;
+}
+.closing:has(.lantern-target:is(:hover, :focus-visible)) .lamp-air:after {
+  opacity: 1;
+  scale: 1.48;
+}
+.closing:has(.talk:is(:hover, :focus-visible)) .lamp-air:after {
+  animation: talk-warmth 0.65s ease-out;
+}
+@keyframes talk-warmth {
+  50% {
+    opacity: 0.92;
+    scale: 1.25;
+  }
+}
+.coal {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffdfa5;
+  box-shadow: 0 0 5px 1px #ff9c32;
+}
+.last-bubble {
+  width: clamp(22px, 2.3vw, 39px);
+  opacity: 0;
+}
+.return-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  touch-action: none;
+  background: transparent;
+}
+.return-leaf {
+  position: absolute;
+  left: 0;
+  color: #923d1a;
+  opacity: 0.66;
+}
+.return-leaf:nth-child(2n) {
+  color: #cd732e;
+  filter: blur(1px);
+}
+@media (max-aspect-ratio: 1/1) {
+  .closing .continuation {
+    font-size: clamp(14px, 3.8vw, 16px);
+    top: 69%;
+  }
+  .closing .lantern-target {
+    width: max(44px, 10vw);
+    left: min(var(--lamp-x), calc(100% - max(22px, 5vw)));
+    height: max(44px, 7svh);
+    top: min(var(--lamp-y), calc(100% - max(22px, 3.5svh)));
+  }
+  .farewell {
+    right: calc(100% - var(--lamp-x) + 9vw);
+    top: calc(var(--lamp-y) - 11px);
+    max-width: 72vw;
+    font-size: clamp(14px, 3.7vw, 18px);
+  }
+  .falling:nth-of-type(n + 4) {
+    display: none;
+  }
+  .falling:nth-of-type(3) {
+    width: 15px;
+  }
+  .last-bubble {
+    width: 18px;
+  }
+}
+@media (max-width: 540px) {
+  #contact .social-row {
+    padding-right: 40px;
+    gap: 1.5vw;
+  }
+  .closing .copy-address {
+    left: auto;
+    right: -4px;
+  }
+  #contact .social {
+    padding-inline: 1.65vw;
+    font-size: clamp(10px, 3vw, 12px);
+    gap: 4px;
+  }
+  .social svg:first-child {
+    width: 15px;
+  }
+  .github svg:last-child {
+    width: 9px;
+    top: 2%;
+  }
+  .closing small {
+    bottom: 6%;
+  }
+  .copy-status {
+    font-size: 10px;
+    top: calc(100% + 3px);
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .closing small {
+    bottom: 4%;
+  }
+  .closing .continuation {
+    top: 76%;
+    font-size: 14px;
+  }
+  #contact .social-row {
+    margin-top: 4svh;
+  }
+  #contact .social {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .closing .farewell {
+    font-size: 13px;
+    top: 70%;
+    right: 3%;
+  }
+}
