@@ -238,7 +238,7 @@ test('static chapters retain their content and load both environmental plates', 
   await expect(page.locator('.spawn-result')).toContainText(
     'api/routes/health.py',
   );
-  await expect(page.locator('.bridge').first()).toHaveCSS('opacity', '0');
+  await expect(page.locator('.traveler')).toHaveCSS('opacity', '0');
   for (const image of ['.study', '.lantern']) {
     const art = page.locator(image);
     await art.scrollIntoViewIfNeeded();
