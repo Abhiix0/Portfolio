@@ -7,6 +7,27 @@ export function HavocChapter() {
   const [fallback, setFallback] = useState(false);
   const [step, setStep] = useState(0);
   const [manual, setManual] = useState(false);
+  const [previous, setPrevious] = useState('');
+  function choosePolicy(next: boolean) {
+    if (fallback === next) return;
+    if (step > 0) {
+      const outcome =
+        step === 1
+          ? 'waiting'
+          : fallback
+            ? 'served cached data'
+            : 'request failed';
+      setPrevious(
+        (fallback ? 'Fallback' : 'Fragile') +
+          ' · API timeout → ' +
+          outcome +
+          (step === 3 ? ' → recovered' : ''),
+      );
+    }
+    setFallback(next);
+    setStep(0);
+    setManual(true);
+  }
   const failed = step === 1 || step === 2;
   const app =
     step === 1
@@ -65,8 +86,7 @@ export function HavocChapter() {
             key={label}
             aria-pressed={fallback === !!i}
             onClick={() => {
-              setManual(true);
-              setFallback(!!i);
+              choosePolicy(!!i);
             }}
           >
             {label}
@@ -81,9 +101,10 @@ export function HavocChapter() {
         {step === 3 && (
           <>
             <br />
-            Recovery · API online → live result
+            Recovery · API online → live result verified
           </>
         )}
+        {previous && <div className="prior">Prior run · {previous}</div>}
       </div>
       <div className="choices">
         {step < 3 && (
@@ -100,6 +121,7 @@ export function HavocChapter() {
           onClick={() => {
             setStep(0);
             setFallback(false);
+            setPrevious('');
             setManual(false);
           }}
         >

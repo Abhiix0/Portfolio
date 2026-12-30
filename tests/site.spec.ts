@@ -201,3 +201,22 @@ test('manual choices survive motion changes and reverse scrolling', async ({
     'dormant',
   );
 });
+
+test('switching policy preserves the observed run', async ({ page }) => {
+  await page.goto('/#havoc');
+  for (const name of [
+    'Inject timeout →',
+    'Observe response →',
+    'Recover →',
+    'With fallback',
+  ]) {
+    await page.getByRole('button', { name, exact: true }).click();
+  }
+  await expect(page.locator('.prior')).toContainText(
+    'request failed → recovered',
+  );
+  await expect(page.locator('.service')).toContainText('Live result');
+  await expect(page.locator('.log')).not.toContainText('cached data');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.locator('.prior')).toHaveCount(0);
+});
