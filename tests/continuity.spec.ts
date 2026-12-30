@@ -112,3 +112,61 @@ test('static bubbles return with the hero from a deep link', async ({
     'inset(' + navHeight + 'px 0px 0px)',
   );
 });
+
+test('explicit anchors win over pending and delayed rotation restoration', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#contact');
+  const aligned = async (id: string) => {
+    await expect(page).toHaveURL(new RegExp('#' + id + '$'));
+    await expect
+      .poll(() =>
+        page
+          .locator('#' + id)
+          .evaluate((el) => Math.abs(el.getBoundingClientRect().top)),
+      )
+      .toBeLessThan(2);
+  };
+  await aligned('contact');
+  for (const [width, height] of [
+    [844, 390],
+    [390, 844],
+    [568, 320],
+    [360, 800],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/#havoc');
+    await expect(page.locator('#havoc .network')).toHaveCSS('opacity', '1');
+    await expect(page.locator('#havoc .fault')).toHaveCSS('opacity', '1');
+    await aligned('havoc');
+    await expect(page.locator('.inject')).toBeInViewport();
+    await page.goto('/#contact');
+    await aligned('contact');
+    await expect(page.locator('.closing small')).toHaveCSS('opacity', '1');
+  }
+  await page.goto('/#havoc');
+  await page.setViewportSize({ width: 844, height: 390 });
+  await aligned('havoc');
+  await expect(page.locator('#havoc .network')).toHaveCSS('opacity', '1');
+  await page.goBack();
+  await aligned('contact');
+  await page.goForward();
+  await aligned('havoc');
+  await expect(page.locator('.inject')).toBeInViewport();
+});
+
+test('direct section URLs reach visible content', async ({ page }) => {
+  for (const [id, selector] of [
+    ['about', '.stack-trigger'],
+    ['projects', '.spawn-tools'],
+    ['spawn', '#spawn-title'],
+    ['havoc', '.inject'],
+    ['re-exist', '.evidence-entry'],
+    ['contact', '.begin-again'],
+  ]) {
+    await page.goto('about:blank');
+    await page.goto('/#' + id);
+    await expect(page.locator(selector).first()).toBeInViewport();
+  }
+});
