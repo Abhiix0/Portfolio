@@ -41,7 +41,46 @@ export function HavocChapter() {
   return (
     <>
       <small>Simulation · Dependency timeout</small>
-      <div className="system" ref={ref}>
+      <div className="console-actions">
+        {' '}
+        <div className="choices">
+          {['Fragile', 'With fallback'].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={fallback === !!i}
+              onClick={() => {
+                choosePolicy(!!i);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="choices">
+          {step < 3 && (
+            <button
+              onClick={() => {
+                setManual(true);
+                setStep(step + 1);
+              }}
+            >
+              {['Inject timeout', 'Observe response', 'Recover'][step]} →
+            </button>
+          )}
+          <button
+            onClick={() => {
+              setStep(0);
+              setFallback(false);
+              setPrevious('');
+              setManual(false);
+            }}
+          >
+            <RotateCcw size={16} />
+            Reset
+          </button>
+        </div>
+      </div>
+      <div className="system" data-step={step} ref={ref}>
         <div className="service">Application · {app}</div>
         <svg viewBox="0 0 400 62" preserveAspectRatio="none" aria-hidden>
           <path
@@ -57,6 +96,7 @@ export function HavocChapter() {
           </span>
         </div>
         <svg
+          key={step}
           className="signal"
           viewBox="0 0 400 64"
           preserveAspectRatio="none"
@@ -72,26 +112,13 @@ export function HavocChapter() {
             }
           />
         </svg>
-        <div className="phases">
+        <div className="phases" aria-label="Run stages">
           {stages.map((label, i) => (
             <span aria-current={step === i ? 'step' : undefined} key={label}>
               {label}
             </span>
           ))}
         </div>
-      </div>
-      <div className="choices">
-        {['Fragile', 'With fallback'].map((label, i) => (
-          <button
-            key={label}
-            aria-pressed={fallback === !!i}
-            onClick={() => {
-              choosePolicy(!!i);
-            }}
-          >
-            {label}
-          </button>
-        ))}
       </div>
       <div role="status" className="log">
         Baseline · API online → live result
@@ -105,29 +132,6 @@ export function HavocChapter() {
           </>
         )}
         {previous && <div className="prior">Prior run · {previous}</div>}
-      </div>
-      <div className="choices">
-        {step < 3 && (
-          <button
-            onClick={() => {
-              setManual(true);
-              setStep(step + 1);
-            }}
-          >
-            {['Inject timeout', 'Observe response', 'Recover'][step]} →
-          </button>
-        )}
-        <button
-          onClick={() => {
-            setStep(0);
-            setFallback(false);
-            setPrevious('');
-            setManual(false);
-          }}
-        >
-          <RotateCcw size={16} />
-          Reset
-        </button>
       </div>
     </>
   );

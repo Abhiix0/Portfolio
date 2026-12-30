@@ -2,17 +2,6 @@
   isolation: isolate;
   overflow: clip;
 }
-#havoc:before {
-  content: 'fn run(snapshot: Snapshot) {\A    let baseline = observe();\A    let result = run_fault();\A    record(result);\A    record(cleanup());\A}';
-  white-space: pre;
-  font: 2.1vw/1.8 monospace;
-  position: absolute;
-  top: 6%;
-  left: 4%;
-  color: #f9bcad10;
-  transform: perspective(700px) rotateY(23deg);
-  z-index: -1;
-}
 .system {
   text-align: center;
   margin-top: 26px;
@@ -66,5 +55,57 @@
   }
   .nodes span {
     padding: 10px 2px;
+  }
+}
+
+.console-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 14px;
+  margin: 12px 0;
+}
+.console-actions .choices {
+  margin: 0;
+}
+.console-actions .choices:last-child button:first-child:not(:only-child) {
+  color: var(--accent);
+  font-weight: 500;
+}
+.system[data-step='1'] .signal path,
+.system[data-step='3'] .signal path {
+  animation: propagate 0.46s ease-out;
+}
+.system[data-step='3'] .signal {
+  color: #abe0bf;
+  filter: none;
+}
+.system[data-step='3'] .service {
+  border-color: #abe0bf;
+}
+.system[data-step='2'] .service {
+  color: var(--accent);
+}
+.nodes span,
+.service {
+  transition:
+    border-color 0.28s,
+    box-shadow 0.28s;
+}
+.prior {
+  border-top: 1px solid #fff3;
+  margin-top: 10px;
+  padding-top: 10px;
+  color: #cdc4c1;
+}
+.log {
+  margin-top: 20px;
+}
+@keyframes propagate {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
