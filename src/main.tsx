@@ -1,6 +1,5 @@
-import '@fontsource/space-grotesk/300.css';
-import '@fontsource/space-grotesk/400.css';
-import '@fontsource/space-grotesk/500.css';
+import '@fontsource-variable/raleway/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createRoot } from "react-dom/client";
