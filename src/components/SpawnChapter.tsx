@@ -24,7 +24,7 @@ const previews = [
   [
     'Diagnose',
     'diagnose .',
-    'Missing configuration → .env',
+    'Missing .env · example available',
     'Review .env.example before configuring locally.',
   ],
   [
@@ -34,7 +34,12 @@ const previews = [
     'Report only · fixes require --fix.',
   ],
 ];
-const files = ['main.py', 'health.py', '.env.example', 'test_health.py'];
+const files = [
+  'main.py',
+  'api/routes/health.py',
+  '.env.example',
+  'test_health.py',
+];
 export function SpawnChapter() {
   const [choice, setChoice] = useState<number | null>(null);
   const [copy, setCopy] = useState('');
@@ -63,20 +68,35 @@ export function SpawnChapter() {
           role="img"
           aria-label="Backend API project with app/main.py, app/api/routes/health.py, .env.example and tests/test_health.py"
         >
-          <Folder className="root-folder" />
-          <svg aria-hidden viewBox="0 0 400 120" preserveAspectRatio="none">
-            {files.map((file, i) => (
+          <div className="root-folder">
+            <Folder /> api
+          </div>
+          <svg aria-hidden viewBox="0 0 400 56" preserveAspectRatio="none">
+            {[100, 250, 350].map((x) => (
               <path
-                className="draw desktop-path"
-                key={file}
+                key={x}
+                className="draw"
                 pathLength="1"
-                d={
-                  'M200 0 C200 76 ' +
-                  (50 + i * 100) +
-                  ' 35 ' +
-                  (50 + i * 100) +
-                  ' 120'
-                }
+                d={'M200 0 C200 36 ' + x + ' 18 ' + x + ' 56'}
+              />
+            ))}
+          </svg>
+          <div className="folder reveal">
+            <Folder />
+            app
+          </div>
+          <div className="folder reveal">root</div>
+          <div className="folder reveal">
+            <Folder />
+            tests
+          </div>
+          <svg aria-hidden viewBox="0 0 400 44" preserveAspectRatio="none">
+            {[50, 150, 250, 350].map((x) => (
+              <path
+                key={x}
+                className="draw"
+                pathLength="1"
+                d={x < 200 ? 'M100 0 Q100 20 ' + x + ' 44' : 'M' + x + ' 0v44'}
               />
             ))}
           </svg>
@@ -91,7 +111,7 @@ export function SpawnChapter() {
             </span>
           ))}
         </div>
-        <pre aria-live="polite">
+        <pre className="transcript" aria-live="polite">
           {result}
           <br />
           {next}

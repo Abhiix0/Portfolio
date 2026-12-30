@@ -46,69 +46,96 @@
   text-align: center;
   font: 14px monospace;
 }
-.branches svg {
-  margin: auto;
-}
-.branches > svg {
-  grid-column: 1/-1;
-}
-.branches > svg:nth-child(2) {
-  width: 100%;
-  height: clamp(64px, 8vw, 156px);
-}
+
 .draw {
   stroke-dasharray: 1;
   fill: none;
   stroke: currentColor;
   vector-effect: non-scaling-stroke;
 }
+.branches > svg,
+.root-folder {
+  grid-column: 1/-1;
+  width: 100%;
+}
+.branches > svg {
+  height: 48px;
+  color: #a5c9b4;
+}
+.folder,
+.root-folder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.folder:nth-child(3) {
+  grid-column: span 2;
+}
 .branches span {
   overflow-wrap: anywhere;
-  color: #b8b8b8;
+  color: #bbb;
+  padding: 0 4px;
 }
 .branches span svg {
-  margin-bottom: 10px;
+  margin: 0 auto 6px;
 }
 .root-folder,
-[data-lit='true'] svg {
+.branches [data-lit='true'] {
   color: var(--accent);
-  filter: drop-shadow(0 0 9px #a5ffbe80);
 }
-@media (max-width: 620px) {
-  .branches span {
-    font-size: 14px;
+[data-lit='true'] svg {
+  filter: drop-shadow(0 0 7px #a5ffbe66);
+}
+.transcript {
+  min-height: 92px;
+}
+@media (max-width: 1100px) {
+  .branches {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding-inline: 18px;
   }
-  .terminal pre {
-    padding: 16px;
+  .branches > svg,
+  .folder:nth-child(4) {
+    display: none;
+  }
+  .branches div,
+  .branches span {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 6px;
+    padding-block: 3px;
+  }
+  .branches svg,
+  .branches span svg {
+    width: 16px;
+    margin: 0;
+  }
+  .branches .folder,
+  .branches span {
+    padding-left: 16px;
+    margin-left: 8px;
+    border-left: 1px solid #71947e;
+  }
+  .branches span {
+    padding-left: 36px;
+  }
+  .branches span:nth-last-child(2) {
+    padding-left: 16px;
+  }
+  .branches .folder:nth-child(5) {
+    order: 1;
+  }
+  .branches span:last-child {
+    order: 2;
   }
   .choices {
     gap: 0 14px;
   }
-}
-
-@media (max-width: 620px) {
-  .branches {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: 24px;
-  }
-  .branches > svg:nth-child(2) {
-    display: none;
-  }
-  .branches svg {
-    margin: 0;
-  }
-  .branches span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 0 5px 20px;
-    border-left: 1px solid #97b29c;
-    margin-left: 12px;
-  }
-  .branches span svg {
-    width: 16px;
-    margin: 0;
+  .terminal pre {
+    padding: 15px;
   }
 }
