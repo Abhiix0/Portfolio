@@ -110,12 +110,12 @@ test('demos, notes and accessibility', async ({ page }) => {
   await audit(page);
   for (const name of ['Inspect', 'Onboard', 'Diagnose', 'Doctor', 'Create']) {
     await click(name);
-    await expect(page.locator('.terminal b')).toContainText(
+    await expect(page.locator('.consoleArt strong')).toContainText(
       'spawn ' + name.toLowerCase(),
     );
     await audit(page);
   }
-  await click('Replay');
+  await click('Create');
   for (const label of ['Fragile', 'With fallback']) {
     await click(label);
     for (const action of [
@@ -148,8 +148,8 @@ test('denied audio, clipboard and missing images', async ({ page }) => {
   await page.goto('/');
   await page.getByText('Listen', { exact: true }).click();
   await expect(page.getByText(/Audio unavailable/)).toBeVisible();
-  await page.locator('#spawn summary').click();
-  await page.getByText('Copy', { exact: true }).click();
+  await page.goto('/#spawn');
+  await page.getByRole('button', { name: 'Copy installation command' }).click();
   await expect(page.getByText(/Copy unavailable/)).toBeVisible();
   await expect(page.locator('.skill')).toHaveCount(7);
 });
@@ -164,8 +164,8 @@ test('chapter history and copy', async ({ page, context }) => {
   await expect(page.locator('#havoc h2')).toBeInViewport();
   await page.goForward();
   await expect(page.locator('#re-exist h2')).toBeInViewport();
-  await page.locator('#spawn summary').click();
-  await page.getByText('Copy', { exact: true }).click();
+  await page.goto('/#spawn');
+  await page.getByRole('button', { name: 'Copy installation command' }).click();
   await expect(page.getByText('Copied', { exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     'pip install spawnio',
@@ -245,7 +245,9 @@ test('static chapters retain their content and load both environmental plates', 
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#spawn');
-  await expect(page.locator('.branches')).toContainText('api/routes/health.py');
+  await page.getByRole('button', { name: 'Onboard', exact: true }).click();
+  await page.getByRole('button', { name: 'Next file' }).click();
+  await expect(page.locator('.spawn-result')).toContainText('api/routes/health.py');
   await expect(page.locator('.bridge').first()).toHaveCSS('opacity', '0');
   for (const image of ['.study', '.lantern']) {
     const art = page.locator(image);
