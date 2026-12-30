@@ -83,7 +83,9 @@ test('menu isolation, touch and live motion preference', async ({
   await page.getByLabel('Open navigation menu').tap();
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
-  await expect(page.locator('dialog[aria-label="Navigation"]')).toHaveJSProperty('open', true);
+  await expect(
+    page.locator('dialog[aria-label="Navigation"]'),
+  ).toHaveJSProperty('open', true);
   await audit(page);
   await page.locator('dialog[aria-label="Navigation"]').getByText('Work').tap();
   await expect(page).toHaveURL(/#projects$/);
@@ -116,18 +118,12 @@ test('demos, notes and accessibility', async ({ page }) => {
     await audit(page);
   }
   await click('Create');
-  for (const label of ['Fragile', 'With fallback']) {
+  for (const label of ['Fragile', 'Resilient']) {
     await click(label);
-    for (const action of [
-      'Inject timeout →',
-      'Observe response →',
-      'Recover →',
-    ]) {
-      await click(action);
-      await audit(page);
-    }
-    await expect(page.locator('.log')).toContainText(
-      label === 'Fragile' ? 'request failed' : 'cached data',
+    await click('Inject Failure');
+    await audit(page);
+    await expect(page.locator('.feedback')).toContainText(
+      label === 'Fragile' ? 'Workload failed' : 'Workload passed',
     );
     await click('Reset');
   }
@@ -209,21 +205,13 @@ test('manual choices survive motion changes and reverse scrolling', async ({
 
 test('switching policy preserves the observed run', async ({ page }) => {
   await page.goto('/#havoc');
-  await page.locator('#havoc summary').click();
-  for (const name of [
-    'Inject timeout →',
-    'Observe response →',
-    'Recover →',
-  ]) {
-    await page.getByRole('button', { name, exact: true }).press('Enter');
-  }
-  await expect(page.getByRole('button', { name: 'Reset' })).toBeFocused();
-  await page.getByRole('button', { name: 'With fallback' }).click();
-  await expect(page.locator('.prior')).toContainText(
-    'request failed → recovered',
-  );
-  await expect(page.locator('.service')).toContainText('Live result');
-  await expect(page.locator('.log')).not.toContainText('cached data');
+  await page.getByRole('button', { name: 'Inject Failure' }).press('Enter');
+  await expect(page.locator('.feedback')).toContainText('Workload failed', {
+    timeout: 10000,
+  });
+  await page.getByRole('button', { name: 'Resilient' }).click();
+  await expect(page.locator('.prior')).toContainText('Workload failed');
+  await expect(page.locator('.feedback')).not.toContainText('Workload passed');
   await page.getByRole('button', { name: 'Reset' }).click();
   await expect(page.locator('.prior')).toHaveCount(0);
 });
@@ -247,7 +235,9 @@ test('static chapters retain their content and load both environmental plates', 
   await page.goto('/#spawn');
   await page.getByRole('button', { name: 'Onboard', exact: true }).click();
   await page.getByRole('button', { name: 'Next file' }).click();
-  await expect(page.locator('.spawn-result')).toContainText('api/routes/health.py');
+  await expect(page.locator('.spawn-result')).toContainText(
+    'api/routes/health.py',
+  );
   await expect(page.locator('.bridge').first()).toHaveCSS('opacity', '0');
   for (const image of ['.study', '.lantern']) {
     const art = page.locator(image);
@@ -273,6 +263,8 @@ test('cinematic scenes and stack disclosure', async ({ page }) => {
   await expect(page.locator('.branch')).toHaveCount(9);
   for (const image of await page.locator('.scene picture img').all()) {
     await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain('-mobile.webp');
+    await expect
+      .poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc))
+      .toContain('-mobile.webp');
   }
 });

@@ -102,9 +102,9 @@ for (const viewport of [
         'opacity',
         '1',
       );
-      await page.locator('#havoc summary').click();
+
       await expect(
-        page.getByRole('button', { name: /^Inject timeout/ }),
+        page.getByRole('button', { name: 'Inject Failure' }),
       ).toBeVisible();
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto('/#spawn');
