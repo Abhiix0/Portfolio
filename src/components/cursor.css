@@ -1,0 +1,110 @@
+html.cinema-mouse,
+html.cinema-mouse *,
+html.cinema-mouse dialog::backdrop {
+  cursor: none !important;
+}
+.cinema-cursor[hidden] {
+  display: none !important;
+}
+.cinema-cursor:not([hidden]) {
+  display: contents;
+}
+.cinema-cursor,
+.cinema-cursor > * {
+  pointer-events: none !important;
+}
+.cinema-cursor {
+  --ink: #fff;
+  --aura: 0;
+}
+.cinema-cursor[data-tone='warm'] {
+  --ink: #fff2de;
+}
+.cinema-cursor[data-tone='gold'] {
+  --ink: #ffca84;
+  --aura: 0.1;
+}
+.cinema-cursor[data-tone='violet'] {
+  --ink: #d0bafa;
+}
+.cinema-cursor[data-tone='amber'] {
+  --ink: #ffbd72;
+}
+.cinema-cursor[data-tone='mint'] {
+  --ink: #aef7bf;
+}
+.cinema-cursor[data-tone='red'] {
+  --ink: #ef8780;
+}
+.cinema-cursor[data-tone='forest'] {
+  --ink: color-mix(in srgb, #ffc074 calc(var(--warmth, 0) * 100%), white);
+  --aura: calc(var(--warmth, 0) * 0.16);
+}
+.cinema-cursor > * {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 2147483646;
+  margin: -18px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+  transition:
+    color 0.38s,
+    opacity 0.24s,
+    scale 0.24s;
+}
+.cinema-cursor .cinema-dot {
+  margin: -4px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  mix-blend-mode: difference;
+  z-index: 2147483647;
+}
+.cinema-ring {
+  border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
+  mix-blend-mode: difference;
+}
+.cinema-ring::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  background: radial-gradient(closest-side, currentColor, transparent);
+  opacity: var(--aura);
+  transition: opacity 0.38s;
+}
+.cinema-cursor.magnetic .cinema-ring {
+  scale: 1.42;
+}
+.cinema-cursor.magnetic .cinema-ring::before {
+  opacity: 0.18;
+}
+.cinema-cursor.pressed .cinema-ring {
+  scale: 0.84;
+  transition-duration: 0.38s, 0.24s, 0.12s;
+}
+.cinema-cursor.magnetic.pressed .cinema-ring {
+  scale: 1.21;
+}
+.cinema-cursor.resting .cinema-ring {
+  opacity: 0;
+  transition-duration: 0.38s, 0.5s, 0.25s;
+}
+.cinema-cursor.resting .cinema-dot {
+  scale: 0.5;
+}
+.cinema-cursor > i,
+.cinema-cursor > b {
+  opacity: 0;
+  transition: color 0.38s;
+}
+.cinema-cursor > i {
+  margin: -1.5px;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+}
+.cinema-cursor > b {
+  border: 1px solid currentColor;
+}

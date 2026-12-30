@@ -19,6 +19,7 @@ function slot(node: HTMLElement) {
     drops: Array.from(node.querySelectorAll('b')),
     active: false,
     pop: -1,
+    atNav: false,
     age: 0,
     duration: 0,
     size: 0,
@@ -77,7 +78,7 @@ export function BubbleField({
       'h1 > span, .listen, .cue',
     );
     const pool = Array.from(layer.querySelectorAll<HTMLElement>('.orb'), slot);
-    const fine = matchMedia('(hover:hover) and (pointer:fine)');
+    const fine = matchMedia('(any-hover:hover) and (any-pointer:fine)');
     let left = 0,
       right = 0,
       floor = 0,
@@ -145,18 +146,26 @@ export function BubbleField({
         const dx = x - pointerX;
         const force =
           Math.abs(dx) < 110
-            ? clamp(1 - Math.hypot(dx, b.y - pointerY) / 110)
+            ? clamp(1 - Math.hypot(dx, b.y + top - pointerY) / 110)
             : 0;
         b.offset +=
           ((force ? 12 * Math.tanh(dx / 18) * force : 0) - b.offset) *
           (1 - Math.exp(-5 * dt));
         b.x = x + b.offset;
         b.film.style.rotate = `${b.angle + 5 * Math.sin(wave * 0.6)}deg`;
-        if (playing && ceiling < floor && b.y - radius <= ceiling) b.pop = 0;
+        if (playing && ceiling < floor) {
+          b.atNav = b.y - radius <= ceiling;
+          if (
+            b.atNav ||
+            (force &&
+              Math.hypot(b.x - pointerX, b.y + top - pointerY) <= radius + 4)
+          )
+            b.pop = 0;
+        }
       }
       if (b.pop >= 0) {
         b.pop += dt;
-        b.y = ceiling + radius;
+        if (b.atNav) b.y = ceiling + radius;
         if (b.pop >= 0.42) {
           b.node.style.opacity = '0';
           b.active = false;
@@ -237,8 +246,8 @@ export function BubbleField({
     function move(e: PointerEvent) {
       if (fine.matches && e.pointerType === 'mouse') {
         pointerX = e.clientX;
-        pointerY = e.clientY - top;
-      }
+        pointerY = e.clientY;
+      } else leave();
     }
     function leave() {
       pointerX = Infinity;

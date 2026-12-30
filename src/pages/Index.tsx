@@ -2,6 +2,7 @@ import { useCinema } from '@/hooks/useCinema';
 import { startTransition, useLayoutEffect, useRef, useState } from 'react';
 
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CustomCursor } from '@/components/CustomCursor';
 import { HeroSection } from '@/components/HeroSection';
 import { ManifestoSection } from '@/components/ManifestoSection';
 import { QuoteSection } from '@/components/QuoteSection';
@@ -127,6 +128,7 @@ function Index() {
   }, [ready]);
   return (
     <Still.Provider value={still}>
+      <CustomCursor />
       <div className={still ? 'still' : ''}>
         <a
           className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-black"
