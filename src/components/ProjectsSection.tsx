@@ -1,4 +1,5 @@
-import study from '@/assets/study.webp';
+import { Plate } from './Plate';
+import { Terminal, Fault, Evidence } from './Visuals';
 import { ReexistChapter } from './ReexistChapter';
 import { HavocChapter } from './HavocChapter';
 import { SpawnChapter } from './SpawnChapter';
@@ -82,28 +83,21 @@ export function ProjectsSection() {
         <section
           id={project.id}
           key={project.id}
-          className="chapter"
-          aria-labelledby={project.id + '-title'}
-        >
-          {project.id === 'havoc' && (
-            <img className="study" loading="lazy" alt="" src={study} />
-          )}
-          <Bridge to={project.id} />
-          <nav aria-label={project.title + ' project navigation'}>
-            {projects.map((item) => (
-              <a
-                key={item.id}
-                aria-label={item.act + ' · ' + item.title}
-                href={'#' + item.id}
-                aria-current={item.id === project.id ? 'location' : undefined}
-              >
-                {item.act}.
-              </a>
-            ))}
-          </nav>
+          className="project"
+          aria-labelledby={project.id + '-title'}>
+          <Bridge to={project.id}/>
+          <div className="scene showcase">
+            {project.id==='spawn' && <><Terminal/><div className="repos"><a href={project.links.Source}>GitHub ↗</a><a href={project.links.PyPI}>PyPI ↗</a></div></>}
+            {project.id==='havoc' && <><Plate name="05-study"/><Fault/></>}
+            {project.id==='re-exist' && <><Plate name="06-evidence"/><Evidence/></>}
+            <header><h2 id={project.id+'-title'}>{project.title}</h2>
+            <p>{project.line}</p>
+            {project.id==='havoc' && <p>Rust · Tauri · Docker</p>}</header>
+          </div>
+          <details className="explore">
+          <summary aria-label={'Explore '+project.title}>Explore</summary>
+          <div className="chapter">
           <header>
-            <h2 id={project.id + '-title'}>{project.title}</h2>
-            <p className="opening">{project.line}</p>
             <p>{project.purpose}</p>
             <p className="decision">{project.decision}</p>
           </header>
@@ -113,13 +107,12 @@ export function ProjectsSection() {
             {project.id === 'spawn' && <SpawnChapter />}
           </div>
           <footer>
-            <details>
-              <summary>Engineering notes</summary>
+            <h3>Engineering notes</h3>
               <p>{project.notes}</p>
               <a href={project.links.Source}>
                 Read the source <ArrowUpRight size={16} />
               </a>
-            </details>
+
             <div className="links">
               {Object.entries(project.links).map(([label, url]) => (
                 <a key={label} href={url}>
@@ -128,7 +121,9 @@ export function ProjectsSection() {
                 </a>
               ))}
             </div>
+            {project.id==='havoc' && <a href="#re-exist">Next · RE:EXIST</a>}
           </footer>
+          </div></details>
         </section>
       ))}
       <Bridge to="contact" />

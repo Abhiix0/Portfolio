@@ -4,7 +4,7 @@ export function HeroSection(){
  <img className="pose" alt="" src="/asg/art/01-listener.webp" fetchPriority="high"/>
  <div className="bubbles" aria-hidden>{[[49,8,3],[60,24,6],[64,35,1.5],[55,44,2.3],[67,42,.9],[54,16,.7]].map(([x,y,w])=>
  <img key={x} alt="" src="/asg/bubble.svg" style={{left:x+'%',top:y+'%',width:w+'%'}}/>)}</div>
- <div className="intro"><h1>{['Hello, I?m Abhi.','Breathing.','Exhausted.','Alive.'].map(line=><span key={line}>{line}</span>)}</h1>
+ <div className="intro"><h1>{['Hello, I’m Abhi.','Breathing.','Exhausted.','Alive.'].map(line=><span key={line}>{line}</span>)}</h1>
  <p>Watching clouds. Solving problems.</p><PlayButton/></div>
- <a className="cue" href="#about">? SCROLL</a></section>
+ <a className="cue" href="#about">↓ SCROLL</a></section>
 }
