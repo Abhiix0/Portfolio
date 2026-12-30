@@ -24,28 +24,18 @@ export function QuoteSection() {
         <div className="forest-world" aria-hidden>
           <div className="gate-camera">
             <Plate name="03-shrine" />
-            <div className="valley">
-              <Plate name="03-shrine" />
+            <div className="gate-details">
+              <div className="moon-shadow">
+                <i />
+              </div>
+              <div className="forest-fog">
+                <i />
+                <i />
+              </div>
+              {[0, 1, 2].map((i) => (
+                <Lantern key={i} index={i} />
+              ))}
             </div>
-            <div className="gate-distance">
-              <Plate name="03-shrine" />
-            </div>
-            <div className="near-stairs">
-              <Plate name="03-shrine" />
-            </div>
-            <div className="canopy">
-              <Plate name="03-shrine" />
-            </div>
-            <div className="moon-shadow">
-              <i />
-            </div>
-            <div className="forest-fog">
-              <i />
-              <i />
-            </div>
-            {[0, 1, 2].map((i) => (
-              <Lantern key={i} index={i} />
-            ))}
           </div>
           <div className="falling-maples">
             {Array.from({ length: 11 }, (_, i) => (

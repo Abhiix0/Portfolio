@@ -3,6 +3,69 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Still } from './motion';
 
+// Object-position is the entrance in each source image. Keep the corresponding
+// point fixed during cover cropping and align the lighting to that same crop.
+function frameShrine(stage: HTMLElement) {
+  const camera = stage.querySelector<HTMLElement>('.gate-camera')!;
+  const image = camera.querySelector<HTMLImageElement>('.shrine')!;
+  const details = camera.querySelector<HTMLElement>('.gate-details')!;
+  let active = true;
+  let decoded = '';
+
+  function measure() {
+    if (!decoded || decoded !== image.currentSrc || !image.naturalWidth) return;
+    const { clientWidth: w, clientHeight: h } = camera;
+    const cover = Math.max(w / image.naturalWidth, h / image.naturalHeight);
+    const width = image.naturalWidth * cover;
+    const height = image.naturalHeight * cover;
+    const [fx, fy] = getComputedStyle(image)
+      .objectPosition.split(' ')
+      .map((v) => parseFloat(v) / 100);
+    const left = (w - width) * fx;
+    const top = (h - height) * fy;
+    Object.assign(details.style, {
+      width: width + 'px',
+      height: height + 'px',
+      left: left + 'px',
+      top: top + 'px',
+      visibility: 'visible',
+    });
+    // Bias the pivot beyond the doorway to draw it inward. A pivot inside
+    // the viewport guarantees coverage for every scale >= 1, including reverse.
+    const pivot = (point: number, extent: number) =>
+      gsap.utils.clamp(0, extent, point + (point - extent / 2));
+    const x = pivot(left + width * fx, w);
+    const y = pivot(top + height * fy, h);
+    camera.style.transformOrigin = x + 'px ' + y + 'px';
+  }
+
+  async function decode() {
+    const src = image.currentSrc;
+    if (!src) return;
+    try {
+      await image.decode();
+    } catch {
+      // A responsive source swap can cancel the previous decode.
+      if (!image.complete || !image.naturalWidth) return;
+    }
+    if (!active || image.currentSrc !== src) return;
+    decoded = src;
+    measure();
+  }
+
+  const observer = new ResizeObserver(measure);
+  observer.observe(camera);
+  image.addEventListener('load', decode);
+  if (image.complete) void decode();
+  return () => {
+    active = false;
+    observer.disconnect();
+    image.removeEventListener('load', decode);
+  };
+}
+
+const pushEase = (t: number) => t * t;
+
 function atmosphere(stage: HTMLElement, light: boolean) {
   const q = gsap.utils.selector(stage);
   const ambient = gsap.timeline({ paused: true, defaults: { repeat: -1 } });
@@ -68,7 +131,7 @@ function atmosphere(stage: HTMLElement, light: boolean) {
     gsap.set(el, {
       left: ((i * 37) % 91) + '%',
       width: (light ? 8 : 12) + ((i * 13) % 18),
-      opacity: 0.42 + (i % 5) * 0.09,
+      opacity: 0.3 + (i % 5) * 0.07,
     });
     ambient.fromTo(
       leaf,
@@ -146,14 +209,16 @@ function awaken(
   const lamp = stage.querySelector<HTMLElement>('.lamp-2')!;
   const camera = stage.querySelector<HTMLElement>('.gate-camera')!;
   const ember = stage.querySelector<HTMLElement>('.last-ember')!;
-  // The stair lantern and camera share the plate's untransformed coordinates.
+  // Project the stair lantern at the same cue as the existing ember handoff.
   const source = () => {
     const [x, y] = getComputedStyle(camera)
       .transformOrigin.split(' ')
       .map(parseFloat);
+    const details = lamp.parentElement!;
+    const scale = 1 + (zoom - 1) * pushEase((84 - 10) / 80);
     return {
-      x: stage.clientWidth / 2 + (lamp.offsetLeft - x) * zoom,
-      y: stage.clientHeight / 2 + (lamp.offsetTop - y) * zoom,
+      x: x + (details.offsetLeft + lamp.offsetLeft - x) * scale,
+      y: y + (details.offsetTop + lamp.offsetTop - y) * scale,
     };
   };
   // Measure the prompt in its final perspective, independently of typing and pin position.
@@ -239,6 +304,7 @@ function awaken(
 
 export function useForest(track: RefObject<HTMLDivElement>) {
   const still = useContext(Still);
+  useLayoutEffect(() => frameShrine(track.current!), [track]);
   useLayoutEffect(() => {
     if (still) return;
     const node = track.current!;
@@ -250,71 +316,39 @@ export function useForest(track: RefObject<HTMLDivElement>) {
     media.add(
       {
         light: '(max-width: 820px), (max-aspect-ratio: 1/1)',
-        portrait: '(max-aspect-ratio: 1/1)',
         all: 'all',
       },
       (context) => {
         const light = !!context.conditions?.light;
-        const portrait = !!context.conditions?.portrait;
         const q = gsap.utils.selector(node);
         const ambient = atmosphere(stage, light);
-        // Couple pan to scale so the right edge stays outside even at full plate width.
-        const zoom = light ? 2.52 : 2.95;
+        const zoom = light ? 1.58 : 1.82;
         const tl = gsap.timeline({
           paused: true,
           defaults: { ease: 'sine.inOut' },
         });
-        tl.fromTo(q('a'), { opacity: 0.12 }, { opacity: 1, duration: 14 }, 0)
-          .to(q('a'), { autoAlpha: 0, duration: 22 }, 33)
-          .to(
+        tl.fromTo(q('a'), { opacity: 0.65 }, { opacity: 1, duration: 10 }, 0)
+          .to(q('a'), { autoAlpha: 0, duration: 28 }, 14)
+          .fromTo(
             q('.gate-camera'),
+            { scale: 1, x: 0, y: 0 },
             {
-              xPercent: portrait ? -29.6 : -29,
-              yPercent: portrait ? 4 : 1,
-              duration: 59,
-              ease: 'power2.in',
+              scale: zoom,
+              duration: 80,
+              ease: pushEase,
+              force3D: true,
             },
-            25,
-          )
-          .to(
-            q('.gate-camera'),
-            { scale: zoom, duration: 59, ease: 'power2.in' },
-            25,
-          )
-          .to(
-            q('.gate-camera'),
-            { scale: zoom * 1.24, duration: 7, ease: 'none' },
-            84,
-          )
-          .to(
-            q('.canopy img'),
-            { scale: 1.18, duration: 40, ease: 'power1.in' },
-            25,
-          )
-          .to(
-            q('.valley img'),
-            { xPercent: 10, yPercent: -3, duration: 54, ease: 'power1.in' },
-            25,
-          )
-          .to(
-            q('.gate-distance img'),
-            { scale: 0.94, duration: 60, ease: 'power1.in' },
-            25,
-          )
-          .to(
-            q('.near-stairs'),
-            { scaleY: 1.48, duration: 40, ease: 'power1.in' },
-            25,
+            10,
           )
           .fromTo(
             q('.lantern-halo'),
             { opacity: 0.45, scale: 0.75 },
-            { opacity: 1, scale: 1.33, duration: 56 },
+            { opacity: 0.76, scale: 1.12, duration: 56 },
             24,
           )
           .to(
             q('.forest-fog'),
-            { xPercent: 25, opacity: 0.72, duration: 28, ease: 'power2.in' },
+            { xPercent: 10, opacity: 0.56, duration: 28, ease: 'power2.in' },
             59,
           )
           .to(
@@ -322,7 +356,7 @@ export function useForest(track: RefObject<HTMLDivElement>) {
             { x: '34vw', rotation: 62, duration: 28, ease: 'power2.in' },
             58,
           )
-          .to(q('.forest-vignette'), { opacity: 1, duration: 25 }, 59)
+          .to(q('.forest-vignette'), { opacity: 0.58, duration: 20 }, 70)
           .to(q('.forest-world'), { opacity: 0, duration: 6.5 }, 84.5);
         crossing(tl, stage, light);
         awaken(tl, stage, project, zoom);
@@ -353,7 +387,7 @@ export function useForest(track: RefObject<HTMLDivElement>) {
           animation: tl,
           start: 'top top',
           end: () => '+=' + (node.offsetHeight - stage.offsetHeight),
-          scrub: 0.85,
+          scrub: 1.15,
           invalidateOnRefresh: true,
           onRefresh: (self) => {
             if (self.progress === 1) tl.progress(1);
