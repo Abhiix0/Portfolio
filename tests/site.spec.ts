@@ -38,6 +38,7 @@ for (const [width, height] of [
   [768, 1024],
   [1366, 768],
   [1440, 900],
+  [1480, 800],
   [1920, 1080],
   [639, 360],
 ]) {
@@ -147,6 +148,7 @@ test('denied audio, clipboard and missing images', async ({ page }) => {
   await page.goto('/');
   await page.getByText('Listen', { exact: true }).click();
   await expect(page.getByText(/Audio unavailable/)).toBeVisible();
+  await page.locator('#spawn summary').click();
   await page.getByText('Copy', { exact: true }).click();
   await expect(page.getByText(/Copy unavailable/)).toBeVisible();
   await expect(page.locator('.skill')).toHaveCount(7);
@@ -156,11 +158,13 @@ test('chapter history and copy', async ({ page, context }) => {
   await page.goto('/#havoc');
   await page.reload();
   await expect(page.locator('#havoc h2')).toBeInViewport();
+  await page.locator('#havoc summary').click();
   await page.locator('#havoc a[href="#re-exist"]').click();
   await page.goBack();
   await expect(page.locator('#havoc h2')).toBeInViewport();
   await page.goForward();
   await expect(page.locator('#re-exist h2')).toBeInViewport();
+  await page.locator('#spawn summary').click();
   await page.getByText('Copy', { exact: true }).click();
   await expect(page.getByText('Copied', { exact: true })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
@@ -189,6 +193,7 @@ test('manual choices survive motion changes and reverse scrolling', async ({
   await page.goto('/#re-exist');
   await expect(page.locator('#re-exist h2')).toBeInViewport();
   const choice = page.getByRole('button', { name: 'Afterlife', exact: true });
+  await page.locator('#re-exist summary').click();
   await choice.click();
   await page.getByLabel('Pause motion').click();
   await page.evaluate(() => scrollTo(0, 0));
@@ -204,6 +209,7 @@ test('manual choices survive motion changes and reverse scrolling', async ({
 
 test('switching policy preserves the observed run', async ({ page }) => {
   await page.goto('/#havoc');
+  await page.locator('#havoc summary').click();
   for (const name of [
     'Inject timeout →',
     'Observe response →',
@@ -226,6 +232,7 @@ test('evidence begins with demand and ends with a qualified decision', async ({
   page,
 }) => {
   await page.goto('/#re-exist');
+  await page.locator('#re-exist summary').click();
   const result = page.locator('#re-exist [role=status]');
   await expect(result).toContainText('Issue threads');
   await page.getByRole('button', { name: 'Afterlife', exact: true }).click();
@@ -249,4 +256,20 @@ test('static chapters retain their content and load both environmental plates', 
   }
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('.skill')).toHaveCount(7);
+});
+
+test('cinematic scenes and stack disclosure', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.scene')).toHaveCount(7);
+  await expect(page.locator('.stack li')).toHaveCount(6);
+  await expect(page.locator('.skill').first()).toBeHidden();
+  await page.locator('.stack summary').press('Enter');
+  await expect(page.locator('.skill').last()).toBeVisible();
+  await page.locator('.stack summary').press('Enter');
+  await expect(page.locator('.branch')).toHaveCount(9);
+  for (const image of await page.locator('.scene picture img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain('-mobile.webp');
+  }
 });
