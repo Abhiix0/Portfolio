@@ -14,7 +14,6 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
     const dest = gsap.utils.selector(next);
     const context = gsap.context(() => {
       const pages = q('.rediscovery g');
-      const trails = q('.rediscovery > path');
       const spark = q('.rediscovery circle')[0];
       const diagram = q('.fault')[0];
       // Read the same cover-sized box used by the painted evidence plate.
@@ -34,24 +33,6 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
           x: box.left - origin.left + (box.width * cx) / 600,
           y: box.top - origin.top + (box.height * (i ? 229 : 49)) / 420,
         }));
-        for (const [i, path] of trails.entries()) {
-          const dx = w * (i ? 0.34 : -0.55);
-          path.setAttribute(
-            'd',
-            'M' +
-              (x + dx) +
-              ' ' +
-              (y - h * 0.24) +
-              ' Q' +
-              (x + dx * 0.42) +
-              ' ' +
-              (y - h * 0.18) +
-              ' ' +
-              x +
-              ' ' +
-              y,
-          );
-        }
         spark.setAttribute('cx', String(x));
         spark.setAttribute('cy', String(y));
         return { from, w, h, x, y, mobile };
@@ -166,13 +147,6 @@ export function useEvidenceTransition(ref: RefObject<HTMLDivElement>) {
           );
       });
       tl.fromTo(
-        trails,
-        { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 },
-        { strokeDashoffset: 0, opacity: 0.58, duration: 21, stagger: 3 },
-        55,
-      )
-        .to(trails, { opacity: 0, duration: 9 }, 80)
-        .fromTo(
           spark,
           { opacity: 0, scale: 0.2, transformOrigin: 'center' },
           { opacity: 1, scale: 1, duration: 15 },

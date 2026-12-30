@@ -500,8 +500,6 @@ export function HavocChapter() {
         </div>
       </div>
       <svg className="rediscovery" aria-hidden>
-        <path pathLength="1" />
-        <path pathLength="1" />
         {names.map((n) => (
           <g key={n}>
             <path d="M-13 -18H5L13 -10V18H-13ZM5 -18V-10H13M-7 -3H7M-7 3H7M-7 9H2" />
