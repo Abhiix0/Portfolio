@@ -9,15 +9,23 @@ const findings = [
 ];
 export function ReexistChapter() {
   const [selection, select] = useState<number | null>(null);
-  const mode = selection ?? 2;
+  const mode = selection ?? 0;
   const ref = useDiagram(selection !== null);
   return (
     <>
       <small>Illustrative dossier · Offline log search</small>
-      <div ref={ref} className="streams">
+      <div ref={ref} className="streams" data-mode={mode}>
         <div className="labels">
-          <span>BEFORELIFE</span>
-          <span>AFTERLIFE</span>
+          <span>
+            BEFORELIFE
+            <br />
+            <strong>Issue threads</strong>
+          </span>
+          <span>
+            AFTERLIFE
+            <br />
+            <strong>Repository</strong>
+          </span>
         </div>
         <svg viewBox="0 0 600 300" aria-hidden>
           {[0, 1].map((side) => (
@@ -27,8 +35,8 @@ export function ReexistChapter() {
               opacity={mode === 2 || mode === side ? 1 : 0.22}
               color={side ? '#ffb46b' : '#c2a1eb'}
             >
-              {Array.from({ length: 16 }, (_, i) => {
-                const y = side ? 68 + i * 12 : 16 + i * 17;
+              {Array.from({ length: 11 }, (_, i) => {
+                const y = side ? 60 + i * 17 : 9 + i * 27;
                 const x = 16 + ((i * 79) % 225);
                 const t = x / 300;
                 const h = y + (150 - y) * t * t * (3 - 2 * t);
@@ -73,6 +81,7 @@ export function ReexistChapter() {
             </g>
           ))}
           <rect
+            key={mode}
             className="ember"
             x="289"
             y="135"
@@ -93,7 +102,12 @@ export function ReexistChapter() {
           </button>
         ))}
       </div>
-      <p role="status">{findings[mode]}</p>
+      <p role="status">
+        <strong>
+          {['Demand', 'Dormant project', 'Revival decision'][mode]}
+        </strong>
+        {findings[mode]}
+      </p>
     </>
   );
 }

@@ -28,3 +28,39 @@
 #re-exist .demo p {
   min-height: 6.6em;
 }
+
+.labels strong {
+  display: block;
+  font: 16px 'Space Grotesk';
+  letter-spacing: normal;
+  margin-top: 8px;
+}
+.labels span:last-child {
+  text-align: right;
+}
+#re-exist [role='status'] strong {
+  display: block;
+  color: var(--accent);
+  margin: 6px 0;
+  font-weight: 400;
+}
+.streams[data-mode='2'] .ember {
+  animation: resolve 0.65s ease-out;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.streams[data-mode='2'] svg > g {
+  transition: opacity 0.55s ease-in-out;
+}
+@keyframes resolve {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.13);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
