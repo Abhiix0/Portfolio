@@ -1,17 +1,18 @@
 .work.handoff #re-exist .re-exist-stage {
-  height: 400svh;
-  margin-bottom: -100svh;
+  height: calc(300svh + 100dvh);
+  margin-bottom: -100dvh;
 }
 #contact.arriving {
   scroll-margin-top: calc(-1 * var(--nav-height));
   display: flow-root;
 }
 .arriving .lantern-stage {
-  height: 300svh;
+  height: calc(200svh + 100dvh);
   margin-top: -200svh;
   pointer-events: none;
 }
 .arriving .closing {
+  min-height: 100dvh;
   position: sticky;
   top: 0;
   background: transparent;
@@ -214,6 +215,7 @@
     translateY(-2px);
 }
 .paper span {
+  pointer-events: none;
   display: none;
   position: absolute;
   bottom: 91%;
@@ -426,7 +428,7 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .work.handoff #re-exist .re-exist-stage {
-    height: 330svh;
+    height: calc(230svh + 100dvh);
   }
   #re-exist header {
     top: 14%;
@@ -511,5 +513,17 @@
   }
   100% {
     stroke-dashoffset: -1;
+  }
+}
+
+.evidence-entry {
+  container-type: size;
+}
+#re-exist .trails {
+  width: max(100%, 177.69cqh);
+}
+@media (max-aspect-ratio: 1/1) {
+  #re-exist .trails {
+    width: max(100%, 62.55cqh);
   }
 }

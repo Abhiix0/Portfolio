@@ -371,7 +371,9 @@
   }
   .closing .lantern-target {
     width: max(44px, 10vw);
+    left: min(var(--lamp-x), calc(100% - max(22px, 5vw)));
     height: max(44px, 7svh);
+    top: min(var(--lamp-y), calc(100% - max(22px, 3.5svh)));
   }
   .farewell {
     right: calc(100% - var(--lamp-x) + 9vw);

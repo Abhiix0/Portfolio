@@ -409,11 +409,14 @@
 }
 .work.handoff #spawn .spawn-stage {
   position: relative;
-  height: calc(200svh + var(--distance));
+  height: calc(100svh + 100dvh + var(--distance));
   margin-top: -100svh;
-  margin-bottom: -100svh;
+  margin-bottom: -100dvh;
   z-index: 2;
   pointer-events: none;
+}
+.work.handoff .showcase {
+  min-height: 100dvh;
 }
 .work.handoff #spawn .showcase,
 .work.handoff #havoc .showcase {
@@ -428,14 +431,7 @@
   scroll-margin-top: calc(-1 * var(--nav-height));
 }
 .work.handoff #havoc .havoc-stage {
-  height: 200svh;
   margin-top: -100svh;
-}
-.work .to-havoc {
-  display: none;
-}
-.work.handoff:not(.at-havoc) #havoc .explore > summary {
-  pointer-events: none;
 }
 .work.handoff
   #spawn.departing

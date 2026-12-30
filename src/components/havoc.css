@@ -4,8 +4,8 @@
 }
 .work.handoff #havoc.project .havoc-stage {
   /* Overlap both neighboring sticky scenes by one viewport. */
-  height: 380svh;
-  margin-bottom: -100svh;
+  height: calc(280svh + 100dvh);
+  margin-bottom: -100dvh;
 }
 .work.handoff #havoc,
 .work.handoff #havoc .showcase {
@@ -41,6 +41,7 @@
   --type: 400 clamp(12px, 1vw, 17px)/1.5 'IBM Plex Mono', monospace;
 }
 .room {
+  container-type: size;
   isolation: isolate;
   background: #080808;
 }
@@ -262,7 +263,7 @@
 }
 .workspace {
   position: absolute;
-  width: max(100%, 177.69svh);
+  width: max(100%, 177.69cqh);
   aspect-ratio: 1672/941;
   top: 50%;
   left: 50%;
@@ -403,10 +404,10 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .work.handoff #havoc.project .havoc-stage {
-    height: 320svh;
+    height: calc(220svh + 100dvh);
   }
   .workspace {
-    width: max(100%, 56.28svh);
+    width: max(100%, 56.28cqh);
     aspect-ratio: 941/1672;
     top: auto;
     bottom: 0;
@@ -428,7 +429,7 @@
     );
   }
   #havoc header {
-    top: 11%;
+    top: max(11%, var(--nav-height));
     width: 89%;
   }
   #havoc .motto,
@@ -470,10 +471,10 @@
   }
   #havoc .fault {
     width: min(43%, 80svh);
-    top: 14%;
+    top: max(var(--nav-height), 14%);
   }
   .feedback {
-    top: calc(14% + min(30.1vw, 56svh));
+    top: calc(max(var(--nav-height), 14%) + min(30.1vw, 56svh));
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {

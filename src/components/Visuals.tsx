@@ -7,6 +7,13 @@ const desktop = [
   [839, 312, 'M1000 208 C784 272 777 510 667 511'],
   [854, 707, 'M1000 826 C813 679 766 512 667 511'],
 ] as const;
+// In near-square landscape windows the cover crop removes the outer papers.
+const cropped = [
+  desktop[0],
+  desktop[1],
+  [782, 367, desktop[2][2]],
+  [762, 628, desktop[3][2]],
+] as const;
 const portrait = [
   [295, 568, 'M0 475 C399 567 321 651 514 663'],
   [301, 795, 'M0 810 C439 800 319 699 514 663'],
@@ -21,20 +28,24 @@ type Props = {
   mode: number;
   busy: boolean;
 };
+function selectDocuments() {
+  return matchMedia('(max-aspect-ratio:1/1)').matches
+    ? portrait
+    : matchMedia('(max-aspect-ratio: 7/5)').matches
+      ? cropped
+      : desktop;
+}
 export function Evidence({ previews, open, run, mode, busy }: Props) {
-  const [mobile, setMobile] = useState(
-    () => matchMedia('(max-aspect-ratio: 1/1)').matches,
-  );
+  const [docs, setDocs] = useState(selectDocuments);
+  const mobile = docs === portrait;
   const [hover, setHover] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
   const highlighted = hover ?? focus;
   useEffect(() => {
-    const query = matchMedia('(max-aspect-ratio: 1/1)');
-    const change = () => setMobile(query.matches);
-    query.addEventListener('change', change);
-    return () => query.removeEventListener('change', change);
+    const change = () => setDocs(selectDocuments());
+    window.addEventListener('resize', change);
+    return () => window.removeEventListener('resize', change);
   }, []);
-  const docs = mobile ? portrait : desktop;
   const center = mobile ? '514 663' : '667 511';
   const interest = (i: number) => ({
     onPointerEnter: () => setHover(i),
@@ -123,10 +134,10 @@ export function Evidence({ previews, open, run, mode, busy }: Props) {
               {...interest(i)}
               onPointerMove={(e) => {
                 if (e.pointerType !== 'mouse') return;
-                const r = e.currentTarget.getBoundingClientRect();
+                const width = e.currentTarget.clientWidth;
                 e.currentTarget.style.setProperty(
                   '--tilt',
-                  ((e.clientX - r.left) / r.width - 0.5) * 8 + 'deg',
+                  (e.nativeEvent.offsetX / width - 0.5) * 8 + 'deg',
                 );
               }}
               onClick={() => open(Math.floor(i / 2), i)}

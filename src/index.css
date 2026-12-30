@@ -218,3 +218,13 @@ dialog[open] {
     animation: none;
   }
 }
+
+.menu-toggle { transition: transform 140ms ease-out; }
+.menu-toggle:active { transform: scale(.94); }
+.still .menu-toggle:active { transform: none; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --nav-height: calc(48px + env(safe-area-inset-top));
+  }
+}
