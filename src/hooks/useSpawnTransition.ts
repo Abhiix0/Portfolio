@@ -93,13 +93,11 @@ export function useSpawnTransition(root: RefObject<HTMLDivElement>) {
       const worker = q('.directory[data-index="3"]');
       const dim = q('.directory:nth-child(n+5):not([data-index="7"])');
       const live = q('.spawn-left, .spawn-tools');
-      const arrival = work.querySelector('#havoc .explore > summary')!;
+      const arrival = work.querySelector('#havoc .run-controls')!;
       const exit = q('.directory-tree');
       const labels = destination('.fault text');
-      const timeline = destination(
-        '.fault > g:first-child path + path, .fault > g:nth-child(n+6)',
-      );
-      gsap.set([arrival, ...destination('header,.study,.fault')], {
+      const timeline = destination('.fault .phase-mark');
+      gsap.set([arrival, ...destination('header,.study,.fault,.readout')], {
         opacity: 0,
       });
       gsap.set(labels, { opacity: 0 });
@@ -143,7 +141,36 @@ export function useSpawnTransition(root: RefObject<HTMLDivElement>) {
         .to(destination('.fault'), { opacity: 1, duration: 4 }, 85)
         .to(q('.topology'), { opacity: 0, duration: 4 }, 85)
         .to(labels, { opacity: 1, duration: 3, stagger: 0.35 }, 87)
-        .to(destination('.failure'), { color: '#ff7769', duration: 5 }, 87)
+        .fromTo(
+          destination('.worker rect'),
+          { opacity: 1 },
+          { opacity: 0.52, duration: 0.85, repeat: 3, yoyo: true },
+          87,
+        )
+        .fromTo(
+          destination('.workspace'),
+          { opacity: 0 },
+          { opacity: 1, duration: 8 },
+          88,
+        )
+        .fromTo(
+          destination('.fracture'),
+          { opacity: 0 },
+          { opacity: 0.65, duration: 2, repeat: 1, yoyo: true },
+          90,
+        )
+        .fromTo(
+          destination('h2'),
+          { skewX: -1.8 },
+          { skewX: 0, duration: 3 },
+          91,
+        )
+        .fromTo(
+          destination('.motto'),
+          { clipPath: 'inset(100% 0 0)', y: 6 },
+          { clipPath: 'inset(0% 0 0)', y: 0, duration: 6 },
+          93,
+        )
         .to(timeline, { opacity: 1, duration: 4, stagger: 0.75 }, 89)
         .fromTo(
           destination('header'),
@@ -151,6 +178,7 @@ export function useSpawnTransition(root: RefObject<HTMLDivElement>) {
           { opacity: 1, y: 0, duration: 8 },
           91,
         )
+        .to(destination('.readout'), { opacity: 1, duration: 5 }, 95)
         .to(arrival, { opacity: 1, duration: 5 }, 95);
 
       function sync() {

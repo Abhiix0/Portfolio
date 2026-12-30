@@ -1,6 +1,6 @@
 import { useSpawnTransition } from '@/hooks/useSpawnTransition';
 import { Plate } from './Plate';
-import { Fault, Evidence } from './Visuals';
+import { Evidence } from './Visuals';
 import { ReexistChapter } from './ReexistChapter';
 import { HavocChapter } from './HavocChapter';
 import { SpawnChapter, SpawnIntro } from './SpawnChapter';
@@ -21,10 +21,6 @@ const signals = {
   havoc: [
     'M720 0 Q720 50 560 50 H590 L600 44 L610 63 L620 29 L630 50 H800 Q840 50 840 100',
   ],
-  're-exist': [
-    'M840 0 Q840 50 540 50 T300 100',
-    'M840 0 Q840 50 550 54 T420 100',
-  ],
   contact: ['M300 0 C300 80 900 20 900 100'],
 };
 function Bridge({ to }: { to: keyof typeof signals }) {
@@ -43,11 +39,7 @@ function Bridge({ to }: { to: keyof typeof signals }) {
 }
 function Showcase({ id, children }: PropsWithChildren<{ id: string }>) {
   const scene = <div className="scene showcase">{children}</div>;
-  return id === 're-exist' ? (
-    scene
-  ) : (
-    <div className={id + '-stage'}>{scene}</div>
-  );
+  return <div className={id + '-stage'}>{scene}</div>;
 }
 
 export function ProjectsSection() {
@@ -102,7 +94,7 @@ export function ProjectsSection() {
           className="project"
           aria-labelledby={project.id + '-title'}
         >
-          <Bridge to={project.id} />
+          {project.id !== 're-exist' && <Bridge to={project.id} />}
           <Showcase id={project.id}>
             {project.id === 'spawn' && (
               <>
@@ -136,27 +128,21 @@ export function ProjectsSection() {
                 </svg>
               </>
             )}
-            {project.id === 'havoc' && (
-              <>
-                <Plate name="05-study" />
-                <Fault />
-              </>
-            )}
+            {project.id === 'havoc' && <HavocChapter />}
             {project.id === 're-exist' && (
               <>
                 <Plate name="06-evidence" />
                 <Evidence />
               </>
             )}
-            {project.id !== 'spawn' && (
+            {project.id === 're-exist' && (
               <header>
                 <h2 id={project.id + '-title'}>{project.title}</h2>
                 <p>{project.line}</p>
-                {project.id === 'havoc' && <p>Rust · Tauri · Docker</p>}
               </header>
             )}
           </Showcase>
-          {project.id !== 'spawn' && (
+          {project.id === 're-exist' && (
             <details
               className="explore"
               onToggle={(event) => {
@@ -171,8 +157,7 @@ export function ProjectsSection() {
                   <p className="decision">{project.decision}</p>
                 </header>
                 <div className="demo">
-                  {project.id === 're-exist' && <ReexistChapter />}
-                  {project.id === 'havoc' && <HavocChapter />}
+                  <ReexistChapter />
                 </div>
                 <footer>
                   <h3>Engineering notes</h3>
@@ -189,9 +174,6 @@ export function ProjectsSection() {
                       </a>
                     ))}
                   </div>
-                  {project.id === 'havoc' && (
-                    <a href="#re-exist">Next · RE:EXIST</a>
-                  )}
                 </footer>
               </div>
             </details>

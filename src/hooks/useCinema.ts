@@ -48,7 +48,7 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             toggleActions: 'play pause resume reset',
           },
         });
-        if (q('h2').length) tl.from(q('h2'), { ...reveal }, 0);
+        if (q('h2').length && !q('.trails').length) tl.from(q('h2'), { ...reveal }, 0);
         if (q('.portrait').length)
           tl.from(
             q('.portrait'),
