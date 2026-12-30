@@ -85,8 +85,9 @@ body,
   font-size: min(5.65vw, 10svh);
   color: #e5e0dd;
 }
-.listener h1 span {
+.listener h1 > span {
   display: block;
+  width: max-content;
 }
 .listener h1 span:nth-child(2) {
   font-weight: 410;
@@ -136,7 +137,6 @@ body,
 .mist {
   z-index: -1;
 }
-.bubbles img,
 .leaves svg {
   position: absolute;
   translate: -50% -50%;
@@ -271,11 +271,6 @@ body,
     max-width: none;
     left: auto;
     top: auto;
-  }
-  .bubbles {
-    width: 70%;
-    left: 32%;
-    height: 38%;
   }
   .listener .cue {
     bottom: 26%;
@@ -575,10 +570,6 @@ body,
   .identity .leaves {
     height: 46svh;
   }
-  .bubbles {
-    top: 9%;
-    left: 43%;
-  }
 }
 @media (max-height: 650px) and (orientation: portrait) {
   .showcase header {
@@ -605,8 +596,30 @@ body,
     bottom: 0;
   }
 }
-.bubbles {
-  filter: brightness(var(--shine, 1));
+.orb {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  left: -50px;
+  top: -50px;
+  opacity: 0;
+}
+.orb img,
+.orb i {
+  position: absolute;
+  inset: 0;
+}
+.orb i {
+  border: 1.6px solid #e0daff;
+  border-radius: 50%;
+}
+.orb b {
+  position: absolute;
+  inset: 48% auto auto 48%;
+  width: 4%;
+  height: 4%;
+  border-radius: 50%;
+  background: #eeeaff;
 }
 .stack li {
   border: none;

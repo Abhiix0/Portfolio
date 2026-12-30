@@ -1,30 +1,36 @@
+import { useContext, useLayoutEffect, useRef, useState } from 'react';
+import { Still } from '@/hooks/motion';
+import { BubbleField } from './BubbleField';
 import { PlayButton } from './PlayButton';
 export function HeroSection() {
+  const hero = useRef<HTMLElement>(null);
+  const still = useContext(Still);
+  const [visible, setVisible] = useState(false);
+  const running = visible && !still;
+  useLayoutEffect(() => {
+    let inView = false;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
+    observer.observe(hero.current!);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+
   return (
-    <section className="scene listener">
+    <section ref={hero} className="scene listener">
       <img
         className="pose"
         alt=""
         src="/asg/art/01-listener.webp"
         fetchPriority="high"
       />
-      <div className="bubbles" aria-hidden>
-        {[
-          [49, 8, 3],
-          [60, 24, 6],
-          [64, 35, 1.5],
-          [55, 44, 2.3],
-          [67, 42, 0.9],
-          [54, 16, 0.7],
-        ].map(([x, y, w]) => (
-          <img
-            key={x}
-            alt=""
-            src="/asg/bubble.svg"
-            style={{ left: x + '%', top: y + '%', width: w + '%' }}
-          />
-        ))}
-      </div>
+      <BubbleField running={running} />
       <div className="intro">
         <h1 aria-label="Hello, I’m Abhi. Breathing. Exhausted. Alive.">
           {['Hello, I’m Abhi.', 'Breathing.', 'Exhausted.', 'Alive.'].map(

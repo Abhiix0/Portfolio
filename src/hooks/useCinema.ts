@@ -6,15 +6,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
     if (still) return;
     const context = gsap.context(() => {
       const hero = root.current!.querySelector<HTMLElement>('.listener')!;
-      const bubbles = hero.querySelector('.bubbles');
-      const move = (e: PointerEvent) => {
-        if (e.pointerType === 'mouse')
-          hero.style.setProperty(
-            '--shine',
-            String(1 + (e.clientX / innerWidth) * 0.32),
-          );
-      };
-      hero.addEventListener('pointermove', move);
       const reveal = {
         duration: 0.75,
         ease: 'power2.out',
@@ -43,35 +34,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             toggleActions: 'play pause resume reset',
           },
         });
-        if (scene === hero) {
-          tl.to(bubbles, {
-            y: -14,
-            duration: 12,
-            ease: 'sine.inOut',
-            repeat: 1,
-            yoyo: true,
-          })
-            .to(
-              q('.bubbles img'),
-              {
-                y: (i) => -18 - i * 8,
-                x: (i) => (i % 2 ? 16 : -10),
-                rotation: 14,
-                stagger: 0.6,
-                duration: 10,
-                repeat: 1,
-                yoyo: true,
-                ease: 'sine.inOut',
-              },
-              0,
-            )
-            .fromTo(
-              q('h1 span:nth-child(2)'),
-              { opacity: 1 },
-              { opacity: 0.78, duration: 3, yoyo: true, repeat: 5 },
-              1,
-            );
-        }
         if (q('h2').length) tl.from(q('h2'), { ...reveal }, 0);
         if (q('.portrait').length)
           tl.from(
@@ -175,10 +137,7 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
           );
         }
       }
-      return () => {
-        hero.removeEventListener('pointermove', move);
-        hero.style.removeProperty('--shine');
-      };
+
     }, root);
     return () => context.revert();
   }, [root, still]);
