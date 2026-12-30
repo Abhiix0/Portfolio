@@ -7,7 +7,7 @@ import { ManifestoSection } from '@/components/ManifestoSection';
 import { QuoteSection } from '@/components/QuoteSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
 import { ContactSection } from '@/components/ContactSection';
-import { CustomCursor } from '@/components/CustomCursor';
+import './cinema.css';
 import { MobileMenu } from '@/components/MobileMenu';
 
 import { Pause, Play } from 'lucide-react';
@@ -56,9 +56,6 @@ function Index() {
     <Still.Provider value={still}>
       <MotionConfig reducedMotion={still ? 'always' : 'never'}>
         <div className={still ? 'still' : ''}>
-          {!still && matchMedia('(hover:hover) and (pointer:fine)').matches && (
-            <CustomCursor />
-          )}
           <a
             className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-black"
             href="#projects"

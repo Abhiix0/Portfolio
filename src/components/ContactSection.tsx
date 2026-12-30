@@ -1,9 +1,5 @@
-import lantern from '@/assets/lantern.webp';
-import autumnWeb from '@/assets/contact.webp';
+import { Leaves, Plate } from './Plate'
 import { Github, Linkedin, Mail } from 'lucide-react';
-import { useScene } from '@/hooks/motion';
-import autumn from '@/assets/contact.png';
-import './closing.css';
 const links = [
   {
     icon: Github,
@@ -24,31 +20,9 @@ const links = [
     type: 'email',
   },
 ];
-export function ContactSection() {
-  return (
-    <section className="closing" ref={useScene()}>
-      <picture className="contents">
-        <source type="image/webp" srcSet={autumnWeb} />
-        <img loading="lazy" width="1672" height="941" src={autumn} alt="" />
-      </picture>
-      <img className="lantern" loading="lazy" src={lantern} alt="" />
-      <i className="leaf" aria-hidden />
-      <div>
-        <h2>
-          <span>If this made sense to you,</span>
-          <br /> we should <em>talk.</em>
-        </h2>
-        <p>I'm open to ideas, projects, or just a good conversation.</p>
-        <div className="contacts">
-          {links.map(({ icon: Icon, label, href }) => (
-            <a key={label} href={href}>
-              <Icon size={18} />
-              {label}
-            </a>
-          ))}
-        </div>
-      </div>
-      <footer>Abhinav Sai G — {new Date().getFullYear()}</footer>
-    </section>
-  );
+export function ContactSection(){
+ return <section className="scene closing"><Plate name="07-lantern"/><Leaves/><i className="light"/>
+ <h2>If this made sense to you,<br/> we should <span>talk.</span></h2>
+ <div>{links.map(({icon:Icon,label,href})=><a key={label} href={href}><Icon size={18}/>{label}</a>)}</div>
+ <small>ASG ? {new Date().getFullYear()}</small></section>
 }

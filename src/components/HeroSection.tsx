@@ -1,35 +1,10 @@
-import artWeb from '@/assets/silhouette-headphones.webp';
-import art from '@/assets/silhouette-headphones.png';
-import { ArrowDown } from 'lucide-react';
-import { useScene } from '@/hooks/motion';
-import { BubbleField } from './BubbleField';
-import { ParticleField } from './ParticleField';
-import { PlayButton } from './PlayButton';
-import './hero.css';
-export function HeroSection() {
-  return (
-    <section className="presence" ref={useScene()}>
-      <ParticleField />
-      <BubbleField />
-      <picture className="contents">
-        <source type="image/webp" srcSet={artWeb} />
-        <img className="listener" width="1024" height="1024" src={art} alt="" />
-      </picture>
-      <div className="greeting">
-        <h1>
-          <span>Hello, I'm Abhi.</span>
-          {['Breathing.', 'Exhausted.', 'Alive.'].map((word) => (
-            <span className="line" key={word}>
-              <i>{word}</i>
-            </span>
-          ))}
-        </h1>
-        <p>Watching clouds. Solving problems.</p>
-        <PlayButton />
-      </div>
-      <a className="down" href="#about">
-        <ArrowDown size={18} /> Scroll
-      </a>
-    </section>
-  );
+import { PlayButton } from './PlayButton'
+export function HeroSection(){
+ return <section className="scene listener">
+ <img className="pose" alt="" src="/asg/art/01-listener.webp" fetchPriority="high"/>
+ <div className="bubbles" aria-hidden>{[[49,8,3],[60,24,6],[64,35,1.5],[55,44,2.3],[67,42,.9],[54,16,.7]].map(([x,y,w])=>
+ <img key={x} alt="" src="/asg/bubble.svg" style={{left:x+'%',top:y+'%',width:w+'%'}}/>)}</div>
+ <div className="intro"><h1>{['Hello, I?m Abhi.','Breathing.','Exhausted.','Alive.'].map(line=><span key={line}>{line}</span>)}</h1>
+ <p>Watching clouds. Solving problems.</p><PlayButton/></div>
+ <a className="cue" href="#about">? SCROLL</a></section>
 }
