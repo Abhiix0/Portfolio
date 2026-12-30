@@ -1,0 +1,335 @@
+/* Both sticky viewports share their last screen. The real project remains
+   in document flow, so anchors and the disclosure need no scroll proxy. */
+.forest-track {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+.forest-track .passage {
+  height: 100svh;
+  background: transparent;
+  --gate-x: 79%;
+  --gate-y: 49%;
+}
+.forest-track .passage a {
+  pointer-events: auto;
+  text-shadow: 0 2px 10px #000;
+}
+.forest-track .passage a:focus-visible {
+  opacity: 1 !important;
+}
+#spawn {
+  display: flow-root;
+}
+#spawn.approaching :is(.repos, .explore > summary) {
+  pointer-events: none;
+}
+#spawn .to-spawn {
+  display: none;
+}
+.forest-track.live {
+  height: 300svh;
+  margin-bottom: -100svh;
+}
+.forest-track.live .passage,
+.forest-track.live + #projects #spawn .showcase {
+  position: sticky;
+  top: 0;
+}
+.forest-track.live + #projects #spawn .spawn-stage {
+  height: 200svh;
+  margin-top: -100svh;
+}
+.forest-track.live + #projects,
+.forest-track.live + #projects #spawn {
+  scroll-margin-top: calc(-1 * var(--nav-height));
+}
+.forest-world,
+.crossing,
+.forest-vignette,
+.falling-maples {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.forest-world {
+  background: #080808;
+}
+.forest-world {
+  display: grid;
+  place-content: center;
+}
+.gate-camera {
+  position: relative;
+  width: max(100vw, 177.6833svh);
+  aspect-ratio: 1672 / 941;
+  transform-origin: var(--gate-x) var(--gate-y);
+}
+.forest-track:not(.live)
+  :is(
+    .canopy,
+    .valley,
+    .gate-distance,
+    .near-stairs,
+    .crossing,
+    .falling-maples
+  ) {
+  display: none;
+}
+.gate-camera .plate {
+  z-index: auto;
+  max-width: none;
+}
+.valley,
+.gate-distance,
+.near-stairs,
+.canopy {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.canopy {
+  mask-image: radial-gradient(
+    ellipse 53% 46% at 0% 0%,
+    #000 55%,
+    transparent 100%
+  );
+}
+.canopy img {
+  transform-origin: 50% 43%;
+}
+.valley {
+  mask-image: radial-gradient(
+    ellipse 26% 17% at 27% 58%,
+    #000 38%,
+    transparent 100%
+  );
+}
+.gate-distance {
+  mask-image: radial-gradient(
+    ellipse 8.5% 16% at 79.5% 49%,
+    #000 49%,
+    transparent
+  );
+}
+.gate-distance img {
+  transform-origin: var(--gate-x) var(--gate-y);
+}
+.near-stairs {
+  clip-path: inset(89% 0 0);
+  transform-origin: 50% 89%;
+}
+.moon-shadow {
+  position: absolute;
+  left: 60.8%;
+  top: 16.3%;
+  translate: -50% -50%;
+  width: 14%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  mask-image: radial-gradient(#000 45%, transparent 72%);
+}
+.moon-shadow i {
+  position: absolute;
+  inset: 0 -60%;
+  background:
+    radial-gradient(ellipse 33% 10% at 30% 48%, #10131b88, transparent),
+    radial-gradient(ellipse 26% 13% at 62% 55%, #13151b66, transparent);
+}
+.forest-fog {
+  position: absolute;
+  inset: 0;
+}
+.forest-fog i {
+  position: absolute;
+  width: 71%;
+  height: 23%;
+  left: -9%;
+  top: 49%;
+  background:
+    radial-gradient(ellipse at 28% 44%, #c8d3df33, transparent 51%),
+    radial-gradient(ellipse at 67% 53%, #a2afc62e, transparent 44%);
+}
+.forest-fog i + i {
+  top: 61%;
+  left: 29%;
+  height: 14%;
+}
+.lantern-halo {
+  position: absolute;
+  left: 50.2%;
+  top: 64.8%;
+  width: 14%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  color: #ffb36a;
+}
+.lamp-1 {
+  left: 93.7%;
+  top: 56.1%;
+  width: 18%;
+}
+.lamp-2 {
+  left: 74.6%;
+  top: 60.1%;
+  width: 6%;
+}
+.lantern-halo i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    #ffedb580,
+    #ff893b40 18%,
+    #ff692219 39%,
+    transparent 70%
+  );
+}
+.lantern-halo b,
+.last-ember {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  width: 2px;
+  height: 2px;
+  background: currentColor;
+  box-shadow:
+    0 0 5px currentColor,
+    0 0 12px currentColor;
+  opacity: 0;
+}
+.last-ember {
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  width: 7px;
+  height: 7px;
+  color: #ffae54;
+}
+.forest-vignette {
+  background: radial-gradient(
+    ellipse at 52% 49%,
+    transparent 8%,
+    #05040866 53%,
+    #020104f5 93%
+  );
+  opacity: 0.14;
+}
+.falling-maples > div,
+.crossing svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #a43d1d;
+  opacity: 0;
+}
+.falling-maples svg {
+  width: 100%;
+}
+.crossing svg:nth-child(3n) {
+  color: #d27035;
+}
+.crossing svg:nth-child(4n) {
+  color: #622118;
+}
+.crossing svg:nth-last-child(-n + 3) {
+  filter: blur(4px);
+}
+#spawn .consoleArt p {
+  white-space: pre;
+}
+#spawn .consoleArt em,
+#spawn .consoleArt b {
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.12em;
+  overflow: hidden;
+}
+#spawn .consoleArt b {
+  width: 2px;
+  background: #aef7bf;
+  color: transparent;
+}
+#spawn .caret-live b {
+  animation: terminal-blink 1.05s steps(1) infinite;
+}
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .forest-track .passage {
+    --gate-x: 79.6%;
+    --gate-y: 46%;
+  }
+  .gate-camera {
+    width: max(100vw, 56.28svh);
+    aspect-ratio: 941 / 1672;
+  }
+  .canopy {
+    mask-image: radial-gradient(
+      ellipse 67% 24% at 0% 0%,
+      #000 45%,
+      transparent 100%
+    );
+  }
+  .canopy img {
+    transform-origin: 67% 25%;
+  }
+  .valley {
+    mask-image: radial-gradient(
+      ellipse 22% 11% at 26% 46%,
+      #000 25%,
+      transparent 100%
+    );
+  }
+  .gate-distance {
+    mask-image: radial-gradient(
+      ellipse 10.5% 8% at 80% 46%,
+      #000 51%,
+      transparent
+    );
+  }
+  .near-stairs {
+    clip-path: inset(71% 0 0);
+    transform-origin: 50% 71%;
+  }
+  .moon-shadow {
+    left: 53.6%;
+    top: 28.2%;
+    width: 21%;
+  }
+  .forest-fog i {
+    top: 37%;
+    height: 15%;
+  }
+  .forest-fog i + i {
+    top: 51%;
+    height: 10%;
+  }
+  .lamp-0 {
+    left: 43.9%;
+    top: 56.1%;
+    width: 21%;
+  }
+  .lamp-1 {
+    left: 92.8%;
+    top: 54.6%;
+    width: 24%;
+  }
+  .lamp-2 {
+    left: 72.9%;
+    top: 51.5%;
+    width: 8%;
+  }
+}
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .forest-track.live {
+    height: 238svh;
+  }
+  .crossing svg:nth-last-child(-n + 3) {
+    filter: blur(1.5px);
+  }
+}

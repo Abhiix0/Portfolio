@@ -63,7 +63,6 @@ body,
 }
 .plate,
 .pose,
-.mist,
 .leaves,
 .bubbles {
   position: absolute;
@@ -133,8 +132,7 @@ body,
   font-size: 12px;
 }
 .bubbles,
-.leaves,
-.mist {
+.leaves {
   z-index: -1;
 }
 .leaves svg {
@@ -184,13 +182,6 @@ body,
 .scene summary {
   font-size: 14px;
   color: #ded7ce;
-}
-.mist {
-  background: radial-gradient(
-    ellipse 40% 9% at 32% 68%,
-    #d4e5ff18,
-    transparent
-  );
 }
 .light {
   position: absolute;
@@ -400,7 +391,7 @@ body,
   margin: 1.5vw 3vw;
   font-size: 1.75vw;
 }
-.consoleArt span:nth-child(n + 6) {
+.consoleArt span:nth-of-type(n + 6) {
   color: ivory;
 }
 .consoleArt svg {
@@ -609,14 +600,6 @@ body,
 .stack li {
   border: none;
   background: linear-gradient(#fff4, #fff4) bottom left / 100% 1px no-repeat;
-}
-.consoleArt b {
-  animation: caret 0.8s steps(2) 5;
-}
-@keyframes caret {
-  50% {
-    opacity: 0.1;
-  }
 }
 @media (max-aspect-ratio: 1/1) {
   .trails svg {

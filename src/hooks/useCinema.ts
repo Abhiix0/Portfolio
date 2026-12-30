@@ -34,7 +34,8 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
         '.scene',
         root.current,
       )) {
-        if (scene === hero) continue;
+        if (scene === hero || scene.matches('.passage, #spawn .showcase'))
+          continue;
         const q = gsap.utils.selector(scene);
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -55,8 +56,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             { opacity: 0, backgroundSize: '0% 1px', stagger: 0.08 },
             0.45,
           );
-        if (q('.mist').length)
-          tl.to(q('.mist'), { xPercent: 17, duration: 18 }, 0);
         if (q('.light').length)
           tl.from(
             q('.light'),
@@ -76,32 +75,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
             },
             0,
           );
-        if (q('.consoleArt').length) {
-          const nodes = q('.folder');
-          tl.from(
-            q('.consoleArt'),
-            { opacity: 0, rotateY: 16, duration: 0.8 },
-            0,
-          )
-            .from(q('.consoleArt b'), { opacity: 0, duration: 0.18 }, 0.5)
-            .from(
-              q('.consoleArt span'),
-              { display: 'none', duration: 0.05, stagger: 0.065 },
-              0.65,
-            )
-            .from(nodes[0], { opacity: 0, duration: 0.32 }, 1.5)
-            .from(
-              q('.branch'),
-              { strokeDashoffset: 1, duration: 0.45, stagger: 0.11 },
-              1.72,
-            )
-            .from(
-              nodes.slice(1),
-              { opacity: 0, duration: 0.32, stagger: 0.11 },
-              2.05,
-            )
-            .from(q('.mint'), { filter: 'none', duration: 0.45 }, 3);
-        }
         if (q('.wire').length)
           tl.from(
             q('.wire'),
@@ -147,7 +120,6 @@ export function useCinema(root: RefObject<HTMLElement>, still: boolean) {
           );
         }
       }
-
     }, root);
     return () => context.revert();
   }, [root, still]);

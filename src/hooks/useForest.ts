@@ -1,0 +1,378 @@
+import { useContext, useLayoutEffect, type RefObject } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Still } from './motion';
+
+function atmosphere(stage: HTMLElement, light: boolean) {
+  const q = gsap.utils.selector(stage);
+  const ambient = gsap.timeline({ paused: true, defaults: { repeat: -1 } });
+  ambient.to(
+    q('.moon-shadow i'),
+    {
+      xPercent: 32,
+      duration: 27,
+      ease: 'sine.inOut',
+      yoyo: true,
+    },
+    0,
+  );
+  q('.forest-fog i').forEach((el, i) => {
+    ambient.fromTo(
+      el,
+      { xPercent: -12 },
+      {
+        xPercent: 18,
+        duration: 21 - i * 6,
+        yoyo: true,
+        ease: 'sine.inOut',
+      },
+      0,
+    );
+  });
+  q('.lantern-halo i').forEach((el, i) => {
+    ambient.to(
+      el,
+      {
+        keyframes: {
+          opacity: [0.83, 0.98, 0.74, 0.92, 0.86, 0.99, 0.83],
+          easeEach: 'sine.inOut',
+        },
+        duration: 3.7 + i * 0.87,
+        ease: 'none',
+      },
+      0,
+    );
+  });
+  q('.lantern-halo b').forEach((el, i) => {
+    if (light && i % 2) return;
+    ambient.fromTo(
+      el,
+      { x: 0, y: 0, opacity: 0 },
+      {
+        keyframes: {
+          x: [0, 5, -2, 12 + i],
+          y: [0, -18, -36, -59 - i * 2],
+          opacity: [0, 0.7, 0.35, 0],
+        },
+        duration: 3 + (i % 4),
+        ease: 'none',
+        repeatDelay: 1,
+      },
+      (i * 0.71) % 3,
+    );
+  });
+  q('.falling-maples > div').forEach((el, i) => {
+    if (light && i % 2) return;
+    const leaf = el.firstElementChild;
+    const duration = 11 + ((i * 7) % 10);
+    gsap.set(el, {
+      left: ((i * 37) % 91) + '%',
+      width: (light ? 8 : 12) + ((i * 13) % 18),
+      opacity: 0.42 + (i % 5) * 0.09,
+    });
+    ambient.fromTo(
+      leaf,
+      { y: '-8svh', rotation: i * 53 },
+      {
+        y: '108svh',
+        rotation: 360 + i * 89,
+        duration,
+        ease: 'none',
+      },
+      0,
+    );
+    ambient.fromTo(
+      leaf,
+      { x: '-3vw', rotationY: -52 },
+      {
+        x: '5vw',
+        rotationY: 71,
+        duration: 2.6 + i * 0.23,
+        yoyo: true,
+        ease: 'sine.inOut',
+      },
+      0,
+    );
+  });
+  ambient.time(19);
+  return ambient;
+}
+
+function crossing(tl: gsap.core.Timeline, stage: HTMLElement, light: boolean) {
+  const leaves = Array.from(
+    stage.querySelectorAll<SVGElement>('.crossing svg'),
+  );
+  leaves.forEach((leaf, i) => {
+    const near = i >= leaves.length - 3;
+    if (light && i % 2 === 0) return;
+    const at = near ? 84 + (i - 15) * 1.1 : 79 + ((i * 7) % 13) * 0.48;
+    const flight = near ? 5.2 : 6.2 + (i % 3) * 0.65;
+    const size = near ? (light ? 42 : 29) + (i - 15) * 9 : 3 + ((i * 7) % 12);
+    const y = near ? 27 + (i - 15) * 28 : 18 + ((i * 41) % 91);
+    gsap.set(leaf, {
+      width: size + 'vmax',
+      top: y + '%',
+      xPercent: -50,
+      yPercent: -50,
+    });
+    tl.fromTo(
+      leaf,
+      { x: '-36vw', y: '9vh', rotation: 35 * i, rotationY: -58 },
+      {
+        x: '136vw',
+        y: -((i % 5) * 7 + 5) + 'vh',
+        rotation: 35 * i + 230,
+        rotationY: 65,
+        duration: flight,
+        ease: 'power1.inOut',
+      },
+      at,
+    )
+      .to(leaf, { opacity: near ? 0.86 : 0.76, duration: flight * 0.27 }, at)
+      .to(leaf, { opacity: 0, duration: flight * 0.4 }, at + flight * 0.55);
+  });
+}
+
+function awaken(
+  tl: gsap.core.Timeline,
+  stage: HTMLElement,
+  project: HTMLElement,
+  zoom: number,
+) {
+  const q = gsap.utils.selector(project);
+  const terminal = project.querySelector<HTMLElement>('.consoleArt')!;
+  const marker = terminal.querySelector('em')!;
+  const panel = project.querySelector('.showcase')!;
+  const lamp = stage.querySelector<HTMLElement>('.lamp-2')!;
+  const camera = stage.querySelector<HTMLElement>('.gate-camera')!;
+  const ember = stage.querySelector<HTMLElement>('.last-ember')!;
+  // The stair lantern and camera share the plate's untransformed coordinates.
+  const source = () => {
+    const [x, y] = getComputedStyle(camera)
+      .transformOrigin.split(' ')
+      .map(parseFloat);
+    return {
+      x: stage.clientWidth / 2 + (lamp.offsetLeft - x) * zoom,
+      y: stage.clientHeight / 2 + (lamp.offsetTop - y) * zoom,
+    };
+  };
+  // Measure the prompt in its final perspective, independently of typing and pin position.
+  const cursor = () => {
+    const rect = marker.getBoundingClientRect();
+    const viewport = panel.getBoundingClientRect();
+    return {
+      x: rect.left - viewport.left + 1,
+      y: rect.top - viewport.top + rect.height / 2,
+      h: rect.height,
+    };
+  };
+  gsap.set(q('.repos, .explore > summary'), { opacity: 0 });
+  gsap.set(q('.consoleArt b'), { visibility: 'hidden' });
+  gsap.set(q('.consoleArt span'), { display: 'none' });
+  tl.fromTo(
+    ember,
+    { x: () => source().x, y: () => source().y, opacity: 0 },
+    { opacity: 1, duration: 1.6 },
+    84,
+  )
+    .to(
+      ember,
+      {
+        x: () => stage.clientWidth * 0.5,
+        y: () => stage.clientHeight * 0.48,
+        duration: 6.5,
+        ease: 'power2.out',
+      },
+      85.5,
+    )
+    .to(
+      ember,
+      {
+        x: () => cursor().x,
+        y: () => cursor().y,
+        color: '#aef7bf',
+        duration: 3.3,
+        ease: 'power2.inOut',
+      },
+      92,
+    )
+    .to(
+      ember,
+      { width: 2, height: () => cursor().h, borderRadius: 0, duration: 1.3 },
+      94,
+    )
+    .fromTo(terminal, { opacity: 0 }, { opacity: 1, duration: 1.9 }, 93.8)
+    .set(q('.consoleArt b'), { visibility: 'visible' }, 95.3)
+    .to(ember, { opacity: 0, duration: 0.35 }, 95.3);
+  q('.consoleArt span').forEach((letter, i) => {
+    tl.set(letter, { display: 'inline' }, 95.5 + i * 0.19);
+  });
+  const folders = q('.folder');
+  gsap.set(folders, { opacity: 0 });
+  gsap.set(q('.branch'), { strokeDashoffset: 1 });
+  tl.fromTo(folders[0], { opacity: 0 }, { opacity: 1, duration: 0.5 }, 97.2)
+    .fromTo(
+      q('.branch'),
+      { strokeDashoffset: 1 },
+      { strokeDashoffset: 0, stagger: 0.15, duration: 0.72 },
+      97.5,
+    )
+    .fromTo(
+      folders.slice(1),
+      { opacity: 0 },
+      { opacity: 1, duration: 0.45, stagger: 0.15 },
+      98.1,
+    )
+    .fromTo(
+      q('.showcase header'),
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 3, ease: 'power2.out' },
+      96.6,
+    )
+    .fromTo(
+      q('.repos, .explore > summary'),
+      { opacity: 0 },
+      { opacity: 1, duration: 1.6 },
+      98.4,
+    );
+}
+
+export function useForest(track: RefObject<HTMLDivElement>) {
+  const still = useContext(Still);
+  useLayoutEffect(() => {
+    if (still) return;
+    const node = track.current!;
+    const project = document.getElementById('spawn')!;
+    const stage = node.querySelector<HTMLElement>('.passage')!;
+    const terminal = project.querySelector<HTMLElement>('.consoleArt')!;
+    node.classList.add('live');
+    const media = gsap.matchMedia();
+    media.add(
+      {
+        light: '(max-width: 820px), (max-aspect-ratio: 1/1)',
+        portrait: '(max-aspect-ratio: 1/1)',
+        all: 'all',
+      },
+      (context) => {
+        const light = !!context.conditions?.light;
+        const portrait = !!context.conditions?.portrait;
+        const q = gsap.utils.selector(node);
+        const ambient = atmosphere(stage, light);
+        // Couple pan to scale so the right edge stays outside even at full plate width.
+        const zoom = light ? 2.52 : 2.95;
+        const tl = gsap.timeline({
+          paused: true,
+          defaults: { ease: 'sine.inOut' },
+        });
+        tl.fromTo(q('a'), { opacity: 0.12 }, { opacity: 1, duration: 14 }, 0)
+          .to(q('a'), { autoAlpha: 0, duration: 22 }, 33)
+          .to(
+            q('.gate-camera'),
+            {
+              xPercent: portrait ? -29.6 : -29,
+              yPercent: portrait ? 4 : 1,
+              duration: 59,
+              ease: 'power2.in',
+            },
+            25,
+          )
+          .to(
+            q('.gate-camera'),
+            { scale: zoom, duration: 59, ease: 'power2.in' },
+            25,
+          )
+          .to(
+            q('.gate-camera'),
+            { scale: zoom * 1.24, duration: 7, ease: 'none' },
+            84,
+          )
+          .to(
+            q('.canopy img'),
+            { scale: 1.18, duration: 40, ease: 'power1.in' },
+            25,
+          )
+          .to(
+            q('.valley img'),
+            { xPercent: 10, yPercent: -3, duration: 54, ease: 'power1.in' },
+            25,
+          )
+          .to(
+            q('.gate-distance img'),
+            { scale: 0.94, duration: 60, ease: 'power1.in' },
+            25,
+          )
+          .to(
+            q('.near-stairs'),
+            { scaleY: 1.48, duration: 40, ease: 'power1.in' },
+            25,
+          )
+          .fromTo(
+            q('.lantern-halo'),
+            { opacity: 0.45, scale: 0.75 },
+            { opacity: 1, scale: 1.33, duration: 56 },
+            24,
+          )
+          .to(
+            q('.forest-fog'),
+            { xPercent: 25, opacity: 0.72, duration: 28, ease: 'power2.in' },
+            59,
+          )
+          .to(
+            q('.falling-maples > div'),
+            { x: '34vw', rotation: 62, duration: 28, ease: 'power2.in' },
+            58,
+          )
+          .to(q('.forest-vignette'), { opacity: 1, duration: 25 }, 59)
+          .to(q('.forest-world'), { opacity: 0, duration: 6.5 }, 84.5);
+        crossing(tl, stage, light);
+        awaken(tl, stage, project, zoom);
+
+        let forestVisible = false,
+          terminalVisible = false;
+        const sync = () => {
+          project.classList.toggle('approaching', tl.time() < 98.4);
+          ambient.paused(!forestVisible || document.hidden || tl.time() >= 91);
+          terminal.classList.toggle(
+            'caret-live',
+            terminalVisible && !document.hidden && tl.time() >= 99.95,
+          );
+        };
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.target === stage) forestVisible = entry.isIntersecting;
+            else terminalVisible = entry.isIntersecting;
+          }
+          sync();
+        });
+        observer.observe(stage);
+        observer.observe(terminal);
+        document.addEventListener('visibilitychange', sync);
+        tl.eventCallback('onUpdate', sync);
+        ScrollTrigger.create({
+          trigger: node,
+          animation: tl,
+          start: 'top top',
+          end: () => '+=' + (node.offsetHeight - stage.offsetHeight),
+          scrub: 0.85,
+          invalidateOnRefresh: true,
+          onRefresh: (self) => {
+            if (self.progress === 1) tl.progress(1);
+          },
+          onLeave: (self) => self.getTween()?.progress(1),
+          onLeaveBack: (self) => self.getTween()?.progress(1),
+        });
+        return () => {
+          observer.disconnect();
+          document.removeEventListener('visibilitychange', sync);
+          terminal.classList.remove('caret-live');
+          project.classList.remove('approaching');
+        };
+      },
+      node,
+    );
+    return () => {
+      media.revert();
+      node.classList.remove('live');
+    };
+  }, [still, track]);
+}

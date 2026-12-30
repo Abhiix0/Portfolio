@@ -3,7 +3,7 @@ import { Terminal, Fault, Evidence } from './Visuals';
 import { ReexistChapter } from './ReexistChapter';
 import { HavocChapter } from './HavocChapter';
 import { SpawnChapter } from './SpawnChapter';
-import { useLayoutEffect, useRef, useContext } from 'react';
+import { type PropsWithChildren, useLayoutEffect, useRef, useContext } from 'react';
 import gsap from 'gsap';
 import { Still } from '@/hooks/motion';
 import { projects } from '@/data/projects';
@@ -35,6 +35,11 @@ function Bridge({ to }: { to: keyof typeof signals }) {
     </svg>
   );
 }
+function Showcase({ id, children }: PropsWithChildren<{ id: string }>) {
+  const scene = <div className="scene showcase">{children}</div>;
+  return id === 'spawn' ? <div className="spawn-stage">{scene}</div> : scene;
+}
+
 export function ProjectsSection() {
   const root = useRef<HTMLDivElement>(null);
   const still = useContext(Still);
@@ -42,7 +47,7 @@ export function ProjectsSection() {
     if (still) return;
     const context = gsap.context(() => {
       for (const bridge of gsap.utils.toArray<SVGSVGElement>(
-        '.bridge',
+        '.bridge:not(.to-spawn)',
         root.current,
       )) {
         const paths = bridge.querySelectorAll('path');
@@ -87,7 +92,7 @@ export function ProjectsSection() {
           aria-labelledby={project.id + '-title'}
         >
           <Bridge to={project.id} />
-          <div className="scene showcase">
+          <Showcase id={project.id}>
             {project.id === 'spawn' && (
               <>
                 <Terminal />
@@ -114,7 +119,7 @@ export function ProjectsSection() {
               <p>{project.line}</p>
               {project.id === 'havoc' && <p>Rust · Tauri · Docker</p>}
             </header>
-          </div>
+          </Showcase>
           <details
             className="explore"
             onToggle={(event) => {

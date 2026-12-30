@@ -25,6 +25,7 @@ export function Terminal() {
       </div>
       <p>
         ❯{' '}
+        <em aria-hidden />
         {Array.from('spawn create').map((c, i) => (
           <span key={i}>{c}</span>
         ))}
