@@ -1,3 +1,4 @@
+import lantern from '@/assets/lantern.webp';
 import autumnWeb from '@/assets/contact.webp';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { useScene } from '@/hooks/motion';
@@ -30,13 +31,11 @@ export function ContactSection() {
         <source type="image/webp" srcSet={autumnWeb} />
         <img loading="lazy" width="1672" height="941" src={autumn} alt="" />
       </picture>
-      <div className="lantern push" aria-hidden>
-        <i />
-      </div>
+      <img className="lantern" loading="lazy" src={lantern} alt="" />
       <i className="leaf" aria-hidden />
       <div>
         <h2>
-          If this made sense to you,
+          <span>If this made sense to you,</span>
           <br /> we should <em>talk.</em>
         </h2>
         <p>I'm open to ideas, projects, or just a good conversation.</p>
