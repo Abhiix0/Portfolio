@@ -1,6 +1,5 @@
 import { useCinema } from '@/hooks/useCinema';
-import { useEffect, useRef, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { startTransition, useLayoutEffect, useRef, useState } from 'react';
 
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HeroSection } from '@/components/HeroSection';
@@ -18,77 +17,163 @@ function Index() {
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const still = paused || reduce;
+  // Paint the opening before measuring the distant SVG scenes. Restored pages
+  // and deep links need the entire track immediately for native scroll recovery.
+  const [ready, setReady] = useState(
+    () =>
+      still ||
+      !!location.hash ||
+      window.scrollY > 0 ||
+      (
+        performance.getEntriesByType('navigation')[0] as
+          PerformanceNavigationTiming | undefined
+      )?.type !== 'navigate',
+  );
+  useLayoutEffect(() => {
+    if (ready) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() =>
+        startTransition(() => setReady(true)),
+      );
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [ready]);
   const main = useRef<HTMLElement>(null);
   useCinema(main, still);
-  useEffect(() => {
+  const resumeAt = useRef<Element | null>(null);
+  function rememberChapter() {
+    const chapters = main.current!.querySelectorAll(
+      '#about,#projects,.project,#contact',
+    );
+    resumeAt.current =
+      Array.from(chapters)
+        .reverse()
+        .find((el) => el.getBoundingClientRect().top <= innerHeight * 0.15) ??
+      null;
+  }
+  useLayoutEffect(() => {
+    if (resumeAt.current) {
+      resumeAt.current.scrollIntoView({ behavior: 'instant' });
+      resumeAt.current = null;
+    }
+    if (ready) ScrollTrigger.refresh();
+  }, [still, ready]);
+  useLayoutEffect(() => {
+    if (!ready) return;
     const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const change = () => setReduce(media.matches);
+    const change = () => {
+      rememberChapter();
+      setReduce(media.matches);
+    };
     media.addEventListener('change', change);
-    let frame = 0,
-      active = true;
-    function refresh() {
+    setReduce(media.matches);
+    // The chapters have fixed viewport geometry. ScrollTrigger already debounces
+    // resizes. A second main-element observer used to refresh the same layout again.
+    let active = true;
+    // Keep a parked chapter at the top across orientation changes. During
+    // ordinary scrolling and browser-chrome height changes leave scrollY alone.
+    const chapters = Array.from(
+      main.current!.querySelectorAll<HTMLElement>('.project,#contact'),
+    );
+    let width = innerWidth,
+      parked: HTMLElement | undefined,
+      frame = 0;
+    let offsets: number[] = [];
+    function track() {
+      if (width === innerWidth)
+        parked = chapters[offsets.findIndex((y) => Math.abs(y - scrollY) < 2)];
+    }
+    function cache() {
+      if (width !== innerWidth) return;
+      offsets = chapters.map((el) => el.getBoundingClientRect().top + scrollY);
+      track();
+    }
+    function rotate() {
+      if (width === innerWidth) return;
+      const target = parked;
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+      frame = requestAnimationFrame(() => {
+        if (!active) return;
+        width = innerWidth;
+        target?.scrollIntoView({ behavior: 'instant' });
+        cache();
+      });
     }
-    const observer = new ResizeObserver(refresh);
-    observer.observe(main.current!);
+    cache();
+    ScrollTrigger.addEventListener('refresh', cache);
+    window.addEventListener('scroll', track, { passive: true });
+    window.addEventListener('resize', rotate);
     function jump() {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      const destination = document.getElementById(location.hash.slice(1));
+      if (destination) destination.scrollIntoView({ behavior: 'instant' });
     }
-    document.fonts.ready.then(() => {
-      if (active) {
-        refresh();
-        jump();
-      }
-    });
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined;
+    if (navigation?.type !== 'back_forward' && scrollY === 0) jump();
+    if (document.fonts.status === 'loading')
+      document.fonts.ready.then(() => {
+        if (active) ScrollTrigger.refresh();
+      });
     window.addEventListener('hashchange', jump);
     return () => {
       active = false;
-      observer.disconnect();
       cancelAnimationFrame(frame);
+      ScrollTrigger.removeEventListener('refresh', cache);
+      window.removeEventListener('scroll', track);
+      window.removeEventListener('resize', rotate);
       media.removeEventListener('change', change);
       window.removeEventListener('hashchange', jump);
     };
-  }, []);
+  }, [ready]);
   return (
     <Still.Provider value={still}>
-      <MotionConfig reducedMotion={still ? 'always' : 'never'}>
-        <div className={still ? 'still' : ''}>
-          <a
-            className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-black"
-            href="#projects"
+      <div className={still ? 'still' : ''}>
+        <a
+          className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-black"
+          href="#projects"
+        >
+          Skip to work
+        </a>
+        {!reduce && (
+          <button
+            className="motion-choice"
+            onClick={() => {
+              rememberChapter();
+              setPaused(!paused);
+            }}
           >
-            Skip to work
-          </a>
-          {!reduce && (
-            <button className="motion-choice" onClick={() => setPaused(!paused)}>
-              {paused ? 'Resume motion' : 'Pause motion'}
-            </button>
+            {paused ? 'Resume motion' : 'Pause motion'}
+          </button>
+        )}
+        <header className="topbar">
+          <a href="#">ASG</a>
+          <nav className="hidden sm:flex">
+            <a href="#about">About</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <MobileMenu />
+        </header>
+        <main ref={main}>
+          <HeroSection />
+          <div id="about">
+            <ManifestoSection />
+          </div>
+          {ready ? (
+            <>
+              <QuoteSection />
+              <div id="projects">
+                <ProjectsSection />
+              </div>
+              <div id="contact">
+                <ContactSection />
+              </div>
+            </>
+          ) : (
+            <div className="chapter-reserve" aria-hidden />
           )}
-          <header className="topbar">
-            <a href="#">ASG</a>
-            <nav className="hidden sm:flex">
-              <a href="#about">About</a>
-              <a href="#projects">Work</a>
-              <a href="#contact">Contact</a>
-            </nav>
-            <MobileMenu />
-          </header>
-          <main ref={main}>
-            <HeroSection />
-            <div id="about">
-              <ManifestoSection />
-            </div>
-            <QuoteSection />
-            <div id="projects">
-              <ProjectsSection />
-            </div>
-            <div id="contact">
-              <ContactSection />
-            </div>
-          </main>
-        </div>
-      </MotionConfig>
+        </main>
+      </div>
     </Still.Provider>
   );
 }

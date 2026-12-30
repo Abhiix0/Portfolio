@@ -2,10 +2,19 @@ export function Plate({ name }: { name: string }) {
   const src = '/asg/art/' + name;
   return (
     <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcSet={src + '-mobile.webp'} />
+      <source
+        width={name === '06-evidence' ? 992 : 941}
+        height={name === '06-evidence' ? 1586 : 1672}
+        media="(max-aspect-ratio: 1/1)"
+        srcSet={src + '-mobile.webp'}
+      />
       <img
         className={'plate ' + name.slice(3)}
         src={src + '.webp'}
+        width={1672}
+        height={941}
+        fetchPriority={name === '03-shrine' ? 'low' : 'auto'}
+        decoding="async"
         loading="lazy"
         alt=""
       />

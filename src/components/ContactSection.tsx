@@ -235,7 +235,13 @@ export function ContactSection() {
               </i>
             ))}
           </i>
-          <img alt="" className="last-bubble" src="/asg/bubble.svg" />
+          <img
+            width="100"
+            height="100"
+            alt=""
+            className="last-bubble"
+            src="/asg/bubble.svg"
+          />
         </aside>
         <h2>
           <b>If this made sense to you,</b>

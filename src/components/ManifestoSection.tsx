@@ -4,7 +4,10 @@ export function ManifestoSection() {
   return (
     <section className="scene identity">
       <img
+        width={1672}
+        height={941}
         className="plate portrait"
+        decoding="async"
         loading="lazy"
         src="/asg/art/02-portrait.webp"
         alt=""
