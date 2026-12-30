@@ -1,140 +1,57 @@
-# Portfolio
+# Abhinav Sai G | Portfolio
 
-> A cinematic developer portfolio built with React, TypeScript, Framer Motion, and GSAP.
+[abhiix0.dev](https://abhiix0.dev/) is a scroll-driven portfolio about building developer tools, testing resilience and rediscovering software. Native scrolling moves the story forward and backward.
 
-A personal portfolio designed as an experience rather than a static webpage.
+## Seven chapters
 
-The site blends storytelling, motion design, ambient audio, interactive cursor effects, and project showcases to create an immersive representation of my work, interests, and approach to building software.
+| Chapter | Experience |
+| --- | --- |
+| 01. Hero | Living typography, rising bubbles and optional audio |
+| 02. Technical Stack | A portrait reveal and a keyboard-accessible Full Stack dialog |
+| 03. Forest / Selected Work | A journey through an autumn forest to the shrine |
+| 04. SPAWN | Five command demonstrations and an expandable directory tree |
+| 05. HAVOC | Simulated faults, recovery and cleanup verification |
+| 06. RE:EXIST | Evidence streams and illustrative build or revival investigations |
+| 07. Contact | Social links, email and a return to the beginning |
 
----
+Project demonstrations run locally in the browser. Audio starts only on request. The chapter-aware cursor responds to a mouse, with native input on touch devices. Responsive WebP artwork adapts to portrait and landscape screens. Keyboard users can focus the motion toggle near the start of the page. The site also respects the system reduced-motion preference.
 
-## Preview
+## Development
 
-### Sections
+The site uses React 18, TypeScript, React Router, Vite, Tailwind CSS, SVG and GSAP with ScrollTrigger.
 
-* Hero Experience
-* Manifesto
-* Quote Showcase
-* Featured Projects
-* Contact
-
-### Highlights
-
-* Smooth scroll-driven animations
-* Framer Motion interactions
-* GSAP-powered section transitions
-* Interactive custom cursor
-* Ambient audio experience
-* Responsive design
-* Modern TypeScript architecture
-* Accessibility-focused implementation
-
----
-
-## Tech Stack
-
-### Frontend
-
-* React 18
-* TypeScript
-* Vite
-
-### Animation
-
-* Framer Motion
-* GSAP
-* ScrollTrigger
-
-### Styling
-
-* Tailwind CSS
-* CSS Animations
-
-### Tooling
-
-* ESLint
-* SWC
-* TypeScript
-
----
-
-## Featured Projects
-
-* [Spawn](https://github.com/Abhiix0/Spawn) pairs Python project generation with inspection and diagnostics.
-* [HAVOC](https://github.com/Abhiix0/Havoc) investigates controlled failures in isolated workloads on Windows.
-* [RE:EXIST](https://github.com/Abhiix0/RE-EXIST) combines evidence about unmet needs and dormant software in one collaborative research project.
-
-All three demonstrations use local illustrative data. Engineering notes link to the source.
-
-## Verification
-
-Use Node 24.13 and npm 11.6. Run the following from the checkout with Chrome installed. CI installs Playwright Chromium.
+Use Node.js 24 and npm 11 (11.6.2 or later in that major). The lockfile is tested with npm 11.6.2 and 11.21.3.
 
 ```sh
-npm ci --no-audit --no-fund
-npm run lint -- --max-warnings 0
-npm run typecheck
-npm run build
-npm run test:e2e
-git diff --check
-```
-
-Playwright serves the production bundle on port 4189. Check keyboard focus, reduced motion, audio, chapter controls and history. Compare desktop and phone crops after changes to the artwork.
-
-The original portfolio artwork and ambient track live in `src/assets`. WebP derivatives were encoded at original dimensions with Pillow, RGB mode and quality 87. The original files remain picture fallbacks.
-
-## Project Structure
-
-```text
-src/
-├── assets/
-├── components/
-│   ├── HeroSection
-│   ├── ManifestoSection
-│   ├── QuoteSection
-│   ├── ProjectsSection
-│   ├── ContactSection
-│   └── CustomCursor
-├── data/
-├── hooks/
-├── pages/
-└── lib/
-```
-
----
-
-## Running Locally
-
-### Clone the repository
-
-```bash
-git clone https://github.com/Abhiix0/Portfolio.git
-cd Portfolio
-```
-
-### Install dependencies
-
-```bash
 npm ci
-```
-
-### Start development server
-
-```bash
 npm run dev
 ```
 
-### Build for production
+Development defaults to localhost on port 8080. For intentional LAN testing on a trusted network, run `npm run dev -- --host 0.0.0.0`.
 
-```bash
+## Build and verify
+
+```sh
+npm run lint -- --max-warnings 0
+npm run typecheck
 npm run build
-```
-
-### Preview production build
-
-```bash
 npm run preview
 ```
+
+The production build writes minified assets to `dist/` without public source maps. Configure the host to serve `index.html` for client-side routes.
+
+Playwright starts its own production preview on port 4189. Build first. The local Chromium suite uses Google Chrome. CI uses Playwright Chromium.
+
+```sh
+npx playwright install chromium firefox webkit
+npm run test:e2e
+npm run test:smoke -- --project=firefox
+npm run test:smoke -- --project=webkit
+npm audit
+npm audit --omit=dev
+```
+
+The full suite covers the seven chapters and cursor. The smoke suites focus on chapter navigation, viewport changes, motion preferences, the mobile menu, the stack dialog and accessible project interactions.
 
 ---
 
@@ -156,41 +73,8 @@ The project combines frontend engineering practices with interactive design prin
 
 ---
 
-## Future Improvements
-
-* Enhanced accessibility support
-* Performance optimization pass
-* Expanded project showcase
-* Improved animation architecture
-* Theme customization
-* Content management integration
-
----
-
 ## Contact
 
-**Abhinav Sai**
+**Abhinav Sai G**
 
-**LinkedIn**
-
-```text
-https://www.linkedin.com/in/abhiinavsaig
-```
-
-**GitHub**
-
-```text
-https://github.com/Abhiix0
-```
-
-**Email**
-
-```text
-abhinavsai039@gmail.com
-```
-
----
-
-<p align="center">
-Built with curiosity, caffeine, and far too many animation experiments.
-</p>
+[GitHub](https://github.com/Abhiix0) · [LinkedIn](https://www.linkedin.com/in/abhiinavsaig) · [Email](mailto:abhinavsai039@gmail.com)
