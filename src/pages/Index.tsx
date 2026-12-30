@@ -1,3 +1,4 @@
+import { useCinema } from '@/hooks/useCinema';
 import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 
@@ -19,6 +20,7 @@ function Index() {
   );
   const still = paused || reduce;
   const main = useRef<HTMLElement>(null);
+  useCinema(main, still);
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const change = () => setReduce(media.matches);
@@ -41,11 +43,8 @@ function Index() {
       }
     });
     window.addEventListener('hashchange', jump);
-    const shell = main.current!;
-    shell.addEventListener('load', refresh, true);
     return () => {
       active = false;
-      shell.removeEventListener('load', refresh, true);
       observer.disconnect();
       cancelAnimationFrame(frame);
       media.removeEventListener('change', change);

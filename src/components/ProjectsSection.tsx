@@ -84,46 +84,76 @@ export function ProjectsSection() {
           id={project.id}
           key={project.id}
           className="project"
-          aria-labelledby={project.id + '-title'}>
-          <Bridge to={project.id}/>
+          aria-labelledby={project.id + '-title'}
+        >
+          <Bridge to={project.id} />
           <div className="scene showcase">
-            {project.id==='spawn' && <><Terminal/><div className="repos"><a href={project.links.Source}>GitHub ↗</a><a href={project.links.PyPI}>PyPI ↗</a></div></>}
-            {project.id==='havoc' && <><Plate name="05-study"/><Fault/></>}
-            {project.id==='re-exist' && <><Plate name="06-evidence"/><Evidence/></>}
-            <header><h2 id={project.id+'-title'}>{project.title}</h2>
-            <p>{project.line}</p>
-            {project.id==='havoc' && <p>Rust · Tauri · Docker</p>}</header>
+            {project.id === 'spawn' && (
+              <>
+                <Terminal />
+                <div className="repos">
+                  <a href={project.links.Source}>GitHub ↗</a>
+                  <a href={project.links.PyPI}>PyPI ↗</a>
+                </div>
+              </>
+            )}
+            {project.id === 'havoc' && (
+              <>
+                <Plate name="05-study" />
+                <Fault />
+              </>
+            )}
+            {project.id === 're-exist' && (
+              <>
+                <Plate name="06-evidence" />
+                <Evidence />
+              </>
+            )}
+            <header>
+              <h2 id={project.id + '-title'}>{project.title}</h2>
+              <p>{project.line}</p>
+              {project.id === 'havoc' && <p>Rust · Tauri · Docker</p>}
+            </header>
           </div>
-          <details className="explore">
-          <summary aria-label={'Explore '+project.title}>Explore</summary>
-          <div className="chapter">
-          <header>
-            <p>{project.purpose}</p>
-            <p className="decision">{project.decision}</p>
-          </header>
-          <div className="demo">
-            {project.id === 're-exist' && <ReexistChapter />}
-            {project.id === 'havoc' && <HavocChapter />}
-            {project.id === 'spawn' && <SpawnChapter />}
-          </div>
-          <footer>
-            <h3>Engineering notes</h3>
-              <p>{project.notes}</p>
-              <a href={project.links.Source}>
-                Read the source <ArrowUpRight size={16} />
-              </a>
-
-            <div className="links">
-              {Object.entries(project.links).map(([label, url]) => (
-                <a key={label} href={url}>
-                  {label}
-                  <ArrowUpRight size={15} />
+          <details
+            className="explore"
+            onToggle={(event) => {
+              if (event.currentTarget.open)
+                event.currentTarget.scrollIntoView({ block: 'start' });
+            }}
+          >
+            <summary aria-label={'Explore ' + project.title}>Explore</summary>
+            <div className="chapter">
+              <header>
+                <p>{project.purpose}</p>
+                <p className="decision">{project.decision}</p>
+              </header>
+              <div className="demo">
+                {project.id === 're-exist' && <ReexistChapter />}
+                {project.id === 'havoc' && <HavocChapter />}
+                {project.id === 'spawn' && <SpawnChapter />}
+              </div>
+              <footer>
+                <h3>Engineering notes</h3>
+                <p>{project.notes}</p>
+                <a href={project.links.Source}>
+                  Read the source <ArrowUpRight size={16} />
                 </a>
-              ))}
+
+                <div className="links">
+                  {Object.entries(project.links).map(([label, url]) => (
+                    <a key={label} href={url}>
+                      {label}
+                      <ArrowUpRight size={15} />
+                    </a>
+                  ))}
+                </div>
+                {project.id === 'havoc' && (
+                  <a href="#re-exist">Next · RE:EXIST</a>
+                )}
+              </footer>
             </div>
-            {project.id==='havoc' && <a href="#re-exist">Next · RE:EXIST</a>}
-          </footer>
-          </div></details>
+          </details>
         </section>
       ))}
       <Bridge to="contact" />

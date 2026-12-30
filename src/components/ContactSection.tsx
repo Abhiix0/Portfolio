@@ -1,4 +1,4 @@
-import { Leaves, Plate } from './Plate'
+import { Leaves, Plate } from './Plate';
 import { Github, Linkedin, Mail } from 'lucide-react';
 const links = [
   {
@@ -20,9 +20,25 @@ const links = [
     type: 'email',
   },
 ];
-export function ContactSection(){
- return <section className="scene closing"><Plate name="07-lantern"/><Leaves/><i className="light"/>
- <h2>If this made sense to you,<br/> we should <span>talk.</span></h2>
- <div>{links.map(({icon:Icon,label,href})=><a key={label} href={href}><Icon size={18}/>{label}</a>)}</div>
- <small>ASG — {new Date().getFullYear()}</small></section>
+export function ContactSection() {
+  return (
+    <section className="scene closing">
+      <Plate name="07-lantern" />
+      <Leaves />
+      <i className="light" />
+      <h2>
+        If this made sense to you,
+        <br /> we should <span>talk.</span>
+      </h2>
+      <div>
+        {links.map(({ icon: Icon, label, href }) => (
+          <a key={label} href={href}>
+            <Icon size={18} />
+            {label}
+          </a>
+        ))}
+      </div>
+      <small>ASG — {new Date().getFullYear()}</small>
+    </section>
+  );
 }
